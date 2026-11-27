@@ -1,0 +1,61 @@
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+
+header,
+main {
+  width: min(calc(100% - 2.5rem), 43rem);
+  margin-inline: auto;
+}
+
+header {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+}
+
+main {
+  padding-block: clamp(2rem, 6vw, 4.5rem);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1,
+h2 {
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 7vw, 3.5rem);
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  margin: 2rem 0 0.4rem;
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0.65rem 0;
+}
+
+.intro {
+  margin-top: 1.25rem;
+  font-size: 1.2rem;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+a {
+  color: var(--teal-dark);
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Molodchyk Mail Archive accesses Gmail, stores local copies, retrieves external images, and handles revocation and deletion.">
+  <title>Privacy policy · Molodchyk Mail Archive</title>
+  <link rel="canonical" href="https://molodchyk.com/mail-archive/privacy/">
+  <link rel="stylesheet" href="../archive.css">
+</head>
+<body>
+  <header><a href="../">Molodchyk Mail Archive</a></header>
+  <main>
+    <h1>Privacy policy</h1>
+    <p class="date">Effective <time datetime="2026-11-27">27 November 2026</time></p>
+    <p class="intro">Molodchyk Mail Archive is a desktop application operated by Oleksandr Molodchyk. It uses access granted by each Gmail account owner to maintain a local email backup.</p>
+    <h2>What the app reads and why</h2>
+    <p>Google’s read-only Gmail permission lets the app identify the authorized mailbox, list folders and labels, and read messages, including archived mail, Spam, and Bin. It reads message and thread identifiers, dates, senders, recipients, subjects, message bodies, attachments, and embedded images. It uses these to preserve originals, verify attachments, avoid duplicate downloads, and build local search and print copies.</p>
+    <h2>Where the information goes</h2>
+    <p>The app retrieves mail from Google over HTTPS and writes the originals, attachments, verification records, search index, and generated PDFs to the configured Windows computer. Google sign-in credentials used by the app are stored in a restricted folder on that computer. Anyone with access to the archive files can read them.</p>
+    <p>Some messages reference images on an external website. To save an image, the app requests its original URL from the image provider. That provider can see the request time, the computer’s public IP address, and any identifier the sender included in the URL. The request carries no Gmail sign-in credentials.</p>
+    <p>The public website serves information about the app. Mailbox contents are used only for the local backup, search, and readable copies. Any sharing or syncing of archived files by their owner is a separate action. The app’s use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+    <h2>Stopping access and deleting data</h2>
+    <p>You can stop future Gmail downloads by removing the app in <a href="https://myaccount.google.com/connections">your Google Account connections</a>. Saved emails and attachments remain available offline until the archive operator deletes them. To request removal of local messages, attachments, print copies, search records, and local sign-in credentials, contact the operator. Any separately shared or backed-up copies must be removed at their storage locations.</p>
+    <h2>Contact</h2>
+    <p>For privacy questions or deletion requests, email <a href="mailto:molodchykr@gmail.com">molodchykr@gmail.com</a>.</p>
+  </main>
+</body>
+</html>
