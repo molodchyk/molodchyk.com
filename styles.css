@@ -1,5 +1,6 @@
-@import url("styles/tokens.css?v=20260626-2");
-@import url("styles/base.css?v=20260626-2");
-@import url("styles/layout.css?v=20260626-2");
-@import url("pages/home/home.css?v=20260626-2");
-@import url("pages/home/responsive.css?v=20260626-2");
+@import url("styles/tokens.css?v=20261203");
+@import url("styles/base.css?v=20261203");
+@import url("styles/layout.css?v=20261203");
+@import url("pages/home/home.css?v=20261203");
+@import url("pages/home/focus.css?v=20261203");
+@import url("pages/home/responsive.css?v=20261203");

@@ -1,343 +1,241 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme-mode="system">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Oleksandr Molodchyk builds practical software, browser tools, and local-first systems.">
-  <meta name="theme-color" content="#f6f8fb" id="theme-color-meta">
-  <meta property="og:title" content="Oleksandr Molodchyk">
-  <meta property="og:description" content="I love building things. Practical software, browser tools, and local-first systems.">
+  <meta name="description" data-i18n-content="pageDescription" content="Oleksandr Molodchyk builds browser extensions and local-first software. Explore his projects, try the focus timer, and see what he’s working on.">
+  <meta name="theme-color" content="#f8f7f3" id="theme-color-meta">
+  <meta property="og:title" content="Oleksandr Molodchyk · Software developer">
+  <meta property="og:description" content="I love building things. Explore browser extensions and local-first software by Oleksandr Molodchyk.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://molodchyk.com/">
-  <meta property="og:image" content="https://molodchyk.com/assets/hero-workspace.png">
-  <title>Oleksandr Molodchyk</title>
+  <meta property="og:image" content="https://molodchyk.com/assets/site-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I love building things. Oleksandr Molodchyk's homepage alongside a blue glass focus timer.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Oleksandr Molodchyk · Software developer</title>
   <link rel="canonical" href="https://molodchyk.com/">
-  <link rel="preload" href="assets/hero-workspace.webp?v=20260610-2" as="image" type="image/webp">
+  <link rel="icon" type="image/png" href="assets/site-icon.png">
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     (() => {
       try {
         const mode = localStorage.getItem('siteThemeMode');
-        document.documentElement.dataset.themeMode = ['system', 'bright', 'dark'].includes(mode) ? mode : 'system';
-      } catch {
-        document.documentElement.dataset.themeMode = 'system';
-      }
+        if (['system', 'bright', 'dark'].includes(mode)) {
+          document.documentElement.dataset.themeMode = mode;
+        }
+      } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20260626-2">
+  <link rel="stylesheet" href="styles.css?v=20261203">
 </head>
 <body>
+  <a class="skip-link" href="#top" data-i18n="skipLink">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Oleksandr Molodchyk home">
-      <span>OM</span>
-      <strong>Oleksandr Molodchyk</strong>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#projects" data-i18n="navProjects">Projects</a>
-      <a href="#now" data-i18n="navNow">Now</a>
-      <a href="#about" data-i18n="navAbout">About</a>
-      <a href="#contact" data-i18n="navContact">Contact</a>
-    </nav>
-    <div class="header-controls">
-      <div class="theme-switcher" aria-label="UI mode">
-        <button type="button" data-theme-choice="system" aria-pressed="true" title="System">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="12" rx="2"></rect><path d="M9 21h6"></path><path d="M12 17v4"></path></svg>
-          <span class="visually-hidden" data-i18n="themeSystem">System</span>
-        </button>
-        <button type="button" data-theme-choice="bright" aria-pressed="false" title="Bright">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
-          <span class="visually-hidden" data-i18n="themeBright">Bright</span>
-        </button>
-        <button type="button" data-theme-choice="dark" aria-pressed="false" title="Dark">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A7.6 7.6 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"></path></svg>
-          <span class="visually-hidden" data-i18n="themeDark">Dark</span>
-        </button>
-      </div>
-      <div class="language-switcher" aria-label="Language">
-        <button type="button" data-language="en" aria-pressed="true">EN</button>
-        <button type="button" data-language="de" aria-pressed="false">DE</button>
-        <button type="button" data-language="uk" aria-pressed="false">UK</button>
+    <div class="header-inner page-shell">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">OM</span>
+        <span>Oleksandr Molodchyk</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation" data-i18n-label="navLabel">
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+        <a href="#now" data-i18n="navNow">Now</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="header-controls" hidden>
+        <div class="theme-switcher" role="group" aria-label="Appearance" data-i18n-label="themeLabel">
+          <button type="button" data-theme-choice="system" data-i18n-title="themeSystem" aria-pressed="true" title="System">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="12" rx="2"></rect><path d="M9 21h6m-3-4v4"></path></svg>
+            <span class="visually-hidden" data-i18n="themeSystem">System</span>
+          </button>
+          <button type="button" data-theme-choice="bright" data-i18n-title="themeBright" aria-pressed="false" title="Light">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m-14.14 0 1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+            <span class="visually-hidden" data-i18n="themeBright">Light</span>
+          </button>
+          <button type="button" data-theme-choice="dark" data-i18n-title="themeDark" aria-pressed="false" title="Dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A7.6 7.6 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"></path></svg>
+            <span class="visually-hidden" data-i18n="themeDark">Dark</span>
+          </button>
+        </div>
+        <div class="language-switcher" role="group" aria-label="Language" data-i18n-label="languageLabel">
+          <button type="button" data-language="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+          <button type="button" data-language="de" aria-pressed="false" lang="de" aria-label="Deutsch">DE</button>
+          <button type="button" data-language="uk" aria-pressed="false" lang="uk" aria-label="Українська">УКР</button>
+          <button type="button" data-language="vi" aria-pressed="false" lang="vi" aria-label="Tiếng Việt">VI</button>
+        </div>
       </div>
     </div>
   </header>
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
+
+  <main id="top" tabindex="-1">
+    <section class="hero page-shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="heroEyebrow">Software builder</p>
-        <h1 id="hero-title" data-i18n="heroTitle">I love building things.</h1>
-        <p class="intro" data-i18n="heroIntro">
-          I build practical software, browser tools, and local-first systems for making digital environments easier to control.
-        </p>
-        <div class="hero-actions" aria-label="Primary links">
-          <a class="primary-link" href="https://github.com/molodchyk" data-i18n="heroGithub">GitHub</a>
-          <a href="#projects" data-i18n="heroProjects">View projects</a>
-          <a href="mailto:molodchykr@gmail.com" data-i18n="heroContact">Contact</a>
+        <h1 id="hero-title">
+          <span data-i18n="heroTitleFirst">I love</span>
+          <span data-i18n="heroTitleSecond">building things.</span>
+        </h1>
+        <p class="intro" data-i18n="heroIntro">I build browser extensions and local-first software that give you more control over your digital environment.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects"><span data-i18n="heroProjects">Explore projects</span><span aria-hidden="true">↓</span></a>
+          <a class="text-link outbound" href="https://github.com/molodchyk">GitHub</a>
         </div>
       </div>
-      <figure class="hero-media">
-        <picture>
-          <source srcset="assets/hero-workspace.webp?v=20260610-2" type="image/webp">
-          <img src="assets/hero-workspace.png?v=20260610-2" alt="A focused software workspace with a laptop, notebook, keyboard, and coffee on a desk.">
-        </picture>
-        <figcaption data-i18n="heroImageCaption">Workspace image for now. Replace with a real desk photo later.</figcaption>
+      <figure class="focus-demo" data-focus-timer>
+        <div class="focus-panel">
+          <img class="focus-art" src="assets/focus-ring.webp" width="1100" height="880" alt="" fetchpriority="high">
+          <div class="focus-heading">
+            <h2 id="focus-title" data-i18n="timerTitle">Focus timer</h2>
+            <a href="#defense-against-distractions" lang="en">Defense Against Distractions</a>
+          </div>
+          <div class="focus-center">
+            <span class="timer-value" role="timer" aria-labelledby="focus-title">01:00</span>
+            <div class="timer-actions" hidden>
+              <button class="timer-toggle" type="button" data-i18n="timerStart">Start</button>
+              <button class="timer-reset" type="button" data-i18n="timerReset">Reset</button>
+            </div>
+          </div>
+        </div>
+        <figcaption class="focus-caption" role="status" data-i18n="timerCaption">One-minute demo</figcaption>
       </figure>
     </section>
-    <section class="signal-band" aria-label="Current work summary">
-      <div>
-        <span data-i18n="signalLabel">Currently building</span>
-        <strong>Defense Against Distractions</strong>
+
+    <section class="projects page-shell" id="projects" aria-labelledby="projects-title">
+      <div class="projects-heading">
+        <h2 id="projects-title" data-i18n="projectsTitle">Selected projects</h2>
+        <p data-i18n="projectsIntro">Browser extensions and tools that work locally.</p>
       </div>
-      <p data-i18n="signalText">
-        Browser-level protection against distraction, intent drift, and hostile attention design.
-      </p>
-    </section>
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <p class="eyebrow" data-i18n="projectsEyebrow">Projects</p>
-        <h2 id="projects-title" data-i18n="projectsTitle">Things I am building</h2>
-        <p data-i18n="projectsIntro">
-          Browser extensions and supporting systems built from 2023 to 2026.
-        </p>
-        <p class="section-note" data-i18n="projectsSnapshot">
-          Store status snapshot: June 10, 2026.
-        </p>
-      </div>
-      <div class="project-grid portfolio-grid">
-        <article class="project-card featured-project">
-          <div class="project-card-header">
-            <span data-i18n="projectStatusPublished">Published</span>
-            <div class="project-links">
-              <a href="https://chromewebstore.google.com/detail/defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo" aria-label="Defense Against Distractions on Chrome Web Store">Chrome</a>
-              <a href="https://github.com/molodchyk/Defense_against_Distractions" aria-label="Defense Against Distractions on GitHub">GitHub</a>
+      <div class="project-list">
+        <article class="project-row" id="defense-against-distractions">
+          <img class="project-icon" src="assets/defense-against-distractions.png" width="52" height="52" alt="" loading="lazy">
+          <div>
+            <h3 id="dad-title" lang="en">Defense Against Distractions</h3>
+            <p data-i18n="dadDescription">Block distracting sites, plan focus sessions, and see what interrupts your work.</p>
+            <div class="project-actions">
+              <a class="outbound" href="https://chromewebstore.google.com/detail/defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo" aria-labelledby="dad-chrome dad-title"><span id="dad-chrome">Chrome</span></a>
+              <a class="outbound" href="https://github.com/molodchyk/Defense_against_Distractions" aria-labelledby="dad-source dad-title"><span id="dad-source" data-i18n="sourceLink">Source</span></a>
             </div>
           </div>
-          <h3>Defense Against Distractions</h3>
-          <p data-i18n="dadDescription">
-            A browser-level protection system for plans, schedules, Pomodoro, UI cleanup, usage diagnostics, and intent-coherence protection.
-          </p>
-          <div class="project-meta" aria-label="Project metadata">
-            <span>Chrome v1.5.0</span>
-            <span data-i18n="dadUsers">38 users</span>
-            <span data-i18n="dadCreated">Created Dec 28, 2023</span>
+        </article>
+        <article class="project-row">
+          <img class="project-icon" src="youtube-mix-blocker/uninstall/assets/icon-128.png" width="52" height="52" alt="" loading="lazy">
+          <div>
+            <h3 id="mix-title" lang="en">YouTube Mix Blocker</h3>
+            <p data-i18n="youtubeMixDescription">Hide YouTube Mix recommendations and open videos without the Mix playlist.</p>
+            <div class="project-actions">
+              <a class="outbound" href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-labelledby="mix-chrome mix-title"><span id="mix-chrome">Chrome</span></a>
+              <a class="outbound" href="https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/" aria-labelledby="mix-firefox mix-title"><span id="mix-firefox">Firefox</span></a>
+              <a class="outbound" href="https://github.com/molodchyk/YouTubeMixBlocker" aria-labelledby="mix-source mix-title"><span id="mix-source" data-i18n="sourceLink">Source</span></a>
+            </div>
           </div>
-          <ul>
-            <li data-i18n="dadPointOne">Local-first protection model</li>
-            <li data-i18n="dadPointTwo">Drift and distraction diagnostics</li>
-            <li data-i18n="dadPointThree">Plans, schedules, Pomodoro, and UI rules</li>
+        </article>
+        <article class="project-row">
+          <img class="project-icon" src="motionblock/uninstall/assets/icon-128.png" width="52" height="52" alt="" loading="lazy">
+          <div>
+            <h3 id="motion-title" lang="en">MotionBlock</h3>
+            <p data-i18n="motionBlockDescription">Stop GIFs, autoplay, and hover previews with controls for each site.</p>
+            <div class="project-actions">
+              <a class="outbound" href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-labelledby="motion-chrome motion-title"><span id="motion-chrome">Chrome</span></a>
+              <a class="outbound" href="https://github.com/molodchyk/MotionBlock" aria-labelledby="motion-source motion-title"><span id="motion-source" data-i18n="sourceLink">Source</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-row">
+          <span class="project-icon mail-icon" aria-hidden="true"></span>
+          <div>
+            <h3 id="archive-title" lang="en">Molodchyk Mail Archive</h3>
+            <p data-i18n="mailArchiveDescription">Keep a searchable offline copy of Gmail messages and attachments on Windows.</p>
+            <div class="project-actions">
+              <a class="forward" href="mail-archive/" data-archive-link aria-labelledby="archive-link archive-title"><span id="archive-link" data-i18n="archivePage">About the app</span></a>
+            </div>
+          </div>
+        </article>
+        <details class="more-projects">
+          <summary><span data-i18n="moreProjects">More projects</span></summary>
+          <div class="more-list">
+            <article>
+              <h3><a class="outbound" href="https://github.com/molodchyk/DiscordGIFBlocker" lang="en">Discord GIF Blocker</a></h3>
+              <p data-i18n="discordGifDescription">Block animated GIFs in Discord.</p>
+              <div class="project-actions"><a class="outbound" href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb" aria-label="Discord GIF Blocker · Chrome">Chrome</a></div>
+            </article>
+            <article>
+              <h3><a class="outbound" href="https://github.com/molodchyk/DiscordSearchBlocker" lang="en">Discord Search Blocker</a></h3>
+              <p data-i18n="discordSearchDescription">Hide the in-channel search field in Discord.</p>
+              <div class="project-actions"><a class="outbound" href="https://chromewebstore.google.com/detail/discord-search-blocker/nkmoecimnipoeijdcbohpebjpofmhegb" aria-label="Discord Search Blocker · Chrome">Chrome</a></div>
+            </article>
+            <article>
+              <h3><a class="outbound" href="https://github.com/molodchyk/StorePilot" lang="en">StorePilot</a></h3>
+              <p data-i18n="storePilotDescription">Fill out Chrome Web Store listings with a Firefox add-on.</p>
+              <div class="project-actions"><a class="outbound" href="https://addons.mozilla.org/firefox/addon/storepilot/" aria-label="StorePilot · Firefox">Firefox</a></div>
+            </article>
+            <article>
+              <h3><a class="outbound" href="https://github.com/molodchyk/lockscreen-audio-guard" lang="en">Lockscreen Audio Guard</a></h3>
+              <p data-i18n="lockscreenDescription">Stop browser audio when Windows locks.</p>
+            </article>
+            <article>
+              <h3><a class="outbound" href="https://github.com/molodchyk/Defense_against_Distractions_Windows" lang="en">DaD Windows</a></h3>
+              <p data-i18n="dadWindowsDescription">A Windows companion design for focus sessions and lock-screen signals.</p>
+            </article>
+            <article>
+              <h3 lang="en">ConsentBlur</h3>
+              <p data-i18n="consentBlurDescription">A prototype for blurring unwanted image previews.</p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <div class="activity-band">
+      <div class="activity-inner page-shell">
+        <section id="now" aria-labelledby="now-title">
+          <h2 id="now-title" data-i18n="nowTitle">What I’m working on</h2>
+          <div class="now-items">
+            <article>
+              <h3><a class="forward" href="#defense-against-distractions" data-i18n="nowFocusTitle">Browser tools for focused work</a></h3>
+              <p data-i18n="nowFocusText">I’m improving the rules and feedback that help you stick to a focus session.</p>
+            </article>
+            <article>
+              <h3><a class="forward" href="mail-archive/" data-archive-link data-i18n="nowArchiveTitle">Archives you can read offline</a></h3>
+              <p data-i18n="nowArchiveText">I’m working on ways to keep original messages and attachments available in a searchable local archive.</p>
+            </article>
+          </div>
+        </section>
+        <section class="github-section" aria-labelledby="github-title">
+          <h2 id="github-title" data-i18n="githubTitle">GitHub activity</h2>
+          <p class="github-caption" id="repo-caption" data-i18n="githubSelected">Selected public repositories</p>
+          <ul class="repo-list" id="repoGrid">
+            <li><a class="outbound" href="https://github.com/molodchyk/Defense_against_Distractions">Defense Against Distractions</a></li>
+            <li><a class="outbound" href="https://github.com/molodchyk/YouTubeMixBlocker">YouTube Mix Blocker</a></li>
+            <li><a class="outbound" href="https://github.com/molodchyk/MotionBlock">MotionBlock</a></li>
+            <li><a class="outbound" href="https://github.com/molodchyk/molodchyk.com">molodchyk.com</a></li>
           </ul>
-        </article>
-        <article class="project-card">
-          <div class="project-card-header">
-            <span data-i18n="projectStatusPublished">Published</span>
-            <div class="project-links">
-              <a href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-label="YouTube Mix Blocker on Chrome Web Store">Chrome</a>
-              <a href="https://addons.mozilla.org/en-US/firefox/addon/youtube-mix-blocker/" aria-label="YouTube Mix Blocker on Firefox Add-ons">Firefox</a>
-              <a href="https://github.com/molodchyk/YouTubeMixBlocker" aria-label="YouTube Mix Blocker on GitHub">GitHub</a>
-            </div>
-          </div>
-          <h3>YouTube Mix Blocker</h3>
-          <p data-i18n="youtubeMixDescription">
-            Blocks YouTube Mix recommendations and cleans Mix watch URLs so videos open as ordinary video links.
-          </p>
-          <div class="project-meta" aria-label="Project metadata">
-            <span>Chrome v1.5.2</span>
-            <span>Firefox v1.5.1</span>
-            <span data-i18n="youtubeMixUsers">1,121 Chrome users</span>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-card-header">
-            <span data-i18n="projectStatusPublished">Published</span>
-            <div class="project-links">
-              <a href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-label="MotionBlock on Chrome Web Store">Chrome</a>
-              <a href="https://github.com/molodchyk/MotionBlock" aria-label="MotionBlock on GitHub">GitHub</a>
-            </div>
-          </div>
-          <h3>MotionBlock</h3>
-          <p data-i18n="motionBlockDescription">
-            Stops GIFs, GIFV, autoplay video, hover previews, and distracting motion with per-site controls.
-          </p>
-          <div class="project-meta" aria-label="Project metadata">
-            <span>Chrome v1.0.0</span>
-            <span data-i18n="motionBlockStatus">Public Chrome listing</span>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-card-header">
-            <span data-i18n="projectStatusPublished">Published</span>
-            <div class="project-links">
-              <a href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb" aria-label="Discord GIF Blocker on Chrome Web Store">Chrome</a>
-              <a href="https://github.com/molodchyk/DiscordGIFBlocker" aria-label="Discord GIF Blocker on GitHub">GitHub</a>
-            </div>
-          </div>
-          <h3>Discord GIF Blocker</h3>
-          <p data-i18n="discordGifDescription">
-            Blocks animated GIFs on Discord to reduce visual noise and make the web app calmer.
-          </p>
-          <div class="project-meta" aria-label="Project metadata">
-            <span>Chrome v1.1.0</span>
-            <span data-i18n="discordGifUsers">64 users</span>
-            <span data-i18n="discordGifRating">5.0 rating</span>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-card-header">
-            <span data-i18n="projectStatusPublished">Published</span>
-            <div class="project-links">
-              <a href="https://chromewebstore.google.com/detail/discord-search-blocker/nkmoecimnipoeijdcbohpebjpofmhegb" aria-label="Discord Search Blocker on Chrome Web Store">Chrome</a>
-              <a href="https://github.com/molodchyk/DiscordSearchBlocker" aria-label="Discord Search Blocker on GitHub">GitHub</a>
-            </div>
-          </div>
-          <h3>Discord Search Blocker</h3>
-          <p data-i18n="discordSearchDescription">
-            Hides Discord's in-channel search field so intentionally avoided channels are harder to reopen through search.
-          </p>
-          <div class="project-meta" aria-label="Project metadata">
-            <span>Chrome v1.2.0</span>
-            <span data-i18n="discordSearchUsers">46 users</span>
-            <span data-i18n="discordSearchRating">5.0 rating</span>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-card-header">
-            <span data-i18n="projectStatusApproved">Approved</span>
-            <div class="project-links">
-              <a href="https://addons.mozilla.org/en-US/firefox/addon/storepilot/" aria-label="StorePilot on Firefox Add-ons">Firefox</a>
-              <a href="https://github.com/molodchyk/StorePilot" aria-label="StorePilot on GitHub">GitHub</a>
-            </div>
-          </div>
-          <h3>StorePilot</h3>
-          <p data-i18n="storePilotDescription">
-            Automates Chrome Web Store listing work: field autofill, screenshots, descriptions, and privacy form text.
-          </p>
-          <div class="project-meta" aria-label="Project metadata">
-            <span>Firefox v1.1.3</span>
-            <span data-i18n="storePilotDownloads">3 weekly downloads</span>
-            <span data-i18n="storePilotUsers">1 active user</span>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-card-header">
-            <span data-i18n="projectStatusPending">Pending review</span>
-            <div class="project-links">
-              <a href="https://github.com/molodchyk/lockscreen-audio-guard" aria-label="Lockscreen Audio Guard on GitHub">GitHub</a>
-            </div>
-          </div>
-          <h3>Lockscreen Audio Guard</h3>
-          <p data-i18n="lockscreenDescription">
-            Stops browser audio when the computer locks and prevents lock-screen media controls from resuming sound.
-          </p>
-          <div class="project-meta" aria-label="Project metadata">
-            <span>Chrome v1.0.0</span>
-            <span data-i18n="lockscreenCreated">Created Jun 9, 2026</span>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-card-header">
-            <span data-i18n="projectStatusPrototype">Prototype</span>
-            <div class="project-links">
-              <a href="https://github.com/molodchyk/ConsentBlur" aria-label="ConsentBlur on GitHub">GitHub</a>
-            </div>
-          </div>
-          <h3>ConsentBlur</h3>
-          <p data-i18n="consentBlurDescription">
-            A local-first media safety prototype that progressively blurs risky or unwanted image previews.
-          </p>
-          <div class="project-meta" aria-label="Project metadata">
-            <span>Extension v0.1.0</span>
-            <span data-i18n="projectStatusPrototype">Prototype</span>
-          </div>
-        </article>
-        <article class="project-card">
-          <div class="project-card-header">
-            <span data-i18n="projectStatusPlanned">Planned</span>
-            <div class="project-links">
-              <a href="https://github.com/molodchyk/Defense_against_Distractions_Windows" aria-label="DaD Windows on GitHub">GitHub</a>
-            </div>
-          </div>
-          <h3>DaD Windows</h3>
-          <p data-i18n="dadWindowsDescription">
-            A planned native Windows companion for system idle, lock, app, and Pomodoro signals that a browser extension cannot own alone.
-          </p>
-        </article>
-        <article class="project-card">
-          <div class="project-card-header">
-            <span data-i18n="projectStatusThis">This site</span>
-            <div class="project-links">
-              <a href="https://github.com/molodchyk/molodchyk.com" aria-label="molodchyk.com on GitHub">GitHub</a>
-            </div>
-          </div>
-          <h3>molodchyk.com</h3>
-          <p data-i18n="siteDescription">
-            A public home base for current work, project notes, and GitHub-visible activity.
-          </p>
-        </article>
+          <a class="text-link outbound github-profile" href="https://github.com/molodchyk" data-i18n="githubProfile">View GitHub profile</a>
+        </section>
       </div>
-    </section>
-    <section class="section split-section" id="now" aria-labelledby="now-title">
-      <div class="section-heading compact-heading">
-        <p class="eyebrow" data-i18n="nowEyebrow">Now</p>
-        <h2 id="now-title" data-i18n="nowTitle">Current focus</h2>
-      </div>
-      <div class="now-list">
-        <article>
-          <span data-i18n="nowOneLabel">Product</span>
-          <h3 data-i18n="nowOneTitle">Defense Against Distractions release readiness</h3>
-          <p data-i18n="nowOneText">
-            Tightening the browser extension around plans, diagnostics, Pomodoro, and intent-coherence behavior.
-          </p>
-        </article>
-        <article>
-          <span data-i18n="nowTwoLabel">Research</span>
-          <h3 data-i18n="nowTwoTitle">Attention control systems</h3>
-          <p data-i18n="nowTwoText">
-            Exploring practical defenses against drift, recommender capture, and destructive browsing trajectories.
-          </p>
-        </article>
-      </div>
-    </section>
-    <section class="section github-section" aria-labelledby="github-title">
-      <div class="section-heading">
-        <p class="eyebrow" data-i18n="githubEyebrow">GitHub</p>
-        <h2 id="github-title" data-i18n="githubTitle">Public activity</h2>
-        <p data-i18n="githubIntro">
-          Recent public repositories from GitHub. This uses the public GitHub API in the browser with no token and no backend.
-        </p>
-      </div>
-      <div class="repo-grid" id="repoGrid" aria-live="polite">
-        <article class="repo-card">
-          <span data-i18n="githubLoading">Loading public repositories...</span>
-        </article>
-      </div>
-    </section>
-    <section class="section about-section" id="about" aria-labelledby="about-title">
-      <div class="section-heading">
-        <p class="eyebrow" data-i18n="aboutEyebrow">About</p>
-        <h2 id="about-title" data-i18n="aboutTitle">Practical software, direct feedback loops</h2>
-      </div>
-      <div class="about-copy">
-        <p data-i18n="aboutTextOne">
-          I like software that earns its place by reducing friction, preserving attention, or making a system easier to understand.
-        </p>
-        <p data-i18n="aboutTextTwo">
-          My current focus is Defense Against Distractions: a local-first protection system that treats distraction as more than a list of bad websites.
-        </p>
-      </div>
-    </section>
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
-      <div>
-        <p class="eyebrow" data-i18n="contactEyebrow">Contact</p>
-        <h2 id="contact-title" data-i18n="contactTitle">Send a direct signal</h2>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:molodchykr@gmail.com">molodchykr@gmail.com</a>
-        <a href="https://github.com/molodchyk">github.com/molodchyk</a>
-      </div>
-    </section>
+    </div>
+
+    <div class="about-contact page-shell">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title" data-i18n="aboutTitle">About me</h2>
+        <p data-i18n="aboutTextOne">I’m Oleksandr Molodchyk, a software developer who likes making everyday tools easier to use and easier to understand.</p>
+        <p data-i18n="aboutTextTwo">I care about the settings that shape your day, from what plays in your browser to what stays on your own computer.</p>
+      </section>
+      <section class="contact-panel" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title" data-i18n="contactTitle">Let’s talk</h2>
+        <p data-i18n="contactIntro">Have feedback or an idea for a project?</p>
+        <div class="contact-links">
+          <a class="button" href="mailto:molodchykr@gmail.com" data-i18n="contactEmail">Email me</a>
+          <a class="text-link outbound" href="https://github.com/molodchyk">GitHub</a>
+        </div>
+      </section>
+    </div>
   </main>
-  <footer class="site-footer">
-    <span>&copy; <span id="year">2023 - 2026</span> Oleksandr Molodchyk</span>
-    <a href="https://github.com/molodchyk/molodchyk.com" data-i18n="footerSource">Source</a>
+
+  <footer class="site-footer page-shell">
+    <span>&copy; <span id="year">2023–2026</span> Oleksandr Molodchyk</span>
+    <a class="outbound" href="https://github.com/molodchyk/molodchyk.com" data-i18n="footerSource">Site source</a>
   </footer>
-  <script type="module" src="site.js?v=20260626-1"></script>
+  <script type="module" src="site.js?v=20261203"></script>
 </body>
 </html>

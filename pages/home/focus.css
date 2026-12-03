@@ -1,0 +1,120 @@
+.focus-demo {
+  min-width: 0;
+}
+
+.focus-panel {
+  --focus: #fff;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1.19;
+  min-height: 20rem;
+  overflow: hidden;
+  border-radius: 1.24rem;
+  background: #080d20;
+  color: #fafaff;
+  container-type: inline-size;
+}
+
+.focus-art {
+  position: absolute;
+  z-index: -1;
+  inset: 6% 0 auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(transparent, black 12%);
+}
+
+.focus-heading {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1rem, 2.25vw, 1.85rem) clamp(1rem, 2.5vw, 2rem) 0;
+}
+
+.focus-heading h2 {
+  font-size: clamp(1.25rem, 2.15vw, 1.85rem);
+  letter-spacing: -.035em;
+}
+
+.focus-heading a {
+  display: inline-block;
+  margin-top: .16rem;
+  color: #c5cbdf;
+  font-size: clamp(.88rem, 1.25vw, 1.08rem);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.focus-heading a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.focus-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(.6rem, 1.3vw, 1.1rem);
+  transform: translateY(10%);
+  pointer-events: none;
+}
+
+.timer-value {
+  color: #fafaff;
+  font-size: clamp(3.35rem, 6vw, 5.7rem);
+  font-size: clamp(3.35rem, 15cqi, 5.7rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+
+.timer-actions {
+  display: flex;
+  justify-content: center;
+  gap: .38rem;
+  pointer-events: auto;
+}
+
+.timer-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .35rem .78rem;
+  border: 1px solid transparent;
+  border-radius: .6rem;
+  cursor: pointer;
+  font-size: clamp(.83rem, 1.15vw, 1rem);
+  font-weight: 800;
+}
+
+.timer-toggle {
+  background: #f8f9ff;
+  color: #141831;
+}
+
+.timer-toggle:hover {
+  background: #e2e8ff;
+}
+
+.timer-reset {
+  background: transparent;
+  color: #fafaff;
+}
+
+.timer-reset:hover {
+  border-color: #b4c0ff;
+  background: #262e53;
+}
+
+.focus-caption {
+  min-height: 1.4em;
+  margin-top: .42rem;
+  color: var(--muted);
+  font-size: .86rem;
+  text-align: end;
+}

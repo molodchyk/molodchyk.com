@@ -1,5 +1,5 @@
-@import "../styles/tokens.css";
-@import "../styles/base.css";
+@import "../styles/tokens.css?v=20261203";
+@import "../styles/base.css?v=20261203";
 
 header,
 main {
@@ -7,10 +7,27 @@ main {
   margin-inline: auto;
 }
 
-header {
+.archive-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
   padding-block: 1.5rem;
   border-bottom: 1px solid var(--line);
   font-weight: 700;
+}
+
+.archive-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .9rem;
+  font-size: .9rem;
+}
+
+.archive-header [aria-current="page"] {
+  color: var(--ink);
+  text-decoration: none;
 }
 
 main {
@@ -51,7 +68,7 @@ p {
 }
 
 a {
-  color: var(--teal-dark);
+  color: var(--accent);
   text-underline-offset: 0.18em;
 }
 

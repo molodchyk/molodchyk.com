@@ -1,1 +1,1 @@
-export { initializeHomePage } from '../../pages/home/index.js';
+export { initializeHomePage } from '../../pages/home/index.js?v=20261203';

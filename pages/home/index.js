@@ -1,26 +1,32 @@
-import { applyThemeMode, getSavedThemeMode, initializeThemeSwitcher } from '../../scripts/app/theme.js';
-import { createLanguageController } from '../../scripts/app/language.js';
-import { loadGithubRepos } from '../../scripts/features/github-repos/index.js';
-import { translations } from './copy.js';
-
-function initializeYear() {
-  const year = document.getElementById('year');
-  if (year) {
-    const startYear = 2023;
-    const currentYear = new Date().getFullYear();
-    year.textContent = currentYear > startYear ? startYear + ' - ' + currentYear : String(startYear);
-  }
-}
+import { applyThemeMode, getSavedThemeMode, initializeThemeSwitcher } from '../../scripts/app/theme.js?v=20261203';
+import { createLanguageController } from '../../scripts/app/language.js?v=20261203';
+import { initializeGithubRepos } from '../../scripts/features/github-repos/index.js?v=20261203';
+import { translations } from './copy.js?v=20261203';
+import { initializeFocusTimer } from './focusTimer.js';
 
 export function initializeHomePage() {
-  const initialThemeMode = getSavedThemeMode();
-  applyThemeMode(initialThemeMode);
+  applyThemeMode(getSavedThemeMode());
   initializeThemeSwitcher();
 
   const languageController = createLanguageController(translations);
-  const initialLanguage = languageController.getInitialLanguage();
-  languageController.applyLanguage(initialLanguage);
-  languageController.initializeLanguageSwitcher(language => loadGithubRepos(language));
-  initializeYear();
-  loadGithubRepos(initialLanguage);
+  const language = languageController.applyLanguage(languageController.getInitialLanguage());
+  const getCopy = () => translations[document.documentElement.lang];
+  const localizeRepos = initializeGithubRepos(getCopy);
+  const archiveLinks = document.querySelectorAll('[data-archive-link]');
+
+  function localizeArchiveLinks(selectedLanguage) {
+    const archivePath = selectedLanguage === 'vi' ? 'mail-archive/vi/' : 'mail-archive/';
+    archiveLinks.forEach(link => { link.href = archivePath; });
+  }
+
+  localizeArchiveLinks(language);
+  languageController.initializeLanguageSwitcher(selectedLanguage => {
+    localizeArchiveLinks(selectedLanguage);
+    localizeRepos();
+  });
+  document.querySelector('.header-controls').hidden = false;
+
+  initializeFocusTimer(document.querySelector('[data-focus-timer]'), getCopy);
+  const year = String(Math.max(new Date().getFullYear(), 2023));
+  document.getElementById('year').textContent = year === '2023' ? year : '2023–' + year;
 }

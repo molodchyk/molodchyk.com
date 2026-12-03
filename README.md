@@ -19,7 +19,8 @@ The website and browser extensions are separate projects with separate release s
 
 ## What This Contains
 
-- A localized homepage with project cards, current-focus copy, contact links, and public GitHub repository cards.
+- A localized homepage with a focus timer demo, selected projects, contact links, and recent public GitHub activity.
+- A Molodchyk Mail Archive homepage and privacy policy at `/mail-archive/`.
 - A MotionBlock uninstall feedback page at `/motionblock/uninstall/`.
 - A YouTube Mix Blocker uninstall feedback page at `/youtube-mix-blocker/uninstall/`.
 - Static assets and no-build JavaScript/CSS modules.
@@ -34,7 +35,7 @@ This is a no-build GitHub Pages site. Source files are served directly.
 - `styles.css` is a thin CSS entry that imports shared and page-owned styles.
 - `pages/home/` owns homepage copy, initialization, and page-specific styles.
 - `scripts/app/` owns shared page behavior such as language and theme switching.
-- `scripts/features/github-repos/` owns public GitHub repository loading and rendering.
+- `scripts/features/github-repos/` loads and renders recent public pushes. The homepage contains static repository links for when GitHub is unavailable.
 - `scripts/platform/` owns small browser/platform helpers.
 - `motionblock/uninstall/` owns the MotionBlock uninstall feedback page, its localized copy, query-parameter normalization, form field wiring, and page-specific styles.
 - `youtube-mix-blocker/uninstall/` owns the YouTube Mix Blocker uninstall feedback page, its localized copy, query-parameter normalization, form field wiring, and page-specific styles.
@@ -57,7 +58,7 @@ The form actions are defined in `motionblock/uninstall/index.html` and `youtube-
 
 The main site:
 
-- uses the public GitHub API in the browser without a token;
+- requests public repository activity from the GitHub API when that section nears the viewport;
 - has no backend, database, serverless function, or authenticated API call;
 - does not use analytics, ads, trackers, session replay, or remote executable scripts;
 - stores only local UI preferences such as language and theme in browser storage.
@@ -74,7 +75,9 @@ Submitted feedback is user data and should be treated as private even though the
 
 ## Localization
 
-The homepage currently supports English, German, and Ukrainian.
+The homepage supports English, German, Ukrainian, and Vietnamese. Pass `?lang=vi` to open the Vietnamese homepage directly.
+
+The Mail Archive has English pages under `/mail-archive/` and Vietnamese pages under `/mail-archive/vi/`.
 
 The uninstall feedback pages support the same 66 Chrome Web Store visible locales as the Chrome extensions. English regional variants use the English base copy, and compatible browser language tags such as `es_419`, `pt`, and Chinese script or region variants are mapped through locale aliases. Right-to-left layout is enabled for Arabic, Persian, Hebrew, and Urdu.
 
@@ -109,6 +112,8 @@ The workflow prepares `_site/` manually. If a new deployed top-level folder is a
 After pushing a site change, verify:
 
 - `https://molodchyk.com/`
+- `https://molodchyk.com/?lang=vi`
+- `https://molodchyk.com/mail-archive/` and its English and Vietnamese privacy pages
 - `https://molodchyk.com/motionblock/uninstall/?source=chrome&version=1.0.1&lang=en`
 - `https://molodchyk.com/youtube-mix-blocker/uninstall/?source=chrome&version=1.5.4&lang=en`
 

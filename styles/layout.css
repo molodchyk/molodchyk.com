@@ -1,148 +1,122 @@
+.page-shell {
+  width: min(calc(100% - 2 * var(--gutter)), var(--site-width));
+  margin-inline: auto;
+}
+
 .site-header {
   position: sticky;
+  z-index: 5;
   top: 0;
-  z-index: 10;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  background: var(--bg);
+}
+
+.header-inner {
+  display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 16px 28px;
+  min-height: 4.75rem;
+  gap: clamp(1rem, 2.5vw, 2.6rem);
   border-bottom: 1px solid var(--line);
-  background: var(--header-bg);
-  backdrop-filter: blur(12px);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  flex: 1 0 auto;
+  gap: .7rem;
+  font-size: clamp(.98rem, 1.4vw, 1.24rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
   text-decoration: none;
 }
 
-.brand span {
+.brand-mark {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
   place-items: center;
-  border-radius: 8px;
-  background: var(--ink);
-  color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 800;
+  border-radius: .5rem;
+  background: var(--cobalt);
+  color: white;
+  font-size: .99rem;
+  letter-spacing: -.055em;
 }
 
-.brand strong {
-  font-size: 0.95rem;
+.main-nav,
+.header-controls,
+.theme-switcher,
+.language-switcher {
+  display: flex;
+  align-items: center;
 }
 
 .main-nav {
-  display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px;
-}
-
-.main-nav a,
-.language-switcher button,
-.theme-switcher button,
-.hero-actions a,
-.contact-links a,
-.project-card-header a,
-.site-footer a {
-  min-height: 38px;
-  border-radius: 8px;
-  text-decoration: none;
+  gap: .2rem clamp(.35rem, 1.25vw, 1.1rem);
 }
 
 .main-nav a {
   display: inline-flex;
   align-items: center;
-  padding: 8px 10px;
-  color: var(--muted);
-  font-weight: 700;
+  min-height: 2.75rem;
+  padding-inline: .25rem;
+  font-size: .91rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.main-nav a:hover {
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .header-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 10px;
+  gap: .6rem;
 }
 
-.main-nav a:hover,
-.site-footer a:hover {
-  color: var(--ink);
+.theme-switcher,
+.language-switcher {
+  gap: .1rem;
+  padding-inline-start: .55rem;
+  border-inline-start: 1px solid var(--line);
 }
 
-.language-switcher,
-.theme-switcher {
-  display: inline-flex;
-  gap: 4px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-}
-
-.language-switcher button,
-.theme-switcher button {
+.theme-switcher button,
+.language-switcher button {
+  display: grid;
+  min-width: 2.2rem;
+  min-height: 2.45rem;
+  padding: .2rem .28rem;
+  place-items: center;
   border: 0;
+  border-radius: .4rem;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 800;
-  padding: 7px 8px;
+  font-size: .81rem;
+  font-weight: 780;
 }
 
-.theme-switcher {
-  gap: 2px;
-  padding: 2px;
+.language-switcher {
+  font-family: system-ui, sans-serif;
 }
 
-.theme-switcher button {
-  display: grid;
-  width: 34px;
-  min-width: 34px;
-  place-items: center;
-  padding: 0;
+.header-controls button:hover,
+.header-controls button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--accent);
+}
+
+.header-controls button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 .theme-switcher svg {
-  width: 17px;
-  height: 17px;
+  width: 1.1rem;
+  height: 1.1rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.9;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.theme-switcher button:hover {
-  color: var(--ink);
-  background: var(--surface-soft);
-}
-
-.theme-switcher button:focus-visible,
-.language-switcher button:focus-visible,
-.main-nav a:focus-visible,
-.brand:focus-visible {
-  outline: 2px solid var(--teal);
-  outline-offset: 2px;
-}
-
-.theme-switcher button[aria-pressed="true"] {
-  background: var(--surface-soft);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-}
-
-.language-switcher button[aria-pressed="true"] {
-  background: var(--teal);
-  color: var(--on-accent);
-}
-
-main {
-  overflow: hidden;
 }

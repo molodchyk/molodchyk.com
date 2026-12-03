@@ -1,5 +1,5 @@
 import { readStorage, writeStorage } from '../platform/storage.js';
-import { setLocalizedText, setPressedState } from '../platform/dom.js';
+import { setLocalizedContent, setPressedState } from '../platform/dom.js?v=20261203';
 
 export const languageStorageKey = 'siteLanguage';
 export const languageSourceStorageKey = 'siteLanguageSource';
@@ -43,14 +43,16 @@ export function createLanguageController(translations) {
   }
 
   function getInitialLanguage() {
-    return getSavedLanguage() || getSystemLanguage();
+    const linkedLanguage = normalizeLanguage(new URLSearchParams(location.search).get('lang'));
+    return linkedLanguage || getSavedLanguage() || getSystemLanguage();
   }
 
   function applyLanguage(language, options = {}) {
     const selectedLanguage = normalizeLanguage(language) || getSystemLanguage();
     const dictionary = translations[selectedLanguage] || translations.en;
     document.documentElement.lang = selectedLanguage;
-    setLocalizedText(dictionary, translations.en);
+    setLocalizedContent(dictionary, translations.en);
+    document.title = dictionary.pageTitle;
     setPressedState('[data-language]', selectedLanguage, element => element.dataset.language);
 
     if (options.persist) {
@@ -65,6 +67,9 @@ export function createLanguageController(translations) {
     document.querySelectorAll('[data-language]').forEach(button => {
       button.addEventListener('click', () => {
         const selectedLanguage = applyLanguage(button.dataset.language, { persist: true });
+        const url = new URL(location.href);
+        url.searchParams.set('lang', selectedLanguage);
+        history.replaceState(history.state, '', url);
         onLanguageChange?.(selectedLanguage);
       });
     });

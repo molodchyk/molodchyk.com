@@ -1,61 +1,44 @@
 :root {
   color-scheme: light;
-  --bg: #f6f8fb;
-  --surface: #ffffff;
-  --surface-soft: #edf2f7;
-  --ink: #121722;
-  --muted: #5c6675;
-  --line: #d6deea;
-  --line-strong: #b8c4d4;
-  --teal: #00796b;
-  --teal-dark: #005f55;
-  --blue: #254f9a;
-  --amber: #b9770e;
-  --rose: #b33a4b;
-  --header-bg: rgba(246, 248, 251, 0.92);
-  --media-frame: rgba(255, 255, 255, 0.48);
-  --on-accent: #ffffff;
-  --shadow: 0 22px 60px rgba(32, 45, 67, 0.10);
+  --bg: #f8f7f3;
+  --ink: #171923;
+  --muted: #505666;
+  --line: #cfd1df;
+  --accent: #233bcf;
+  --accent-hover: #162aa7;
+  --active: #e9edff;
+  --activity-bg: #eceeff;
+  --focus: #304bef;
+  --cobalt: #243bd7;
+  --gutter: clamp(1.125rem, 4vw, 4.5rem);
+  --site-width: 82rem;
+  --header-offset: 6rem;
 }
 
 :root[data-theme-mode="dark"] {
   color-scheme: dark;
-  --bg: #101419;
-  --surface: #171d24;
-  --surface-soft: #222a34;
-  --ink: #eef3f8;
-  --muted: #a9b5c4;
-  --line: #303a46;
-  --line-strong: #4d5b6a;
-  --teal: #64d8cc;
-  --teal-dark: #43c2b5;
-  --blue: #8eb4ff;
-  --amber: #f0b85d;
-  --rose: #ff8798;
-  --header-bg: rgba(16, 20, 25, 0.92);
-  --media-frame: rgba(255, 255, 255, 0.14);
-  --on-accent: #06201d;
-  --shadow: 0 22px 60px rgba(0, 0, 0, 0.36);
+  --bg: #11131c;
+  --ink: #f4f4fa;
+  --muted: #b7bdce;
+  --line: #393e54;
+  --accent: #adbaff;
+  --accent-hover: #d3dbff;
+  --active: #252e52;
+  --activity-bg: #1b2036;
+  --focus: #a7b6ff;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-theme-mode="system"] {
+  :root:not([data-theme-mode="bright"]) {
     color-scheme: dark;
-    --bg: #101419;
-    --surface: #171d24;
-    --surface-soft: #222a34;
-    --ink: #eef3f8;
-    --muted: #a9b5c4;
-    --line: #303a46;
-    --line-strong: #4d5b6a;
-    --teal: #64d8cc;
-    --teal-dark: #43c2b5;
-    --blue: #8eb4ff;
-    --amber: #f0b85d;
-    --rose: #ff8798;
-    --header-bg: rgba(16, 20, 25, 0.92);
-    --media-frame: rgba(255, 255, 255, 0.14);
-    --on-accent: #06201d;
-    --shadow: 0 22px 60px rgba(0, 0, 0, 0.36);
+    --bg: #11131c;
+    --ink: #f4f4fa;
+    --muted: #b7bdce;
+    --line: #393e54;
+    --accent: #adbaff;
+    --accent-hover: #d3dbff;
+    --active: #252e52;
+    --activity-bg: #1b2036;
+    --focus: #a7b6ff;
   }
 }

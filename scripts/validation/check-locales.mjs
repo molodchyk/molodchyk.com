@@ -107,6 +107,13 @@ for (const [locale, copy] of Object.entries(translations)) {
   compareKeys(`home ${locale}`, translations.en, copy);
 }
 
+const homeHtml = readText('index.html');
+for (const [, key] of homeHtml.matchAll(/\bdata-i18n(?:-(?:label|title|content))?="([^"]+)"/g)) {
+  if (!Object.hasOwn(translations.en, key)) {
+    errors.push(`Home page missing translation for ${key}.`);
+  }
+}
+
 checkUninstallLocales({
   aliases: YMB_LOCALE_ALIASES,
   baseCopy: YMB_BASE_COPY,

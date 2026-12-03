@@ -1,5 +1,5 @@
 import { readStorage, writeStorage } from '../platform/storage.js';
-import { setPressedState } from '../platform/dom.js';
+import { setPressedState } from '../platform/dom.js?v=20261203';
 
 export const themeModes = ['system', 'bright', 'dark'];
 export const themeStorageKey = 'siteThemeMode';
@@ -16,7 +16,7 @@ export function getSavedThemeMode() {
 export function updateThemeColor(resolvedTheme) {
   const meta = document.getElementById('theme-color-meta');
   if (meta) {
-    meta.setAttribute('content', resolvedTheme === 'dark' ? '#101419' : '#f6f8fb');
+    meta.setAttribute('content', resolvedTheme === 'dark' ? '#11131c' : '#f8f7f3');
   }
 }
 
@@ -45,7 +45,7 @@ export function initializeThemeSwitcher() {
   }
 
   const handleSystemThemeChange = () => {
-    if (getSavedThemeMode() === 'system') {
+    if (document.documentElement.dataset.themeMode === 'system') {
       applyThemeMode('system');
     }
   };
