@@ -37,8 +37,8 @@ This is a no-build GitHub Pages site. Source files are served directly.
 - `scripts/app/` owns shared page behavior such as language and theme switching.
 - `scripts/features/github-repos/` loads and renders recent public pushes. The homepage contains static repository links for when GitHub is unavailable.
 - `scripts/platform/` owns small browser/platform helpers.
-- `motionblock/uninstall/` owns the MotionBlock uninstall feedback page, its localized copy, query-parameter normalization, form field wiring, and page-specific styles.
-- `youtube-mix-blocker/uninstall/` owns the YouTube Mix Blocker uninstall feedback page, its localized copy, query-parameter normalization, form field wiring, and page-specific styles.
+- `motionblock/uninstall/` and `youtube-mix-blocker/uninstall/` own their feedback pages, localized copy, and form behavior.
+- `styles/uninstall-feedback.css` styles both feedback pages using shared site foundations.
 - `docs/website-modularization-playbook.md` defines the target structure, file-size budgets, folder-density budgets, and migration rules.
 
 The public URL structure is part of the contract. Do not move deployed paths without updating the GitHub Pages workflow and verifying the live route.

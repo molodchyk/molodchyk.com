@@ -15,6 +15,20 @@ import {
   getSafeLanguageTag,
   RTL_LOCALES as YMB_RTL_LOCALES
 } from '../../youtube-mix-blocker/uninstall/params.js';
+import { readText, stripQuery } from './lib.mjs';
+
+for (const project of ['motionblock', 'youtube-mix-blocker']) {
+  const directory = `${project}/uninstall`;
+  const html = readText(`${directory}/index.html`);
+  const stylesheets = Array.from(
+    html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/gi),
+    ([, href]) => stripQuery(href)
+  );
+  assert.deepEqual(stylesheets, ['uninstall.css'], `${project} must load its own stylesheet entry`);
+  assert.match(readText(`${directory}/uninstall.css`), /\.\.\/\.\.\/styles\/uninstall-feedback\.css\b/);
+}
+
+assert.doesNotMatch(readText('styles/uninstall-feedback.css'), /pages\/home\/|["\/]styles\.css\b/);
 
 assert.equal(getYmbSafeFeedbackSource('chrome'), 'chrome');
 assert.equal(getYmbSafeFeedbackSource('firefox'), 'firefox');
@@ -146,4 +160,4 @@ const motionBlockCopyText = JSON.stringify(MOTIONBLOCK_LOCALE_COPY);
 assert.equal(motionBlockCopyText.includes('YouTube'), false);
 assert.equal(motionBlockCopyText.includes('Mix Blocker'), false);
 
-console.log('Uninstall localization and parameter tests passed.');
+console.log('Uninstall stylesheet, localization, and parameter tests passed.');
