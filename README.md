@@ -23,6 +23,7 @@ The website and browser extensions are separate projects with separate release s
 - A Molodchyk Mail Archive homepage and privacy policy at `/mail-archive/`.
 - A MotionBlock uninstall feedback page at `/motionblock/uninstall/`.
 - A YouTube Mix Blocker uninstall feedback page at `/youtube-mix-blocker/uninstall/`.
+- A shared uninstall feedback page at `/extensions/uninstall/` for the other browser extensions.
 - Static assets and no-build JavaScript/CSS modules.
 - Public architecture and maintenance notes in `docs/`.
 
@@ -37,8 +38,9 @@ This is a no-build GitHub Pages site. Source files are served directly.
 - `scripts/app/` owns shared page behavior such as language and theme switching.
 - `scripts/features/github-repos/` loads and renders recent public pushes. The homepage contains static repository links for when GitHub is unavailable.
 - `scripts/platform/` owns small browser/platform helpers.
-- `motionblock/uninstall/` and `youtube-mix-blocker/uninstall/` own their feedback pages, localized copy, and form behavior.
-- `styles/uninstall-feedback.css` styles both feedback pages using shared site foundations.
+- `motionblock/uninstall/` and `youtube-mix-blocker/uninstall/` own their product-specific feedback pages.
+- `extensions/uninstall/` owns the shared survey, product registry, and metadata handling.
+- `styles/uninstall-feedback.css` styles the feedback pages using shared site foundations.
 - `docs/website-modularization-playbook.md` defines the target structure, file-size budgets, folder-density budgets, and migration rules.
 
 The public URL structure is part of the contract. Do not move deployed paths without updating the GitHub Pages workflow and verifying the live route.
@@ -52,7 +54,7 @@ MotionBlock: https://formspree.io/f/mdaryvjp
 YouTube Mix Blocker: https://formspree.io/f/xykqwgqe
 ```
 
-The form actions are defined in `motionblock/uninstall/index.html` and `youtube-mix-blocker/uninstall/index.html`.
+The shared page accepts the product slug, browser source, extension version, and UI language in the URL fragment. The source identifies the package's browser target. Each product has its own Formspree inbox in the Browser Extensions project. The shared page selects the endpoint from the product registry in `extensions/uninstall/metadata.js` and includes the validated metadata with the voluntary submission. When adding a product, create its inbox, add its Formspree ID to the registry, place its icon at `assets/extension-icons/<product-slug>.png`, and use the same product slug in the extension's background script. Deploy the website before distributing extension builds that point to the shared page.
 
 ## Privacy Boundaries
 
@@ -63,13 +65,15 @@ The main site:
 - does not use analytics, ads, trackers, session replay, or remote executable scripts;
 - stores only local UI preferences such as language and theme in browser storage.
 
-The uninstall feedback pages:
+The MotionBlock and YouTube Mix Blocker feedback pages:
 
 - posts optional feedback to the project-specific Formspree endpoint;
 - accepts only generic `source`, `version`, and `lang` query parameters;
 - normalizes submitted hidden fields before sending them;
 - stores the first sanitized uninstall metadata in `sessionStorage` so a reload without query parameters keeps the original `source`, `version`, and language for that tab/session;
 - do not include extension user IDs, install IDs, browsing history, page URLs, settings, counters, diagnostics, or page content.
+
+The shared page posts the same optional feedback fields and adds `product` for filtering the Formspree submissions and exports. The browser keeps the fragment out of the page request, so the survey metadata is sent with the form submission.
 
 Submitted feedback is user data and should be treated as private even though the Formspree endpoint is visible in the public source.
 
@@ -80,6 +84,8 @@ The homepage supports English, German, Ukrainian, and Vietnamese. Pass `?lang=vi
 The Mail Archive has English pages under `/mail-archive/` and Vietnamese pages under `/mail-archive/vi/`.
 
 The uninstall feedback pages support the same 66 Chrome Web Store visible locales as the Chrome extensions. English regional variants use the English base copy, and compatible browser language tags such as `es_419`, `pt`, and Chinese script or region variants are mapped through locale aliases. Right-to-left layout is enabled for Arabic, Persian, Hebrew, and Urdu.
+
+The shared form reuses those translations for common fields. Its new reason, metadata notice, and invalid link message are available in English, German, Ukrainian, and Vietnamese, with English fallback.
 
 Keep machine field names, endpoint URLs, and hidden form semantics stable across locales so feedback remains analyzable.
 
@@ -99,7 +105,7 @@ rg -n -i "password|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|be
 - local module, stylesheet, and deployed asset references;
 - homepage and uninstall locale key parity;
 - Formspree field-name stability;
-- uninstall query-parameter normalization;
+- uninstall URL normalization and shared form fields;
 - file-size budgets;
 - folder-density budgets.
 
@@ -116,6 +122,7 @@ After pushing a site change, verify:
 - `https://molodchyk.com/mail-archive/` and its English and Vietnamese privacy pages
 - `https://molodchyk.com/motionblock/uninstall/?source=chrome&version=1.0.1&lang=en`
 - `https://molodchyk.com/youtube-mix-blocker/uninstall/?source=chrome&version=1.5.4&lang=en`
+- `https://molodchyk.com/extensions/uninstall/#product=storepilot&source=firefox&version=1.3.3&lang=en`
 
 ## Public Repo Hygiene
 

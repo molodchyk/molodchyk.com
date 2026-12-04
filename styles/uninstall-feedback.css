@@ -35,6 +35,21 @@
   overflow-wrap: anywhere;
 }
 
+.feedback-product {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.feedback-product[hidden] {
+  display: none;
+}
+
+.feedback-product img {
+  flex: none;
+  object-fit: contain;
+}
+
 .uninstall-copy .eyebrow {
   color: var(--accent);
   font-size: .88rem;

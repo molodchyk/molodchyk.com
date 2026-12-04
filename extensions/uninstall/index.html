@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Optional uninstall feedback for Molodchyk browser extensions.">
+  <title>Extension uninstall feedback</title>
+  <link rel="icon" id="feedback-favicon" type="image/png" href="../../assets/site-icon.png">
+  <link rel="stylesheet" href="../../styles/uninstall-feedback.css?v=20261204">
+  <script type="module" src="./uninstall.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="brand" href="../../">Oleksandr Molodchyk</a>
+    </div>
+  </header>
+
+  <main class="uninstall-main">
+    <section class="uninstall-layout" aria-labelledby="feedback-title">
+      <div class="uninstall-copy">
+        <div class="feedback-product" id="feedback-product" hidden>
+          <img id="product-icon" width="40" height="40" alt="">
+          <p class="eyebrow" id="product-name"></p>
+        </div>
+        <h1 id="feedback-title" data-i18n="headline">Help improve the extension</h1>
+        <p class="intro" id="feedback-intro" hidden></p>
+        <p class="privacy-note" id="feedback-privacy" hidden></p>
+        <p class="intro" id="feedback-unavailable" role="status" data-i18n="unavailable">
+          Open the feedback link from your browser after uninstalling the extension.
+        </p>
+      </div>
+
+      <form class="feedback-form" id="feedback-form" method="post" style="display: none">
+        <input type="hidden" name="subject">
+        <input type="hidden" name="product">
+        <input type="hidden" name="source">
+        <input type="hidden" name="version">
+        <input type="hidden" name="language">
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="reason" data-i18n="reasonLabel">Why did you uninstall?</label>
+          <select id="reason" name="reason" required>
+            <option value="" data-i18n="chooseOne">Choose one</option>
+            <option value="did_not_work_as_expected" data-i18n="reasonExpectations">It did not work as I expected</option>
+            <option value="site_compatibility" data-i18n="reasonSiteCompatibility">It did not work on a website I needed</option>
+            <option value="configuration" data-i18n="reasonConfiguration">It was confusing to configure</option>
+            <option value="bug_or_slowdown" data-i18n="reasonBugSlowdown">It caused a bug, slowdown, or compatibility issue</option>
+            <option value="no_longer_needed" data-i18n="reasonNoLongerNeeded">I no longer need it</option>
+            <option value="privacy_or_permissions" data-i18n="reasonPrivacyPermissions">Privacy or permission concern</option>
+            <option value="other" data-i18n="reasonOther">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="details" data-i18n="detailsLabel">What happened or what did you expect instead?</label>
+          <span id="details-help" data-i18n="detailsHelp">Optional. A sentence or two is enough.</span>
+          <textarea id="details" name="details" aria-describedby="details-help" autocomplete="off"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="feature" data-i18n="featureLabel">What feature would make you try it again?</label>
+          <span id="feature-help" data-i18n="featureHelp">Optional.</span>
+          <textarea id="feature" name="requested_feature" aria-describedby="feature-help" autocomplete="off"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="contact" data-i18n="contactLabel">Reply address</label>
+          <span id="contact-help" data-i18n="contactHelp">Optional. Only include this if you want a reply.</span>
+          <input id="contact" name="reply_address" type="email" aria-describedby="contact-help" autocomplete="email">
+        </div>
+
+        <button id="submit-feedback" type="submit" data-i18n="submit" disabled>Send feedback</button>
+        <p class="form-status" data-i18n="status">Feedback is processed by Formspree.</p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

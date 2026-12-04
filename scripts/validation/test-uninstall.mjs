@@ -16,6 +16,8 @@ import {
   RTL_LOCALES as YMB_RTL_LOCALES
 } from '../../youtube-mix-blocker/uninstall/params.js';
 import { readText, stripQuery } from './lib.mjs';
+import { getFeedbackCopy } from '../../extensions/uninstall/copy.js';
+import { getFeedbackMetadata } from '../../extensions/uninstall/metadata.js';
 
 for (const project of ['motionblock', 'youtube-mix-blocker']) {
   const directory = `${project}/uninstall`;
@@ -159,5 +161,40 @@ assert.deepEqual(motionBlockFirefoxMetadata, {
 const motionBlockCopyText = JSON.stringify(MOTIONBLOCK_LOCALE_COPY);
 assert.equal(motionBlockCopyText.includes('YouTube'), false);
 assert.equal(motionBlockCopyText.includes('Mix Blocker'), false);
+
+const sharedFormHtml = readText('extensions/uninstall/index.html');
+assert.match(sharedFormHtml, /id="feedback-form" method="post" style="display: none"/);
+assert.match(sharedFormHtml, /id="submit-feedback" type="submit"[^>]*\bdisabled/);
+const sharedFields = Array.from(sharedFormHtml.matchAll(/<(?:input|select|textarea)\b[^>]*\bname="([^"]+)"/g), ([, name]) => name);
+assert.deepEqual(sharedFields, [
+  'subject', 'product', 'source', 'version', 'language', '_gotcha', 'reason', 'details', 'requested_feature', 'reply_address'
+]);
+assert.match(readText('.github/workflows/pages.yml'), /cp -R extensions _site\/extensions/);
+
+for (const source of ['firefox', 'opera']) {
+  assert.deepEqual(getFeedbackMetadata('#product=storepilot&source=' + source + '&version=1.3.3&lang=pt_BR&extra=discard', 'de-DE'), {
+    product: 'storepilot',
+    productName: 'StorePilot',
+    endpoint: 'https://formspree.io/f/xyejgowk',
+    source,
+    version: '1.3.3',
+    language: 'pt-BR'
+  });
+}
+assert.deepEqual(getFeedbackMetadata('#product=constructor&source=bogus&version=1.3.3%3Cx%3E&lang=invalid%3Avalue', 'de-DE'), {
+  product: '',
+  productName: '',
+  endpoint: '',
+  source: 'unknown',
+  version: '',
+  language: 'en'
+});
+assert.equal(getFeedbackMetadata('', 'de-DE').product, '');
+assert.equal(getFeedbackMetadata('#product=discord-gif-blocker&source=chrome', 'de-DE').language, 'de-DE');
+assert.equal(getFeedbackMetadata('#product=discord-gif-blocker', 'en').endpoint, 'https://formspree.io/f/mvkrplkv');
+assert.equal(getFeedbackMetadata('#product=discord-search-blocker', 'en').endpoint, 'https://formspree.io/f/mrpkzjpj');
+for (const locale of Object.keys(MOTIONBLOCK_LOCALE_COPY)) {
+  assert.match(getFeedbackCopy(locale, 'StorePilot').intro, /StorePilot/, locale);
+}
 
 console.log('Uninstall stylesheet, localization, and parameter tests passed.');

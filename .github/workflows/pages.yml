@@ -39,6 +39,7 @@ jobs:
           cp -R scripts _site/scripts
           cp -R styles _site/styles
           cp -R mail-archive _site/mail-archive
+          cp -R extensions _site/extensions
           cp -R motionblock _site/motionblock
           cp -R youtube-mix-blocker _site/youtube-mix-blocker
 
