@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play one YouTube video without starting a Mix · Oleksandr Molodchyk</title>
+  <meta name="description" content="Keep a song in search results, open it on its own and preserve the timestamp. Leave a playlist you chose intact.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/youtube-mix/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Play one YouTube video without starting a Mix">
+  <meta property="og:description" content="Keep a song in search results, open it on its own and preserve the timestamp. Leave a playlist you chose intact.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/youtube-mix/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261213">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Skip to content</a>
+  <header class="archive-header">
+    <a href="/">Oleksandr Molodchyk</a>
+    <nav aria-label="Site">
+      <a href="/extensions/">All guides</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Play one YouTube video without starting a Mix</h1>
+    <p class="intro">If a song opens with a queue labeled Mix, you’re already inside a playlist. Turning off Autoplay won’t take the current video out of that queue.</p>
+    <h2>Play this video once</h2>
+    <p>In a desktop YouTube watch link, keep <code>v=</code> and the video ID. Keep <code>t=</code> if you want to start partway through. On a Mix link, remove the <code>list=RD…</code>, <code>start_radio</code> and <code>index</code> parameters, including the <code>&amp;</code> before each one.</p>
+    <p>Here’s the same example link before and after the edit.</p>
+    <pre><code>/watch?v=VIDEO_ID&amp;list=RDVIDEO_ID&amp;start_radio=1&amp;index=2&amp;t=20s
+
+/watch?v=VIDEO_ID&amp;t=20s</code></pre>
+    <p>Press Enter. The video should open at 0:20 without the Mix queue. Leave the address alone if you want to play an ordinary playlist in order.</p>
+    <h2>Keep songs in search results</h2>
+    <p>Sometimes YouTube offers the recording you want only as a Mix. If you have YouTube Mix Blocker installed, you can keep that result while hiding Mixes on Home.</p>
+    <ol>
+      <li>Open <strong>Blocking settings</strong> in the extension.</li>
+      <li>Under <strong>Hide Mix cards</strong>, clear <strong>Search results</strong>. Leave <strong>Home and other recommendations</strong> checked.</li>
+      <li>Keep <strong>Open selected videos without a Mix</strong> checked. Click the song again.</li>
+    </ol>
+    <figure>
+      <img src="keep-search.png" alt="Search results is clear. Home and other recommendations and Open selected videos without a Mix are checked." width="904" height="1078" loading="lazy">
+      <figcaption>The Firefox settings I used to keep the song in search. In a desktop test with sample links, the video opened on its own at 0:20 and a regular playlist kept its place.</figcaption>
+    </figure>
+    <p>To keep all the cards visible, choose <strong>Clean links only</strong>. This also changes direct Mix links. Pause blocking before opening a Mix you want to hear in full.</p>
+    <p><a href="https://www.youtube.com/watch?v=k6hLzhcaCc4">Watch the 36-second demo</a> · <a href="https://support.google.com/youtube/answer/9011078?hl=en">How YouTube Mixes work</a></p>
+    <aside aria-label="Extension links">
+      <h2>YouTube Mix Blocker</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-label="YouTube Mix Blocker on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=youtube-mix" aria-label="YouTube Mix Blocker on Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/YouTubeMixBlocker">Source code</a></div>
+    </aside>
+    <p class="next-guide"><a href="../stop-gifs/">Stop GIFs and autoplay</a> · <a href="/extensions/">All guides</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop looping GIFs and autoplay in Chrome · Oleksandr Molodchyk</title>
+  <meta name="description" content="Tell an animated image from a looping video, block the right one on one site and keep ordinary pictures visible.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/stop-gifs/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Stop looping GIFs and autoplay in Chrome">
+  <meta property="og:description" content="Tell an animated image from a looping video, block the right one on one site and keep ordinary pictures visible.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/stop-gifs/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261213">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Skip to content</a>
+  <header class="archive-header">
+    <a href="/">Oleksandr Molodchyk</a>
+    <nav aria-label="Site">
+      <a href="/extensions/">All guides</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Stop looping GIFs and autoplay in Chrome</h1>
+    <p class="intro">If a loop keeps moving after you turn off video autoplay, it may be an animated image. The opposite happens too. A site may label something “GIF” and serve a short, muted video.</p>
+    <h2>Identify one moving item first</h2>
+    <p>Right-click the moving item. A command such as <strong>Pause</strong> or <strong>Show controls</strong> points to video. An image menu points to a picture. Some sites replace this menu, so try changing just one setting and reload the page to check.</p>
+    <h2>Change only the site that bothers you</h2>
+    <p>In MotionBlock, open the popup on the affected page. Under <strong>Site media controls</strong>, choose <strong>Block here</strong> for the type of media you found. Leave the other controls on <strong>Use global</strong> while you test.</p>
+    <ol>
+      <li>For a moving image, start with <strong>GIFs</strong>. For an animated WebP or PNG, try <strong>Animated images</strong>.</li>
+      <li>For a loop that behaves like video, try <strong>GIFV</strong> or <strong>Autoplay</strong>. Check that clicking Play on a regular video still works.</li>
+      <li>If a page breaks, choose <strong>Allow this tab temporarily</strong> to compare. Choose <strong>Resume blocking</strong> when you’re done.</li>
+    </ol>
+    <p>Leave <strong>WebP</strong> off in the popup if you want normal WebP photos to stay visible. A file ending in <code>.webp</code> can be a still image.</p>
+    <h2>Only need this on Discord?</h2>
+    <p>Try Discord’s <a href="https://support.discord.com/hc/en-us/articles/360040613412-Reduced-Motion-Setting">Reduced Motion setting</a> for interface effects. To hide GIFs people send in chat, <a href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb">Discord GIF Blocker for Chrome</a> works on the Discord website. It won’t change the desktop app or remove the GIF picker.</p>
+    <aside aria-label="Extension links">
+      <h2>MotionBlock</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-label="MotionBlock on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/MotionBlock">Source code</a></div>
+    </aside>
+    <p class="next-guide"><a href="../mute-on-lock/">Mute browser audio on Windows lock</a> · <a href="/extensions/">All guides</a></p>
+  </main>
+</body>
+</html>

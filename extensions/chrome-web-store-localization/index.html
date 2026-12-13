@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fill Chrome Web Store descriptions in multiple languages · Oleksandr Molodchyk</title>
+  <meta name="description" content="Organize localized descriptions by filename, map them to dashboard languages and check the result before publishing.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/chrome-web-store-localization/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fill Chrome Web Store descriptions in multiple languages">
+  <meta property="og:description" content="Organize localized descriptions by filename, map them to dashboard languages and check the result before publishing.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/chrome-web-store-localization/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261213">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Skip to content</a>
+  <header class="archive-header">
+    <a href="/">Oleksandr Molodchyk</a>
+    <nav aria-label="Site">
+      <a href="/extensions/">All guides</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Fill Chrome Web Store descriptions in multiple languages</h1>
+    <p class="intro">When you’re updating several translations, keep one description per locale. Start with two languages and check that each lands in the right field before you fill the rest.</p>
+    <h2>Separate the listing from the extension UI</h2>
+    <p>The extension’s <code>_locales</code> folders contain interface messages. For the long descriptions in the Chrome Web Store dashboard, StorePilot reads plain text files named after each locale.</p>
+    <pre><code>my-extension/
+  store-listing/
+    chrome-web-store/
+      listing/
+        en.txt
+        de.txt
+        pt_BR.txt</code></pre>
+    <p>Put the English description in <code>en.txt</code>, German in <code>de.txt</code> and Brazilian Portuguese in <code>pt_BR.txt</code>. Only include languages you intend to change. Check the first sentence in each file before importing.</p>
+    <h2>Check the match before publishing</h2>
+    <ol>
+      <li>In Firefox, open StorePilot’s options. Choose <strong>Import project/folder</strong> and select your project folder. Confirm the active project.</li>
+      <li>Open the matching item in the <a href="https://chrome.google.com/webstore/devconsole/">Chrome Web Store Developer Dashboard</a>. Confirm the extension name and the item ID.</li>
+      <li>Choose <strong>Fill descriptions</strong>. Compare the reported matched locales with your filenames. Review any unmatched locales individually.</li>
+      <li>Switch between the English and German fields. Check the first and last lines, links and paragraph breaks. Review the saved draft before deciding whether to submit it.</li>
+    </ol>
+    <h2>What if a locale is missing?</h2>
+    <p>Compare the filename with the language selected in the dashboard. For example, Brazilian Portuguese uses <code>pt_BR</code>. If you edited the files after importing them, refresh or re-import the folder. Filling descriptions and submitting a release are separate steps.</p>
+    <p><a href="https://github.com/molodchyk/StorePilot#project-file-reference">Folder examples for screenshots and other listing fields</a></p>
+    <aside aria-label="Extension links">
+      <h2>StorePilot</h2>
+      <div class="links"><a href="https://addons.mozilla.org/firefox/addon/storepilot/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=chrome-web-store-localization" aria-label="StorePilot on Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/StorePilot">Source code</a></div>
+    </aside>
+    <p class="next-guide"><a href="../chrome-history/">Keep more than 90 days of history</a> · <a href="/extensions/">All guides</a></p>
+  </main>
+</body>
+</html>

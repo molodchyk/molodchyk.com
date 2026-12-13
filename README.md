@@ -20,6 +20,7 @@ The website and browser extensions are separate projects with separate release s
 ## What This Contains
 
 - A localized homepage with a focus timer demo, selected projects, contact links, and recent public GitHub activity.
+- [Browser extensions and guides](https://molodchyk.com/extensions/) with direct store links. The guides are static English articles and work without JavaScript.
 - A Molodchyk Mail Archive homepage and privacy policy at `/mail-archive/`.
 - A MotionBlock uninstall feedback page at `/motionblock/uninstall/`.
 - A YouTube Mix Blocker uninstall feedback page at `/youtube-mix-blocker/uninstall/`.
@@ -40,6 +41,8 @@ This is a no-build GitHub Pages site. Source files are served directly.
 - `scripts/platform/` owns small browser/platform helpers.
 - `motionblock/uninstall/` and `youtube-mix-blocker/uninstall/` own their product-specific feedback pages.
 - `extensions/uninstall/` owns the shared survey, product registry, and metadata handling.
+- `extensions/index.html` lists public tools. New guides go in `extensions/<topic>/index.html`. Link them from the directory and include the canonical URL in `sitemap.xml`. Keep the uninstall surveys out of the sitemap.
+- `extensions/guides.css` extends the Mail Archive article styles and uses the existing theme and font tokens.
 - `styles/uninstall-feedback.css` styles the feedback pages using shared site foundations.
 - `docs/website-modularization-playbook.md` defines the target structure, file-size budgets, folder-density budgets, and migration rules.
 
@@ -104,6 +107,7 @@ rg -n -i "password|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|be
 - inline script syntax;
 - local module, stylesheet, and deployed asset references;
 - homepage and uninstall locale key parity;
+- sitemap, guide navigation, internal targets and deployment paths;
 - Formspree field-name stability;
 - uninstall URL normalization and shared form fields;
 - file-size budgets;
@@ -119,6 +123,7 @@ After pushing a site change, verify:
 
 - `https://molodchyk.com/`
 - `https://molodchyk.com/?lang=vi`
+- `https://molodchyk.com/extensions/`, the linked guides, `/robots.txt` and `/sitemap.xml`
 - `https://molodchyk.com/mail-archive/` and its English and Vietnamese privacy pages
 - `https://molodchyk.com/motionblock/uninstall/?source=chrome&version=1.0.1&lang=en`
 - `https://molodchyk.com/youtube-mix-blocker/uninstall/?source=chrome&version=1.5.4&lang=en`

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Block pages by keyword without blocking a whole site · Oleksandr Molodchyk</title>
+  <meta name="description" content="Keep a useful forum or video site available while filtering specific topics during a focus session.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/block-page-keywords/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Block pages by keyword without blocking a whole site">
+  <meta property="og:description" content="Keep a useful forum or video site available while filtering specific topics during a focus session.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/block-page-keywords/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261213">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Skip to content</a>
+  <header class="archive-header">
+    <a href="/">Oleksandr Molodchyk</a>
+    <nav aria-label="Site">
+      <a href="/extensions/">All guides</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Block pages by keyword without blocking a whole site</h1>
+    <p class="intro">Say you use a forum for programming help, but threads about video games pull you away. Blocking the whole forum means losing the programming help too. A keyword rule can leave unrelated pages available.</p>
+    <h2>Start with one phrase on one site</h2>
+    <ol>
+      <li>In Defense Against Distractions, create a plan for a focus session. Add an entry for the site you use.</li>
+      <li>Enter a distinctive phrase such as <code>video games</code> as a keyword. A plain phrase triggers blocking as soon as the extension detects it on the page.</li>
+      <li>Enable the plan. Open a relevant thread and an unrelated thread on that site. Check both before adding more keywords or a schedule.</li>
+    </ol>
+    <h2>When a single mention blocks too much</h2>
+    <p>A useful article might mention games once in a sidebar. Replace the plain phrase with a weighted rule if you want repeated matches to matter more.</p>
+    <pre><code>video games, 50</code></pre>
+    <p>Each match adds 50 points. The threshold is 1,000, so with only this rule it takes 20 matches to trigger a block. Other scoring rules can change that number. Keep the two examples in separate tests.</p>
+    <h2>Keep your exceptions narrow</h2>
+    <p>If part of the site is essential, add it to the plan’s allowed websites. Use a schedule or the Pomodoro work period to decide when the plan applies. Test it during an ordinary session before using locked schedules.</p>
+    <aside aria-label="Extension links">
+      <h2>Defense Against Distractions</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo" aria-label="Defense Against Distractions on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/Defense_against_Distractions">Source code</a></div>
+    </aside>
+    <p class="next-guide"><a href="../stop-gifs/">Stop GIFs and autoplay</a> · <a href="/extensions/">All guides</a></p>
+  </main>
+</body>
+</html>

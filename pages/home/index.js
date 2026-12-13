@@ -1,7 +1,7 @@
 import { applyThemeMode, getSavedThemeMode, initializeThemeSwitcher } from '../../scripts/app/theme.js?v=20261203';
 import { createLanguageController } from '../../scripts/app/language.js?v=20261203';
 import { initializeGithubRepos } from '../../scripts/features/github-repos/index.js?v=20261203';
-import { translations } from './copy.js?v=20261203';
+import { translations } from './copy.js?v=20261213';
 import { initializeFocusTimer } from './focusTimer.js';
 
 export function initializeHomePage() {

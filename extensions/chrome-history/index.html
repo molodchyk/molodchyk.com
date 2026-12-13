@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keep Chrome history beyond 90 days · Oleksandr Molodchyk</title>
+  <meta name="description" content="Find a missing page, see what you can recover and make a backup before older visits disappear.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/chrome-history/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Keep Chrome history beyond 90 days">
+  <meta property="og:description" content="Find a missing page, see what you can recover and make a backup before older visits disappear.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/chrome-history/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261213">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Skip to content</a>
+  <header class="archive-header">
+    <a href="/">Oleksandr Molodchyk</a>
+    <nav aria-label="Site">
+      <a href="/extensions/">All guides</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Keep Chrome history beyond 90 days</h1>
+    <p class="intro">Chrome’s History page covers the last 90 days. If you need a page you visited six months ago, first check whether a copy of the address still exists somewhere else.</p>
+    <h2>Look for an older visit</h2>
+    <ol>
+      <li>On Windows, press <kbd>Ctrl</kbd> + <kbd>H</kbd>. Search for a distinctive word from the title or the site’s domain.</li>
+      <li>Check bookmarks, saved research notes and any history exports you already have. If you saved the link in an email or a document, search there too.</li>
+      <li>If there’s no surviving record, a newly installed extension can’t recreate the missing visit.</li>
+    </ol>
+    <h2>Preserve the history Chrome can still see</h2>
+    <p>BrowseVault stores a separate local history in your browser profile. Open it and sync the visits still available from Chrome. It can record new visits going forward. Check the oldest date after the sync so you know where your archive begins.</p>
+    <p>For example, to find a page mentioning “tabs” on the Chrome developer site, try this in BrowseVault.</p>
+    <pre><code>site:developer.chrome.com title:tabs</code></pre>
+    <h2>Make a copy outside the browser profile</h2>
+    <p>Export a full <strong>JSON backup</strong> and check the backup status and record count. An HTML report is useful for reading offline. Use the JSON backup if you want to restore the archive. Keep it private because it contains visited addresses and times.</p>
+    <p>If you only want a record of sources for a specific project, <a href="https://chromewebstore.google.com/detail/research-replay-tab-histo/mlpocccfoionnmekbgohedmkilfidlhe">Research Replay</a> records tabs during a session you start and lets you add notes before closing them.</p>
+    <p><a href="https://support.google.com/chrome/answer/95589?hl=en&amp;co=GENIE.Platform%3DDesktop">What Chrome includes in History</a></p>
+    <aside aria-label="Extension links">
+      <h2>BrowseVault</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/browsevault-history-searc/imecemnmedkkkboidgmdnjjaelfcaajo" aria-label="BrowseVault on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/BrowseVault">Source code</a></div>
+    </aside>
+    <p class="next-guide"><a href="../new-tab/">Choose a custom new tab URL</a> · <a href="/extensions/">All guides</a></p>
+  </main>
+</body>
+</html>
