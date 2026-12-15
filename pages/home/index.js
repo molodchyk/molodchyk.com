@@ -1,7 +1,7 @@
 import { applyThemeMode, getSavedThemeMode, initializeThemeSwitcher } from '../../scripts/app/theme.js?v=20261203';
 import { createLanguageController } from '../../scripts/app/language.js?v=20261203';
 import { initializeGithubRepos } from '../../scripts/features/github-repos/index.js?v=20261203';
-import { translations } from './copy.js?v=20261213';
+import { translations } from './copy.js?v=20261215';
 import { initializeFocusTimer } from './focusTimer.js';
 
 export function initializeHomePage() {
@@ -13,6 +13,20 @@ export function initializeHomePage() {
   const getCopy = () => translations[document.documentElement.lang];
   const localizeRepos = initializeGithubRepos(getCopy);
   const archiveLinks = document.querySelectorAll('[data-archive-link]');
+  const copyEmail = document.querySelector('.copy-email');
+  const copyStatus = document.querySelector('.copy-status');
+  const address = document.querySelector('.contact-address');
+  if (navigator.clipboard?.writeText) {
+    copyEmail.hidden = false;
+    copyEmail.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address.textContent.trim());
+        copyStatus.textContent = getCopy().emailCopied;
+      } catch {
+        copyStatus.textContent = getCopy().copyManually;
+      }
+    });
+  }
 
   function localizeArchiveLinks(selectedLanguage) {
     const archivePath = selectedLanguage === 'vi' ? 'mail-archive/vi/' : 'mail-archive/';
@@ -21,6 +35,7 @@ export function initializeHomePage() {
 
   localizeArchiveLinks(language);
   languageController.initializeLanguageSwitcher(selectedLanguage => {
+    copyStatus.textContent = '';
     localizeArchiveLinks(selectedLanguage);
     localizeRepos();
   });

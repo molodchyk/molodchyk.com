@@ -367,8 +367,29 @@
   color: #edf0ff;
 }
 
+.contact-address {
+  display: inline-block;
+  margin-top: 1.15rem;
+  padding-block: .32rem;
+  font-size: clamp(1.05rem, 1.8vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
 .contact-links {
-  margin-top: 1.35rem;
+  margin-top: 1rem;
+}
+
+.copy-email {
+  border: none;
+  cursor: pointer;
+}
+
+.copy-status:not(:empty) {
+  display: block;
+  margin-top: .75rem;
 }
 
 .site-footer {

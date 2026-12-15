@@ -108,6 +108,16 @@ for (const [locale, copy] of Object.entries(translations)) {
 }
 
 const homeHtml = readText('index.html');
+const contact = homeHtml.match(/<a\b[^>]*href="mailto:([^"]+)"[^>]*>([^<]*)<\/a>/i);
+if (!contact || contact[1] !== contact[2].trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact[1])) {
+  errors.push('The selectable email address must match the mail link without JavaScript.');
+}
+for (const key of ['heroIntro', 'workTogether', 'contactIntro', 'copyEmail']) {
+  const fallback = homeHtml.match(new RegExp('data-i18n="' + key + '"[^>]*>([^<]*)<'));
+  if (!fallback || fallback[1].trim() !== translations.en[key]) {
+    errors.push('Keep the English fallback synchronized for ' + key);
+  }
+}
 for (const [, key] of homeHtml.matchAll(/\bdata-i18n(?:-(?:label|title|content))?="([^"]+)"/g)) {
   if (!Object.hasOwn(translations.en, key)) {
     errors.push(`Home page missing translation for ${key}.`);
