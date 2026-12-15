@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { relative, root } from './lib.mjs';
+import { isGenerated, relative, root } from './lib.mjs';
 
 const thresholds = [
   { test: directory => directory === '.', limit: 15, label: 'repository root' },
@@ -15,7 +15,7 @@ const errors = [];
 const rows = [];
 
 function walk(directory) {
-  if (path.basename(directory) === '.git' || path.basename(directory) === 'node_modules') return;
+  if (isGenerated(path.basename(directory))) return;
 
   const entries = fs.readdirSync(directory, { withFileTypes: true });
   const fileCount = entries.filter(entry => entry.isFile()).length;

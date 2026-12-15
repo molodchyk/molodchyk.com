@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url';
 
 export const root = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 
+export function isGenerated(name) {
+  return ['.git', 'node_modules', '.wrangler', 'dist'].includes(name);
+}
+
 export function toPosixPath(filePath) {
   return filePath.split(path.sep).join('/');
 }
@@ -17,7 +21,7 @@ export function walkFiles(directory = root) {
   const files = [];
 
   for (const entry of entries) {
-    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    if (isGenerated(entry.name)) continue;
 
     const fullPath = path.join(directory, entry.name);
     if (entry.isDirectory()) {

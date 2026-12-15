@@ -30,7 +30,7 @@ The website and browser extensions are separate projects with separate release s
 
 ## Architecture
 
-This is a no-build GitHub Pages site. Source files are served directly.
+This is a static website. Browsers receive the HTML, CSS and JavaScript as written. The deployment step checks and copies files without compiling them.
 
 - `index.html` is the public homepage entry.
 - `site.js` is a thin ES module entry for the homepage.
@@ -46,7 +46,7 @@ This is a no-build GitHub Pages site. Source files are served directly.
 - `styles/uninstall-feedback.css` styles the feedback pages using shared site foundations.
 - `docs/website-modularization-playbook.md` defines the target structure, file-size budgets, folder-density budgets, and migration rules.
 
-The public URL structure is part of the contract. Do not move deployed paths without updating the GitHub Pages workflow and verifying the live route.
+The public URL structure is part of the contract. Keep both deployment targets in sync and verify the live routes when changing paths.
 
 ## Feedback Form Provider
 
@@ -108,6 +108,7 @@ rg -n -i "password|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|be
 - local module, stylesheet, and deployed asset references;
 - homepage and uninstall locale key parity;
 - sitemap, guide navigation, internal targets and deployment paths;
+- the Cloudflare static asset configuration and packaged references;
 - Formspree field-name stability;
 - uninstall URL normalization and shared form fields;
 - file-size budgets;
@@ -115,9 +116,27 @@ rg -n -i "password|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|be
 
 ## Deployment
 
+### Cloudflare Workers Static Assets
+
+`wrangler.jsonc` configures a static site with no server script. Wrangler runs `npm run build` to validate the site and copy tracked public files to `dist/`. The publication list lives in [scripts/deployment/files.mjs](scripts/deployment/files.mjs). Stage new assets in Git before testing. Keep repository metadata, local settings, tests and build tools outside the published directory.
+
+Run these checks in a Git checkout with Node.js 22 or later. Wrangler development mode listens on the loopback address.
+
+```sh
+npm run build
+npx wrangler@4.173.1 deploy --dry-run
+npx wrangler@4.173.1 dev --local --ip 127.0.0.1
+```
+
+Keep public pages available independently of metered services. [Cloudflare serves static asset requests for free](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/). Missing files return 404. Any future API should be deployed separately, with bounded usage and a tested response when its quota runs out. The hosting check flags new top-level configuration keys and changes to asset routing. It cannot inspect account settings or third-party billing.
+
+### GitHub Pages
+
 GitHub Pages deploys from `.github/workflows/pages.yml` on pushes to `main`.
 
-The workflow prepares `_site/` manually. If a new deployed top-level folder is added, the workflow must copy it explicitly.
+The workflow prepares `_site/` manually. If a new public top-level folder is added, include it in both the workflow and the Cloudflare publication list.
+
+### Verification
 
 After pushing a site change, verify:
 

@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "npm run check:inline-scripts && npm run check:imports && npm run check:locales && npm run check:guides && npm run test && npm run audit:file-sizes && npm run audit:folder-density",
+    "build": "npm run check && node scripts/deployment/prepare.mjs",
+    "check": "npm run check:inline-scripts && npm run check:imports && npm run check:locales && npm run check:guides && npm run check:hosting && npm run test && npm run audit:file-sizes && npm run audit:folder-density",
+    "check:hosting": "node scripts/validation/check-hosting.mjs",
     "check:guides": "node scripts/validation/check-guides.mjs",
     "test": "node scripts/validation/test-uninstall.mjs",
     "check:inline-scripts": "node scripts/validation/check-inline-scripts.mjs",

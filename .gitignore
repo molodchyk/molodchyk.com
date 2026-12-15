@@ -9,6 +9,7 @@ build/
 .svelte-kit/
 .astro/
 out/
+.wrangler/
 
 # Package managers
 npm-debug.log*
