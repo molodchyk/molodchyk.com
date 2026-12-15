@@ -10,6 +10,9 @@ const allowed = new Set(['name', 'compatibility_date', 'assets', 'build', 'worke
 for (const key of Object.keys(config)) {
   assert.ok(allowed.has(key), 'Review hosting cost and routing before adding ' + key);
 }
+assert.equal(config.name, 'molodchyk-com');
+assert.equal(config.workers_dev, false);
+assert.equal(config.preview_urls, false);
 assert.equal(config.build.command, 'npm run build');
 assert.deepEqual(config.assets, {
   directory: './dist',

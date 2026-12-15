@@ -118,6 +118,8 @@ rg -n -i "password|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|be
 
 ### Cloudflare Workers Static Assets
 
+`molodchyk.com` is published by the Cloudflare job in [Publish website](.github/workflows/pages.yml). A push to `main` validates the site, prepares the release, runs a Wrangler dry run, publishes, then verifies production. The workflow also allows a manual run on `main`. GitHub Pages receives the same public files as a fallback.
+
 `wrangler.jsonc` configures a static site with no server script. Wrangler runs `npm run build` to validate the site and copy tracked public files to `dist/`. The publication list lives in [scripts/deployment/files.mjs](scripts/deployment/files.mjs). Stage new assets in Git before testing. Keep repository metadata, local settings, tests and build tools outside the published directory.
 
 Run these checks in a Git checkout with Node.js 22 or later. Wrangler development mode listens on the loopback address.
@@ -128,17 +130,23 @@ npx wrangler@4.173.1 deploy --dry-run
 npx wrangler@4.173.1 dev --local --ip 127.0.0.1
 ```
 
+Production uses an [exact hostname route](https://developers.cloudflare.com/workers/configuration/routing/routes/) for `molodchyk.com/*`. A Cloudflare redirect sends HTTP and www requests to the HTTPS root domain with the original path and query. Manage the route and redirect in the dashboard. Keep `route` and `routes` out of Wrangler configuration. Public workers.dev and branch preview URLs are disabled.
+
+The `cloudflare-production` GitHub environment allows deployments from `main` only. Its encrypted `CLOUDFLARE_API_TOKEN` needs the [individual Worker Editor role](https://developers.cloudflare.com/workers/authorization/workers/) for `molodchyk-com`. Store the matching `CLOUDFLARE_ACCOUNT_ID` in the same environment. The workflow passes both to the publish step only. [Release preparation](scripts/deployment/release.mjs) copies the checked files outside the checkout and omits the build hook, server code, routes and bindings. The homepage returns the first 12 characters of the deployed commit in `X-Site-Revision`.
+
 Keep public pages available independently of metered services. [Cloudflare serves static asset requests for free](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/). Missing files return 404. Any future API should be deployed separately, with bounded usage and a tested response when its quota runs out. The hosting check flags new top-level configuration keys and changes to asset routing. It cannot inspect account settings or third-party billing.
 
 ### GitHub Pages
 
-GitHub Pages deploys from `.github/workflows/pages.yml` on pushes to `main`.
+The fallback job in the same workflow builds from the validated `dist/` directory and adds `CNAME` and `.nojekyll`. Its GitHub Pages permissions stay separate from the Cloudflare job.
 
 The workflow prepares `_site/` manually. If a new public top-level folder is added, include it in both the workflow and the Cloudflare publication list.
 
 ### Verification
 
-After pushing a site change, verify:
+Run `node scripts/deployment/verify-live.mjs` after building the release that should be live. This checks public pages, the crawler policy, the sitemap, redirects and response headers using GET requests only. CI also checks the deployed commit. If the check fails after publishing, compare `X-Site-Revision` with the expected commit before retrying or rolling back in Workers deployments.
+
+After pushing a site change, also open these links in a browser.
 
 - `https://molodchyk.com/`
 - `https://molodchyk.com/?lang=vi`
