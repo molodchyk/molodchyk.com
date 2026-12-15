@@ -17,8 +17,13 @@ const products = [
   ['discord-image-blocker', 'mwlbeyla'], ['discord-search-blocker', 'mrpkzjpj'],
   ['element-evidence', 'xbgyrwgb'], ['forvo-helper', 'mnpvawpy'],
   ['lockscreen-audio-guard', 'xjyrblyq'], ['new-tab-custom-url', 'mdeznbeq'],
-  ['research-replay', 'maejwvow'], ['saythis', 'xqpbznqk'], ['storepilot', 'xyejgowk']
+  ['research-replay', 'maejwvow'], ['saythis', 'xqpbznqk'], ['storepilot', 'xyejgowk'],
+  ['play-one-short', 'moewwbyd', null, 'Play One Short for YouTube'],
+  ['search-panel-controls', 'xgayyqry', null, 'Hide AI Panels for Google Search'],
+  ['hide-youtube-channels', 'xpprrnkl', null, 'Hide Channels for YouTube'],
+  ['tab-group-history', 'xkjbbekv', null, 'Tab Group History & Restore']
 ];
+assert.equal(new Set(products.map(([, inbox]) => inbox)).size, products.length);
 const browser = await chromium.launch({ headless: true, channel: process.env.PW_CHANNEL || undefined });
 const issues = [];
 const posts = [];
@@ -123,8 +128,8 @@ try {
   assert.equal(githubRequests, 1);
   assert.equal(await page.locator('#repoGrid li').count(), 1);
   assert.equal(await page.locator('#repoGrid a').getAttribute('href'), 'https://github.com/molodchyk/YouTubeMixBlocker');
-  for (const [i, [slug, inbox, browserName]] of products.entries()) {
-    const source = browserName || (i % 2 ? 'opera' : 'firefox');
+  for (const [i, [slug, inbox, browserName, productName]] of products.entries()) {
+    const source = browserName || (productName ? 'chrome' : i % 2 ? 'opera' : 'firefox');
     const locale = ['en', 'vi', 'de', 'ar', 'uk'][i % 5];
     const base = browserName ? '/' + slug + '/uninstall/?' : '/extensions/uninstall/#product=' + slug + '&';
     await page.setViewportSize({ width: [1366, 390, 320][i % 3], height: 844 });
@@ -132,6 +137,12 @@ try {
     await visit(base + 'source=' + source + '&version=1.3.3&lang=' + locale);
     const endpoint = 'https://formspree.io/f/' + inbox;
     await page.locator('html[lang="' + locale + '"] #feedback-form[action="' + endpoint + '"]').waitFor();
+    if (productName) {
+      assert.equal(await page.locator('#product-name').innerText(), productName);
+      const icon = page.locator('#product-icon');
+      assert.equal(await icon.getAttribute('src'), origin + '/assets/extension-icons/' + slug + '.png');
+      assert.equal(await icon.evaluate(async image => { await image.decode(); return image.naturalWidth; }), 128);
+    }
     assert.equal(requestedGroups.length, locale === 'en' ? 0 : 1, slug + ' translation groups');
     assert.equal(await page.locator('html').getAttribute('dir'), locale === 'ar' ? 'rtl' : 'ltr');
     if (browserName) {
@@ -155,6 +166,7 @@ try {
       assert.equal(fields[name], value, slug + ' ' + name);
     }
     if (!browserName) assert.equal(fields.product, slug);
+    if (productName) assert.equal(fields.subject, productName + ' uninstall feedback');
     if (slug.endsWith('audio-on-lock') || slug === 'lockscreen-audio-guard') {
       assert.equal(fields.subject, 'Lockscreen Audio Guard uninstall feedback');
     }
@@ -272,7 +284,7 @@ try {
   assert.ok(await basic.locator('#affected-page').isDisabled());
   await plain.close();
   assert.deepEqual(issues, []);
-  console.log('Checked contact in four languages, 15 feedback destinations, three page and language cases, switching products, missing translations, 404 and no-JS access.');
+  console.log('Checked contact in four languages, ' + products.length + ' feedback destinations, three page and language cases, switching products, missing translations, 404 and no-JS access.');
 } finally {
   await browser.close();
 }

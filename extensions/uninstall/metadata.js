@@ -9,11 +9,15 @@ const PRODUCTS = new Map([
   ['discord-search-blocker', ['Discord Search Blocker', 'mrpkzjpj']],
   ['element-evidence', ['Element Evidence', 'xbgyrwgb']],
   ['forvo-helper', ['Forvo Helper', 'mnpvawpy']],
+  ['hide-youtube-channels', ['Hide Channels for YouTube', 'xpprrnkl']],
   ['lockscreen-audio-guard', ['Lockscreen Audio Guard', 'xjyrblyq']],
   ['new-tab-custom-url', ['New Tab: Custom URL', 'mdeznbeq']],
+  ['play-one-short', ['Play One Short for YouTube', 'moewwbyd']],
   ['research-replay', ['Research Replay', 'maejwvow']],
   ['saythis', ['SayThis', 'xqpbznqk']],
-  ['storepilot', ['StorePilot', 'xyejgowk']]
+  ['search-panel-controls', ['Hide AI Panels for Google Search', 'xgayyqry']],
+  ['storepilot', ['StorePilot', 'xyejgowk']],
+  ['tab-group-history', ['Tab Group History & Restore', 'xkjbbekv']]
 ]);
 
 const SOURCES = new Set(['chrome', 'firefox', 'opera']);
