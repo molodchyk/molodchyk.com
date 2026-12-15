@@ -25,7 +25,7 @@ jobs:
       WRANGLER_SEND_METRICS: 'false'
     steps:
       - name: Checkout
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -52,30 +52,25 @@ jobs:
       - name: Check production paths, headers and redirects
         run: node scripts/deployment/verify-live.mjs
 
-  deploy:
-    name: GitHub Pages fallback
+  pages_build:
+    name: Prepare Pages fallback
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact_name: ${{ steps.prepare.outputs.artifact_name }}
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
 
     steps:
       - name: Checkout
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
       - name: Prepare static files
+        id: prepare
         run: |
+          echo "artifact_name=github-pages-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
           npm run build
           cp CNAME .nojekyll dist/
           cd dist
@@ -92,13 +87,50 @@ jobs:
           cp -R youtube-mix-blocker _site/youtube-mix-blocker
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        id: upload
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          name: github-pages-${{ github.run_attempt }}
+          name: ${{ steps.prepare.outputs.artifact_name }}
           path: dist/_site
+          include-hidden-files: true
+
+  deploy:
+    name: GitHub Pages fallback
+    needs: pages_build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      # The upload can finish before the run's artifact list includes it.
+      - name: Verify the exact upload is available
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ID: ${{ needs.pages_build.outputs.artifact_id }}
+          EXPECTED_NAME: ${{ needs.pages_build.outputs.artifact_name }}
+        run: |
+          test -n "$EXPECTED_ID" && test -n "$EXPECTED_NAME" || exit 1
+          for delay in 1 2 4 8 15 0; do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" |
+              jq -e --arg id "$EXPECTED_ID" --arg name "$EXPECTED_NAME" \
+                'any(.artifacts[]; (.id | tostring) == $id and .name == $name and .expired == false and .size_in_bytes > 0)' >/dev/null; then
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          echo "::error::The expected Pages upload is missing from this run."
+          exit 1
 
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         with:
-          artifact_name: github-pages-${{ github.run_attempt }}
+          artifact_name: ${{ needs.pages_build.outputs.artifact_name }}
