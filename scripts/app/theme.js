@@ -33,6 +33,9 @@ export function applyThemeMode(mode) {
 }
 
 export function initializeThemeSwitcher() {
+  for (const switcher of document.querySelectorAll('.theme-switcher[aria-label]:not([role])')) {
+    switcher.setAttribute('role', 'group');
+  }
   document.querySelectorAll('[data-theme-choice]').forEach(button => {
     button.addEventListener('click', () => {
       applyThemeMode(button.dataset.themeChoice);

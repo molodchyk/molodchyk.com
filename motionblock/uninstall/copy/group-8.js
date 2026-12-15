@@ -1,5 +1,8 @@
 export const LOCALE_COPY_GROUP_8 = {
  "fa": {
+ "reasonExpectations": "افزونه آن‌طور که انتظار داشتم کار نکرد",
+ "privacy": "همراه بازخورد شما، نام و نسخهٔ افزونه و همچنین نام و زبان مرورگر ارسال می‌شود.",
+ "unavailable": "پس از حذف افزونه، پیوند ارسال بازخورد را در مرورگر باز کنید.",
  "pageTitle": "MotionBlock بازخورد",
  "metaDescription": "بازخورد حذف نصب اختیاری برای MotionBlock.",
  "brandHomeLabel": "خانه OM Oleksandr Molodchyk",
@@ -9,7 +12,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "navAbout": "درباره",
  "navContact": "تماس",
  "headline": "به بهبود افزونه کمک کنید",
- "intro": "اگر MotionBlock به هدف نرسیدی، یک نت کوتاه کافی است. این فرم اختیاری است و نیازی به اطلاعات تماس ندارد.",
+ "intro": "اگر MotionBlock انتظارتان را برآورده نکرد، یک یادداشت کوتاه کافی است. این فرم اختیاری است و به اطلاعات تماس نیاز ندارد.",
  "privacyNote": "افزونه پس از حذف، این صفحه را فقط با پارامترهای عمومی منبع، نسخه و زبان مرورگر باز می‌کند. داده شخصی وارد نکنید مگر اینکه عمداً بخواهید آن را به اشتراک بگذارید.",
  "reasonLabel": "چرا حذف کردید؟",
  "chooseOne": "یکی را انتخاب کنید",
@@ -32,6 +35,9 @@ export const LOCALE_COPY_GROUP_8 = {
  "footerSource": "منبع"
  },
  "hu": {
+ "reasonExpectations": "A bővítmény nem úgy működött, ahogy vártam",
+ "privacy": "A visszajelzéssel együtt a bővítmény nevét és verzióját, valamint a böngésző nevét és nyelvét is elküldi.",
+ "unavailable": "A bővítmény eltávolítása után nyissa meg a visszajelzéshez tartozó hivatkozást a böngészőben.",
  "pageTitle": "MotionBlock Visszajelzés",
  "metaDescription": "Opcionális eltávolítási visszacsatolás MotionBlock számára.",
  "brandHomeLabel": "OM Oleksandr Molodchyk kezdőlapja",
@@ -41,7 +47,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "navAbout": "Névjegy",
  "navContact": "Kapcsolat",
  "headline": "Segíts javítani a bővítményt",
- "intro": "Ha MotionBlock nem sikerült, egy rövid hang elég. Ez az űrlap opcionális, és nem igényel elérhetőségi adatokat.",
+ "intro": "Ha a MotionBlock nem váltotta be a várakozásaidat, egy rövid megjegyzés is elég. Ez az űrlap opcionális, és nem kér elérhetőséget.",
  "privacyNote": "A bővítmény eltávolítás után csak általános forrás-, verzió- és böngészőnyelv-paraméterekkel nyitja meg ezt az oldalt. Ne adj meg személyes adatot, hacsak nem szándékosan szeretnéd megosztani.",
  "reasonLabel": "Miért távolítottad el?",
  "chooseOne": "Válassz egyet",
@@ -64,6 +70,9 @@ export const LOCALE_COPY_GROUP_8 = {
  "footerSource": "Forrás"
  },
  "hy": {
+ "reasonExpectations": "Ընդլայնումը չաշխատեց այնպես, ինչպես ակնկալում էի",
+ "privacy": "Ձեր կարծիքի հետ ուղարկվում են նաև ընդլայնման անվանումն ու տարբերակը, ինչպես նաև դիտարկիչի անվանումն ու լեզուն։",
+ "unavailable": "Ընդլայնումը հեռացնելուց հետո դիտարկիչում բացեք կարծիք ուղարկելու հղումը։",
  "pageTitle": "MotionBlock հետադարձ կապ",
  "metaDescription": "Ընտրովի ապատեղադրման հետադարձ կապ MotionBlock-ի համար:",
  "brandHomeLabel": "OM Oleksandr Molodchyk-ի գլխավոր էջ",
@@ -73,7 +82,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "navAbout": "Մասին",
  "navContact": "Կապ",
  "headline": "Օգնեք բարելավել ընդլայնումը",
- "intro": "Եթե MotionBlock բաց թողեց նշաձողը, բավական է մեկ կարճ նոտա։ Այս ձեւը ընտրովի է եւ չի պահանջում կոնտակտային տվյալներ:",
+ "intro": "Եթե MotionBlock-ը չարդարացրեց ձեր սպասելիքները, կարճ նշումը բավական է։ Այս ձևը ընտրովի է և չի պահանջում կոնտակտային տվյալներ։",
  "privacyNote": "Ընդլայնումը հեռացնելուց հետո այս էջը բացվում է միայն աղբյուրի, տարբերակի և դիտարկչի լեզվի ընդհանուր պարամետրերով։ Մի ներառեք անձնական տվյալներ, եթե հատուկ չեք ուզում դրանք կիսել։",
  "reasonLabel": "Ինչու՞ հեռացրեցիք։",
  "chooseOne": "Ընտրեք մեկը",
@@ -96,6 +105,9 @@ export const LOCALE_COPY_GROUP_8 = {
  "footerSource": "Աղբյուր"
  },
  "zh_TW": {
+ "reasonExpectations": "擴充功能的運作方式與我的預期不符",
+ "privacy": "送出意見回饋時，系統會一併傳送擴充功能的名稱和版本，以及瀏覽器的名稱和語言。",
+ "unavailable": "解除安裝擴充功能後，請在瀏覽器中開啟意見回饋連結。",
  "pageTitle": "MotionBlock 回饋",
  "metaDescription": "MotionBlock 可選擇卸載回饋。",
  "brandHomeLabel": "OM Oleksandr Molodchyk 首頁",
@@ -105,7 +117,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "navAbout": "關於",
  "navContact": "聯絡",
  "headline": "協助改進這個擴充功能",
- "intro": "如果沒達到目標，MotionBlock 一個短音就夠了。此表單為選填，無需提供聯絡資訊。",
+ "intro": "如果 MotionBlock 沒有符合你的期待，留下一段簡短說明就很有幫助。此表單為選填，不需要聯絡資訊。",
  "privacyNote": "擴充功能會在解除安裝後開啟此頁，只附上來源、版本和瀏覽器語言等一般參數。除非你有意分享，請不要填寫個人資料。",
  "reasonLabel": "你為什麼解除安裝？",
  "chooseOne": "選擇一項",
@@ -128,6 +140,9 @@ export const LOCALE_COPY_GROUP_8 = {
  "footerSource": "原始碼"
  },
  "fr": {
+ "reasonExpectations": "L’extension n’a pas fonctionné comme prévu",
+ "privacy": "Lorsque vous envoyez votre avis, le nom et la version de l’extension ainsi que le nom et la langue du navigateur sont également transmis.",
+ "unavailable": "Après avoir désinstallé l’extension, ouvrez le lien pour donner votre avis dans votre navigateur.",
  "pageTitle": "MotionBlock Retour d’information",
  "metaDescription": "Retour optionnel sur la désinstallation pour MotionBlock.",
  "brandHomeLabel": "Accueil d'OM Oleksandr Molodchyk",
@@ -137,7 +152,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "navAbout": "À propos",
  "navContact": "Contact",
  "headline": "Aidez à améliorer l'extension",
- "intro": "Si MotionBlock manqué la note, une courte note suffit. Ce formulaire est optionnel et ne nécessite pas d’informations de contact.",
+ "intro": "Si MotionBlock n'a pas répondu à vos attentes, une courte note suffit. Ce formulaire est facultatif et ne demande pas de coordonnées.",
  "privacyNote": "L'extension ouvre cette page après la désinstallation avec uniquement des paramètres génériques de source, de version et de langue du navigateur. N'indiquez pas de données personnelles sauf si vous voulez les partager volontairement.",
  "reasonLabel": "Pourquoi l'avez-vous désinstallée ?",
  "chooseOne": "Choisir une option",
@@ -160,6 +175,9 @@ export const LOCALE_COPY_GROUP_8 = {
  "footerSource": "Source"
  },
  "bg": {
+ "reasonExpectations": "Разширението не работеше според очакванията ми",
+ "privacy": "Заедно с отзива ви се изпращат името и версията на разширението, както и името и езикът на браузъра.",
+ "unavailable": "След като деинсталирате разширението, отворете в браузъра връзката за обратна връзка.",
  "pageTitle": "MotionBlock Обратна връзка",
  "metaDescription": "Опционална обратна връзка за премахване на MotionBlock.",
  "brandHomeLabel": "Начална страница на OM Oleksandr Molodchyk",
@@ -169,7 +187,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "navAbout": "За мен",
  "navContact": "Контакт",
  "headline": "Помогнете за подобряване на разширението",
- "intro": "Ако MotionBlock пропуснал целта, една кратка нота е достатъчна. Този формуляр е по избор и не изисква контактна информация.",
+ "intro": "Ако MotionBlock не отговори на очакванията ви, кратка бележка е достатъчна. Този формуляр е незадължителен и не изисква данни за контакт.",
  "privacyNote": "Разширението отваря тази страница след деинсталиране само с общи параметри за източник, версия и език на браузъра. Не включвайте лични данни, освен ако умишлено искате да ги споделите.",
  "reasonLabel": "Защо деинсталирахте?",
  "chooseOne": "Изберете едно",

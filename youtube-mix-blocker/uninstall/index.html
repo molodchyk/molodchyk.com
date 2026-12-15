@@ -71,7 +71,7 @@
         <a href="/#contact" data-i18n="navContact">Contact</a>
       </nav>
       <div class="header-controls">
-        <div class="theme-switcher" aria-label="UI mode">
+        <div class="theme-switcher" role="group" aria-label="UI mode">
           <button type="button" data-theme-choice="system" aria-pressed="true" title="System">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="12" rx="2"></rect><path d="M9 21h6"></path><path d="M12 17v4"></path></svg>
             <span class="visually-hidden" data-i18n="themeSystem">System</span>
@@ -121,7 +121,8 @@
             <option value="" data-i18n="chooseOne">Choose one</option>
             <option value="not_enough_blocking" data-i18n="reasonNotEnough">It did not block enough YouTube Mixes</option>
             <option value="blocked_incorrectly" data-i18n="reasonBlockedIncorrectly">It blocked or changed something incorrectly</option>
-            <option value="layout_or_language" data-i18n="reasonLayoutLanguage">It did not work on my YouTube layout or language</option>
+            <option value="youtube_layout" data-i18n="reasonLayout">It failed on some YouTube pages</option>
+            <option value="youtube_language" data-i18n="reasonLanguage">It failed in my YouTube language</option>
             <option value="configuration" data-i18n="reasonConfiguration">It was confusing to configure</option>
             <option value="bug_or_slowdown" data-i18n="reasonBugSlowdown">It caused a bug, slowdown, or compatibility issue</option>
             <option value="no_longer_needed" data-i18n="reasonNoLongerNeeded">I no longer need it</option>
@@ -130,22 +131,33 @@
           </select>
         </div>
 
+        <div class="field" id="page-field" hidden>
+          <label for="affected-page" data-i18n="pageLabel">Where did this happen?</label>
+          <select id="affected-page" name="affected_page" autocomplete="off" disabled>
+            <option value="" data-i18n="featureHelp">Optional.</option>
+            <option value="search" data-i18n="pageSearch">Search results</option>
+            <option value="home" data-i18n="pageHome">Home page</option>
+            <option value="watch" data-i18n="pageWatch">Video page</option>
+            <option value="other" data-i18n="reasonOther">Other</option>
+          </select>
+        </div>
+
         <div class="field">
           <label for="details" data-i18n="detailsLabel">What happened or what did you expect instead?</label>
-          <span data-i18n="detailsHelp">Optional. A sentence or two is enough.</span>
-          <textarea id="details" name="details" autocomplete="off"></textarea>
+          <span id="details-help" data-i18n="detailsHelp">Optional. A sentence or two is enough.</span>
+          <textarea id="details" name="details" autocomplete="off" aria-describedby="details-help"></textarea>
         </div>
 
         <div class="field">
           <label for="feature" data-i18n="featureLabel">What feature would make you try it again?</label>
-          <span data-i18n="featureHelp">Optional.</span>
-          <textarea id="feature" name="requested_feature" autocomplete="off"></textarea>
+          <span id="feature-help" data-i18n="featureHelp">Optional.</span>
+          <textarea id="feature" name="requested_feature" autocomplete="off" aria-describedby="feature-help"></textarea>
         </div>
 
         <div class="field">
           <label for="contact" data-i18n="contactLabel">Reply address</label>
-          <span data-i18n="contactHelp">Optional. Only include this if you want a reply.</span>
-          <input id="contact" name="reply_address" type="text" autocomplete="email">
+          <span id="contact-help" data-i18n="contactHelp">Optional. Only include this if you want a reply.</span>
+          <input id="contact" name="reply_address" type="text" autocomplete="email" aria-describedby="contact-help">
         </div>
 
         <button type="submit" id="submit-button" data-i18n="submit">Send feedback</button>

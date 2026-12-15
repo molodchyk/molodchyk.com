@@ -134,6 +134,13 @@ try {
     await page.locator('html[lang="' + locale + '"] #feedback-form[action="' + endpoint + '"]').waitFor();
     assert.equal(requestedGroups.length, locale === 'en' ? 0 : 1, slug + ' translation groups');
     assert.equal(await page.locator('html').getAttribute('dir'), locale === 'ar' ? 'rtl' : 'ltr');
+    if (browserName) {
+      assert.equal(await page.locator('.theme-switcher').getAttribute('role'), 'group');
+    } else if (locale === 'ar') {
+      assert.match(await page.locator('#feedback-privacy').innerText(), /اسم الإضافة/);
+      assert.match(await page.locator('option[value="did_not_work_as_expected"]').innerText(), /كما توقعت/);
+      assert.equal(await page.locator('input[type=email]').evaluate(e => getComputedStyle(e).direction), 'ltr');
+    }
     const send = page.locator('#feedback-form button[type=submit]');
     await send.click();
     assert.equal(posts.length, i);
@@ -151,6 +158,38 @@ try {
     if (slug.endsWith('audio-on-lock') || slug === 'lockscreen-audio-guard') {
       assert.equal(fields.subject, 'Lockscreen Audio Guard uninstall feedback');
     }
+  }
+
+  // Distinguish the two reports even without a written comment. Never infer a page from a URL.
+  for (const [locale, reason, area] of [
+    ['vi', 'youtube_layout', 'search'], ['de', 'youtube_layout', ''], ['uk', 'youtube_language', null]
+  ]) {
+    await visit('/youtube-mix-blocker/uninstall/?source=firefox&version=1.7.0&lang=' + locale);
+    await page.locator('html[data-localization-state="ready"]').waitFor({ state: 'attached' });
+    const choice = page.locator('#reason');
+    const areaChoice = page.locator('#affected-page');
+    assert.ok(await areaChoice.isDisabled() && await areaChoice.isHidden());
+    await choice.selectOption('youtube_layout');
+    assert.ok(await areaChoice.isVisible() && await areaChoice.isEnabled());
+    assert.deepEqual(await areaChoice.locator('option').evaluateAll(options => options.map(o => o.value)),
+      ['', 'search', 'home', 'watch', 'other']);
+    await areaChoice.selectOption('watch');
+    await choice.selectOption('youtube_language');
+    assert.ok(await areaChoice.isHidden() && await areaChoice.isDisabled());
+    assert.equal(await areaChoice.inputValue(), '');
+    await choice.selectOption(reason);
+    if (area) await areaChoice.selectOption(area);
+    await checkLayout(locale + ' feedback reason');
+    const count = posts.length;
+    await Promise.all([page.waitForURL('https://formspree.io/f/xykqwgqe'), page.locator('#submit-button').click()]);
+    assert.equal(posts.length, count + 1);
+    const { fields } = posts.at(-1);
+    assert.equal(fields.reason, reason);
+    assert.equal(fields.affected_page, area ?? undefined);
+    assert.equal(fields.details, '');
+    assert.equal(fields.source, 'firefox');
+    assert.equal(fields.version, '1.7.0');
+    assert.equal(fields.language, locale);
   }
 
   // A late language download must never restore a previous product or its typed response.
@@ -177,6 +216,10 @@ try {
   await page.locator('#feedback-form').waitFor({ state: 'hidden' });
   assert.equal(await page.locator('#feedback-form').getAttribute('action'), null);
   assert.ok(await page.locator('#submit-feedback').isDisabled());
+  await visit('/extensions/uninstall/#product=unknown&lang=ar');
+  await page.locator('html[lang=ar] #feedback-unavailable').waitFor();
+  assert.match(await page.locator('#feedback-unavailable').innerText(), /إزالة الإضافة/);
+  assert.equal(await page.locator('#feedback-form').getAttribute('action'), null);
 
   simulateMissingTranslation = true;
   await visit('/motionblock/uninstall/?source=chrome&lang=vi-VN');
@@ -188,6 +231,13 @@ try {
   await visit('/motionblock/uninstall/');
   await page.locator('html[lang="vi"]').waitFor();
   assert.equal(await page.locator('#feedback-source').inputValue(), 'chrome');
+  await visit('/motionblock/uninstall/?source=chrome&lang=ml');
+  await page.locator('html[lang=ml]').waitFor({ state: 'attached' });
+  assert.ok(await page.locator('h1').evaluate(el => {
+    const style = getComputedStyle(el);
+    return parseFloat(style.lineHeight) >= parseFloat(style.fontSize) * 1.4;
+  }));
+  await checkLayout('Malayalam feedback');
   await visit('/missing/?lang=uk');
   assert.equal(await page.locator('html').getAttribute('lang'), 'uk');
   await page.locator('main a[href$="#contact"]').click();
@@ -218,9 +268,11 @@ try {
     await basic.goto(origin + '/' + slug + '/uninstall/?lang=vi');
     assert.ok(await basic.locator('#feedback-form[action^="https://formspree.io/f/"]').isVisible());
   }
+  assert.equal(await basic.locator('#reason option[value^="youtube_"]').count(), 2);
+  assert.ok(await basic.locator('#affected-page').isDisabled());
   await plain.close();
   assert.deepEqual(issues, []);
-  console.log('Checked contact in four languages, 15 intercepted forms, switching products, missing translations, 404 and no-JS access.');
+  console.log('Checked contact in four languages, 15 feedback destinations, three page and language cases, switching products, missing translations, 404 and no-JS access.');
 } finally {
   await browser.close();
 }

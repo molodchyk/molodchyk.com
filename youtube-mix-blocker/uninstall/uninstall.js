@@ -50,6 +50,17 @@ export function initializeUninstallPage() {
   setMetaContent('meta[property="og:description"]', copy.metaDescription);
   applyTextCopy(copy);
   populateFeedbackFields(document, metadata);
+  const reason = document.getElementById('reason');
+  const page = document.getElementById('affected-page');
+  function updatePageChoice() {
+    const show = reason.value === 'youtube_layout';
+    document.getElementById('page-field').hidden = !show;
+    page.disabled = !show;
+    if (!show) page.value = '';
+  }
+  reason.addEventListener('change', updatePageChoice);
+  window.addEventListener('pageshow', updatePageChoice);
+  updatePageChoice();
   updateYear();
   document.documentElement.dataset.localizationState = 'ready';
 }

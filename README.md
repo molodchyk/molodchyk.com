@@ -69,15 +69,11 @@ The main site:
 - does not use analytics, ads, trackers, session replay, or remote executable scripts;
 - stores only local UI preferences such as language and theme in browser storage.
 
-The MotionBlock and YouTube Mix Blocker feedback pages:
+MotionBlock and YouTube Mix Blocker send voluntary feedback to separate Formspree destinations. The pages read only the generic `source`, `version` and `lang` query parameters. They store sanitized values in `sessionStorage` so that reloading a clean URL keeps the same metadata for that tab. The extension supplies no user or install IDs, browsing history, page URLs, settings, counters, diagnostics or page content.
 
-- posts optional feedback to the project-specific Formspree endpoint;
-- accepts only generic `source`, `version`, and `lang` query parameters;
-- normalizes submitted hidden fields before sending them;
-- stores the first sanitized uninstall metadata in `sessionStorage` so a reload without query parameters keeps the original `source`, `version`, and language for that tab/session;
-- do not include extension user IDs, install IDs, browsing history, page URLs, settings, counters, diagnostics, or page content.
+YouTube Mix Blocker distinguishes `youtube_layout` from `youtube_language`. Earlier `layout_or_language` reports remain ambiguous. The submitted `language` records the browser language. It cannot establish the language selected on YouTube. When a visitor selects a page issue, an optional `affected_page` choice offers `search`, `home`, `watch` or `other`. The form never reads a YouTube URL. Changing reasons clears and disables this choice. Without JavaScript, the two reasons still work and the page choice stays disabled.
 
-The shared page posts the same optional feedback fields and adds `product` for filtering the Formspree submissions and exports. The browser keeps the fragment out of the page request, so the survey metadata is sent with the form submission.
+The shared page adds `product` to the common fields for filtering submissions and exports. The browser keeps the fragment out of the page request, so the survey metadata is sent with the form submission.
 
 Submitted feedback is user data and should be treated as private even though the Formspree endpoint is visible in the public source.
 
@@ -89,7 +85,7 @@ The Mail Archive has English pages under `/mail-archive/` and Vietnamese pages u
 
 The uninstall feedback pages support the same 66 Chrome Web Store visible locales as the Chrome extensions. English regional variants use the English base copy, and compatible browser language tags such as `es_419`, `pt`, and Chinese script or region variants are mapped through locale aliases. Right-to-left layout is enabled for Arabic, Persian, Hebrew, and Urdu.
 
-The shared form reuses those translations for common fields. Its new reason, metadata notice, and invalid link message are available in English, German, Ukrainian, and Vietnamese, with English fallback.
+The shared form uses the MotionBlock catalogue for all common fields, the general uninstall reason, the metadata notice and the invalid link message. English and 61 translated locales are included. Keep the product name in the introduction so the form can display the selected extension.
 
 The browser uses English immediately or requests a single translation group. The two `translations.js` files map language codes to static imports. Keep these maps in sync with their groups. The build validates every translation. A missing or slow group falls back to English without changing the submitted browser language. The shared form disables submission and clears the old destination during a product change.
 
@@ -149,7 +145,9 @@ The workflow prepares `_site/` manually. If a new public top-level folder is add
 
 ### Verification
 
-Run `node scripts/deployment/verify-live.mjs` after building the release that should be live. It compares all public files, including binary assets, against the build, checks the recovery page, crawler policy, sitemap, redirects and response headers using GET requests only. CI also checks the deployed commit. If the check fails after publishing, compare `X-Site-Revision` with the expected commit before retrying or rolling back in Workers deployments.
+The publishing workflow runs `node scripts/deployment/verify-live.mjs` once per release. It compares the public files, including binary assets, against the build and checks the deployed commit, recovery page, crawler policy, sitemap, redirects and response headers. For a manual recheck, build the matching revision first. Compare `X-Site-Revision` with the expected commit before retrying or rolling back in Workers deployments.
+
+Run repeat browser tests against the local build. The production check makes one GET per public file plus three redirect checks on a successful first attempt. Each attempt logs cumulative request counts by hostname, including retries, and uses the `MolodchykReleaseCheck` user agent with the revision. Compare these counts and the run time with the Cloudflare request graph. Requests include assets and checks and cannot measure individual visitors.
 
 After pushing a site change, also open these links in a browser.
 

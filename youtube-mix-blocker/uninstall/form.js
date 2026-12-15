@@ -7,6 +7,7 @@ export const FORMSPREE_FIELD_NAMES = [
   'version',
   'language',
   'reason',
+  'affected_page',
   'details',
   'requested_feature',
   'reply_address'

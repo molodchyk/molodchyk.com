@@ -1,5 +1,8 @@
 export const LOCALE_COPY_GROUP_2 = {
  "az": {
+ "reasonExpectations": "Genişləndirmə gözlədiyim kimi işləmədi",
+ "privacy": "Rəyinizlə birlikdə genişləndirmənin adı və versiyası, həmçinin brauzerin adı və dili göndərilir.",
+ "unavailable": "Genişləndirməni sildikdən sonra rəy bildirmək üçün keçidi brauzerdə açın.",
  "pageTitle": "MotionBlock Rəy",
  "metaDescription": "MotionBlock üçün istəyə bağlı silinmə geribildirimi.",
  "brandHomeLabel": "OM Oleksandr Molodchyk ana səhifəsi",
@@ -9,7 +12,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "navAbout": "Haqqında",
  "navContact": "Əlaqə",
  "headline": "Genişlənməni yaxşılaşdırmağa kömək edin",
- "intro": "Əgər MotionBlock hədəfi qaçırıbsa, bir qısa not kifayətdir. Bu form seçimlidir və əlaqə məlumatı tələb etmir.",
+ "intro": "MotionBlock gözləntilərinizi qarşılamadısa, qısa bir qeyd kifayətdir. Bu forma istəyə bağlıdır və əlaqə məlumatı tələb etmir.",
  "privacyNote": "Genişlənmə silindikdən sonra bu səhifəni yalnız ümumi mənbə, versiya və brauzer dili parametrləri ilə açır. Şəxsi məlumatları yalnız bilərəkdən paylaşmaq istəyirsinizsə daxil edin.",
  "reasonLabel": "Niyə sildiniz?",
  "chooseOne": "Birini seçin",
@@ -32,6 +35,9 @@ export const LOCALE_COPY_GROUP_2 = {
  "footerSource": "Mənbə"
  },
  "sk": {
+ "reasonExpectations": "Rozšírenie nefungovalo podľa mojich predstáv",
+ "privacy": "Spolu so spätnou väzbou sa odošle názov a verzia rozšírenia, ako aj názov a jazyk prehliadača.",
+ "unavailable": "Po odinštalovaní rozšírenia otvorte v prehliadači odkaz na odoslanie spätnej väzby.",
  "pageTitle": "MotionBlock Spätná väzba",
  "metaDescription": "Voliteľná spätná väzba na odinštalovanie pre MotionBlock.",
  "brandHomeLabel": "OM Oleksandr Molodchyk · Domovská stránka",
@@ -41,7 +47,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "navAbout": "O mne",
  "navContact": "Kontakt",
  "headline": "Pomôžte zlepšiť rozšírenie",
- "intro": "Ak MotionBlock netrafili, stačí jeden krátky tón. Tento formulár je voliteľný a nevyžaduje kontaktné údaje.",
+ "intro": "Ak MotionBlock nesplnil očakávania, stačí krátka poznámka. Tento formulár je voliteľný a nevyžaduje kontaktné údaje.",
  "privacyNote": "Rozšírenie po odinštalovaní otvorí túto stránku iba so všeobecnými parametrami zdroja, verzie a jazyka prehliadača. Neuvádzajte osobné údaje, pokiaľ ich nechcete zámerne zdieľať.",
  "reasonLabel": "Prečo ste odinštalovali?",
  "chooseOne": "Vyberte jednu možnosť",
@@ -64,6 +70,9 @@ export const LOCALE_COPY_GROUP_2 = {
  "footerSource": "Zdroj"
  },
  "pa": {
+ "reasonExpectations": "ਐਕਸਟੈਂਸ਼ਨ ਨੇ ਮੇਰੀ ਉਮੀਦ ਮੁਤਾਬਕ ਕੰਮ ਨਹੀਂ ਕੀਤਾ",
+ "privacy": "ਤੁਹਾਡੀ ਰਾਏ ਦੇ ਨਾਲ ਐਕਸਟੈਂਸ਼ਨ ਦਾ ਨਾਮ ਅਤੇ ਵਰਜਨ, ਬ੍ਰਾਊਜ਼ਰ ਦਾ ਨਾਮ ਅਤੇ ਉਸ ਦੀ ਭਾਸ਼ਾ ਵੀ ਭੇਜੇ ਜਾਣਗੇ।",
+ "unavailable": "ਐਕਸਟੈਂਸ਼ਨ ਨੂੰ ਹਟਾਉਣ ਤੋਂ ਬਾਅਦ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਾਏ ਦੇਣ ਵਾਲਾ ਲਿੰਕ ਖੋਲ੍ਹੋ।",
  "pageTitle": "MotionBlock ਫੀਡਬੈਕ",
  "metaDescription": "MotionBlock ਲਈ ਵਿਕਲਪਿਕ ਫੀਡਬੈਕ ਨੂੰ ਅਣਇੰਸਟਾਲ ਕਰੋ।",
  "brandHomeLabel": "OM Oleksandr Molodchyk ਹੋਮ",
@@ -73,7 +82,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "navAbout": "ਬਾਰੇ",
  "navContact": "ਸੰਪਰਕ",
  "headline": "ਐਕਸਟੈਂਸ਼ਨ ਨੂੰ ਸੁਧਾਰਨ ਵਿੱਚ ਮਦਦ ਕਰੋ",
- "intro": "ਜੇ MotionBlock ਨਿਸ਼ਾਨ ਤੋਂ ਖੁੰਝ ਗਏ ਹਨ, ਤਾਂ ਇੱਕ ਛੋਟਾ ਨੋਟ ਕਾਫ਼ੀ ਹੈ. ਇਹ ਫਾਰਮ ਵਿਕਲਪਕ ਹੈ ਅਤੇ ਇਸਨੂੰ ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।",
+ "intro": "ਜੇ MotionBlock ਉਮੀਦਾਂ ਤੇ ਖਰਾ ਨਹੀਂ ਉਤਰਾ, ਤਾਂ ਇੱਕ ਛੋਟੀ ਟਿੱਪਣੀ ਕਾਫ਼ੀ ਹੈ। ਇਹ ਫਾਰਮ ਵਿਕਲਪਿਕ ਹੈ ਅਤੇ ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਨਹੀਂ ਮੰਗਦਾ।",
  "privacyNote": "ਐਕਸਟੈਂਸ਼ਨ ਅਣਇੰਸਟਾਲ ਹੋਣ ਤੋਂ ਬਾਅਦ ਇਹ ਪੰਨਾ ਸਿਰਫ਼ ਆਮ source, version ਅਤੇ browser-language ਪੈਰਾਮੀਟਰਾਂ ਨਾਲ ਖੋਲ੍ਹਦਾ ਹੈ। ਨਿੱਜੀ ਡਾਟਾ ਨਾ ਸ਼ਾਮਲ ਕਰੋ ਜਦ ਤੱਕ ਤੁਸੀਂ ਜਾਣਬੁੱਝ ਕੇ ਸਾਂਝਾ ਨਹੀਂ ਕਰਨਾ ਚਾਹੁੰਦੇ।",
  "reasonLabel": "ਤੁਸੀਂ ਇਸਨੂੰ ਕਿਉਂ ਅਣਇੰਸਟਾਲ ਕੀਤਾ?",
  "chooseOne": "ਇੱਕ ਚੁਣੋ",
@@ -96,6 +105,9 @@ export const LOCALE_COPY_GROUP_2 = {
  "footerSource": "ਸਰੋਤ"
  },
  "sw": {
+ "reasonExpectations": "Kiendelezi hakikufanya kazi kama nilivyotarajia",
+ "privacy": "Ukituma maoni, jina na toleo la kiendelezi pamoja na jina na lugha ya kivinjari vitatumwa pia.",
+ "unavailable": "Baada ya kuondoa kiendelezi, fungua kiungo cha kutoa maoni kwenye kivinjari chako.",
  "pageTitle": "MotionBlock Maoni",
  "metaDescription": "Hiari ondoa maoni kwa MotionBlock.",
  "brandHomeLabel": "Nyumbani kwa OM Oleksandr Molodchyk",
@@ -105,7 +117,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "navAbout": "Kuhusu",
  "navContact": "Mawasiliano",
  "headline": "Saidia kuboresha kiendelezi",
- "intro": "Ikiwa MotionBlock umekosa alama, noti moja fupi inatosha. Fomu hii ni ya hiari na haihitaji maelezo ya mawasiliano.",
+ "intro": "Ikiwa MotionBlock haikutimiza matarajio, dokezo fupi linatosha. Fomu hii ni ya hiari na haihitaji taarifa za mawasiliano.",
  "privacyNote": "Kiendelezi hufungua ukurasa huu baada ya kuondolewa kikiwa na vigezo vya jumla tu vya chanzo, toleo na lugha ya kivinjari. Usiweke data binafsi isipokuwa unataka kuishiriki kwa makusudi.",
  "reasonLabel": "Kwa nini uliiondoa?",
  "chooseOne": "Chagua moja",
@@ -128,6 +140,9 @@ export const LOCALE_COPY_GROUP_2 = {
  "footerSource": "Chanzo"
  },
  "pl": {
+ "reasonExpectations": "Rozszerzenie nie działało zgodnie z moimi oczekiwaniami",
+ "privacy": "Wraz z opinią zostaną przesłane nazwa i wersja rozszerzenia oraz nazwa i język przeglądarki.",
+ "unavailable": "Po odinstalowaniu rozszerzenia otwórz w przeglądarce link do formularza opinii.",
  "pageTitle": "MotionBlock Opinie",
  "metaDescription": "Opcjonalna informacja zwrotna z instalacji dla MotionBlock.",
  "brandHomeLabel": "OM Oleksandr Molodchyk · Strona główna",
@@ -137,7 +152,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "navAbout": "O mnie",
  "navContact": "Kontakt",
  "headline": "Pomóż ulepszyć rozszerzenie",
- "intro": "Jeśli MotionBlock nie trafił, wystarczy jedna krótka nuta. Ten formularz jest opcjonalny i nie wymaga danych kontaktowych.",
+ "intro": "Jeśli MotionBlock nie spełnił oczekiwań, wystarczy krótka notatka. Ten formularz jest opcjonalny i nie wymaga danych kontaktowych.",
  "privacyNote": "Rozszerzenie otwiera tę stronę po odinstalowaniu tylko z ogólnymi parametrami źródła, wersji i języka przeglądarki. Nie podawaj danych osobowych, chyba że świadomie chcesz je udostępnić.",
  "reasonLabel": "Dlaczego odinstalowano rozszerzenie?",
  "chooseOne": "Wybierz jedną opcję",
@@ -160,6 +175,9 @@ export const LOCALE_COPY_GROUP_2 = {
  "footerSource": "Źródło"
  },
  "ar": {
+ "reasonExpectations": "لم تعمل الإضافة كما توقعت",
+ "privacy": "عند إرسال ملاحظاتك، يُرسَل معها اسم الإضافة وإصدارها واسم المتصفح ولغته.",
+ "unavailable": "بعد إزالة الإضافة، افتح رابط إرسال الملاحظات في المتصفح.",
  "pageTitle": "MotionBlock التعليقات",
  "metaDescription": "ملاحظات اختيارية لإزالة التثبيت MotionBlock.",
  "brandHomeLabel": "OM Oleksandr Molodchyk · الصفحة الرئيسية",
@@ -169,7 +187,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "navAbout": "حول",
  "navContact": "تواصل",
  "headline": "ساعد في تحسين الإضافة",
- "intro": "إذا أخطأت MotionBlock الهدف، تكفي نغمة قصيرة واحدة. هذا النموذج اختياري ولا يتطلب معلومات اتصال.",
+ "intro": "إذا لم يلب MotionBlock توقعاتك، تكفي ملاحظة قصيرة. هذا النموذج اختياري ولا يتطلب معلومات تواصل.",
  "privacyNote": "تفتح الإضافة هذه الصفحة بعد إلغاء التثبيت مع معلمات عامة فقط: المصدر والإصدار ولغة المتصفح. لا تدرج بيانات شخصية إلا إذا كنت تريد مشاركتها عمدا.",
  "reasonLabel": "لماذا ألغيت التثبيت؟",
  "chooseOne": "اختر سببا",
@@ -192,6 +210,9 @@ export const LOCALE_COPY_GROUP_2 = {
  "footerSource": "المصدر"
  },
  "tr": {
+ "reasonExpectations": "Uzantı beklediğim gibi çalışmadı",
+ "privacy": "Geri bildiriminizle birlikte uzantının adı ve sürümü ile tarayıcının adı ve dili de gönderilir.",
+ "unavailable": "Uzantıyı kaldırdıktan sonra geri bildirim bağlantısını tarayıcınızda açın.",
  "pageTitle": "MotionBlock Geri Bildirim",
  "metaDescription": "MotionBlock için isteğe bağlı silinme geri bildirimi.",
  "brandHomeLabel": "OM Oleksandr Molodchyk ana sayfası",
@@ -201,7 +222,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "navAbout": "Hakkında",
  "navContact": "İletişim",
  "headline": "Uzantıyı geliştirmeye yardım edin",
- "intro": "Eğer MotionBlock hedefi kaçırmışsa, kısa bir nota yeterli. Bu form isteğe bağlıdır ve iletişim bilgisi gerektirmez.",
+ "intro": "MotionBlock beklentinizi karşılamadıysa kısa bir not yeterlidir. Bu form isteğe bağlıdır ve iletişim bilgisi gerektirmez.",
  "privacyNote": "Uzantı, kaldırıldıktan sonra bu sayfayı yalnızca genel kaynak, sürüm ve tarayıcı dili parametreleriyle açar. Bilerek paylaşmak istemiyorsanız kişisel veri eklemeyin.",
  "reasonLabel": "Neden kaldırdınız?",
  "chooseOne": "Birini seçin",

@@ -1,4 +1,7 @@
 export const BASE_COPY = {
+  "reasonExpectations": "It did not work as I expected",
+  "privacy": "If you send feedback, it includes the extension name, browser, extension version, and browser language.",
+  "unavailable": "Open the feedback link from your browser after uninstalling the extension.",
   "pageTitle": "MotionBlock Feedback",
   "metaDescription": "Optional uninstall feedback for MotionBlock.",
   "brandHomeLabel": "OM Oleksandr Molodchyk home",

@@ -1,5 +1,8 @@
 export const LOCALE_COPY_GROUP_5 = {
  "ru": {
+ "reasonExpectations": "Расширение не оправдало моих ожиданий",
+ "privacy": "Вместе с отзывом отправляются название и версия расширения, а также название и язык браузера.",
+ "unavailable": "После удаления расширения откройте в браузере ссылку для отправки отзыва.",
  "pageTitle": "MotionBlock Отзывы",
  "metaDescription": "Опционально обратная связь по удалению для MotionBlock.",
  "brandHomeLabel": "Главная страница OM Oleksandr Molodchyk",
@@ -9,7 +12,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "navAbout": "О проекте",
  "navContact": "Контакт",
  "headline": "Помогите улучшить расширение",
- "intro": "Если MotionBlock промахнулся, одной короткой ноты достаточно. Эта форма является необязательной и не требует контактной информации.",
+ "intro": "Если MotionBlock не оправдал ожиданий, достаточно короткой заметки. Эта форма необязательна и не требует контактных данных.",
  "privacyNote": "Расширение открывает эту страницу после удаления только с общими параметрами источника, версии и языка браузера. Не указывайте персональные данные, если не хотите намеренно ими поделиться.",
  "reasonLabel": "Почему вы удалили расширение?",
  "chooseOne": "Выберите вариант",
@@ -32,6 +35,9 @@ export const LOCALE_COPY_GROUP_5 = {
  "footerSource": "Источник"
  },
  "ka": {
+ "reasonExpectations": "გაფართოება ისე არ მუშაობდა, როგორც ველოდი",
+ "privacy": "გამოხმაურებასთან ერთად იგზავნება გაფართოების სახელი და ვერსია, ასევე ბრაუზერის სახელი და ენა.",
+ "unavailable": "გაფართოების წაშლის შემდეგ ბრაუზერში გახსენით გამოხმაურების ბმული.",
  "pageTitle": "MotionBlock კავშირი",
  "metaDescription": "სურვილისამებრ წაშალეთ გამოხმაურება MotionBlock.",
  "brandHomeLabel": "OM Oleksandr Molodchyk-ის მთავარი გვერდი",
@@ -41,7 +47,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "navAbout": "შესახებ",
  "navContact": "კონტაქტი",
  "headline": "დაგვეხმარეთ გაფართოების გაუმჯობესებაში",
- "intro": "თუ MotionBlock გამოტოვეთ ნიშანი, ერთი მოკლე შენიშვნა საკმარისია. ეს ფორმა არჩევითია და არ საჭიროებს საკონტაქტო ინფორმაციას.",
+ "intro": "თუ MotionBlock-მა მოლოდინი ვერ გაამართლა, მოკლე ჩანაწერიც საკმარისია. ეს ფორმა სურვილისამებრია და საკონტაქტო ინფორმაციას არ ითხოვს.",
  "privacyNote": "გაფართოება წაშლის შემდეგ ამ გვერდს ხსნის მხოლოდ წყაროს, ვერსიისა და ბრაუზერის ენის ზოგადი პარამეტრებით. პირადი მონაცემები არ შეიყვანოთ, თუ მათი განზრახ გაზიარება არ გსურთ.",
  "reasonLabel": "რატომ წაშალეთ?",
  "chooseOne": "აირჩიეთ ერთი",
@@ -64,6 +70,9 @@ export const LOCALE_COPY_GROUP_5 = {
  "footerSource": "წყარო"
  },
  "et": {
+ "reasonExpectations": "Laiendus ei töötanud ootuspäraselt",
+ "privacy": "Koos tagasisidega saadetakse laienduse nimi ja versioon ning brauseri nimi ja keel.",
+ "unavailable": "Pärast laienduse eemaldamist ava brauseris tagasiside link.",
  "pageTitle": "MotionBlock Tagasiside",
  "metaDescription": "Valikuline desinstalli tagasiside MotionBlock.",
  "brandHomeLabel": "OM Oleksandr Molodchyk i avaleht",
@@ -73,7 +82,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "navAbout": "Teave",
  "navContact": "Kontakt",
  "headline": "Aita laiendust paremaks teha",
- "intro": "Kui MotionBlock eksis, piisab ühest lühikesest nootist. See vorm on vabatahtlik ega nõua kontaktandmeid.",
+ "intro": "Kui MotionBlock ei vastanud ootustele, piisab lühikesest märkusest. See vorm on valikuline ega nõua kontaktandmeid.",
  "privacyNote": "Laiendus avab selle lehe pärast eemaldamist ainult üldiste allika, versiooni ja brauseri keele parameetritega. Ärge lisage isikuandmeid, välja arvatud juhul, kui soovite neid teadlikult jagada.",
  "reasonLabel": "Miks eemaldasite laienduse?",
  "chooseOne": "Valige üks",
@@ -96,6 +105,9 @@ export const LOCALE_COPY_GROUP_5 = {
  "footerSource": "Allikas"
  },
  "sv": {
+ "reasonExpectations": "Tillägget fungerade inte som jag förväntade mig",
+ "privacy": "När du skickar feedback följer tilläggets namn och version samt webbläsarens namn och språk med.",
+ "unavailable": "Öppna länken för feedback i webbläsaren när du har avinstallerat tillägget.",
  "pageTitle": "MotionBlock Feedback",
  "metaDescription": "Valfri avinstallationsfeedback för MotionBlock.",
  "brandHomeLabel": "OM Oleksandr Molodchyk s startsida",
@@ -105,7 +117,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "navAbout": "Om",
  "navContact": "Kontakt",
  "headline": "Hjälp till att förbättra tillägget",
- "intro": "Om MotionBlock missade målet räcker en kort ton. Detta formulär är frivilligt och kräver ingen kontaktinformation.",
+ "intro": "Om MotionBlock inte träffade rätt räcker en kort kommentar. Formuläret är frivilligt och kräver inga kontaktuppgifter.",
  "privacyNote": "Tillägget öppnar den här sidan efter avinstallation med endast generiska parametrar för källa, version och webbläsarspråk. Ange inga personuppgifter om du inte avsiktligt vill dela dem.",
  "reasonLabel": "Varför avinstallerade du?",
  "chooseOne": "Välj ett alternativ",
@@ -128,6 +140,9 @@ export const LOCALE_COPY_GROUP_5 = {
  "footerSource": "Källa"
  },
  "te": {
+ "reasonExpectations": "పొడిగింపు నేను ఆశించినట్లు పని చేయలేదు",
+ "privacy": "మీరు అభిప్రాయాన్ని పంపినప్పుడు దానితో పాటు పొడిగింపు పేరు, వెర్షన్, బ్రౌజర్ పేరు, భాష కూడా పంపబడతాయి.",
+ "unavailable": "పొడిగింపును తీసివేసిన తర్వాత బ్రౌజర్‌లో అభిప్రాయం తెలిపే లింక్‌ను తెరవండి.",
  "pageTitle": "MotionBlock అభిప్రాయం",
  "metaDescription": "MotionBlock కోసం ఐచ్ఛిక అభిప్రాయాన్ని అన్ఇన్ స్టాల్ చేయండి.",
  "brandHomeLabel": "OM Oleksandr Molodchyk హోమ్",
@@ -137,7 +152,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "navAbout": "గురించి",
  "navContact": "సంప్రదింపు",
  "headline": "ఎక్స్‌టెన్షన్‌ను మెరుగుపరచడంలో సహాయపడండి",
- "intro": "MotionBlock మార్కును కోల్పోతే, ఒక చిన్న నోట్ సరిపోతుంది. ఈ పత్రం ఐచ్ఛికం మరియు దీనికి సంప్రదింపు సమాచారం అవసరం లేదు.",
+ "intro": "MotionBlock మీ అంచనాలకు సరిపోలకపోతే, చిన్న గమనిక చాలు. ఈ ఫారమ్ ఐచ్ఛికం మరియు సంప్రదింపు సమాచారం అవసరం లేదు.",
  "privacyNote": "ఎక్స్‌టెన్షన్ అన్‌ఇన్‌స్టాల్ అయిన తర్వాత ఈ పేజీ source, version మరియు browser-language వంటి సాధారణ పరామితులతో మాత్రమే తెరుచుకుంటుంది. మీరు ఉద్దేశపూర్వకంగా పంచుకోవాలనుకుంటే తప్ప వ్యక్తిగత డేటాను చేర్చవద్దు.",
  "reasonLabel": "మీరు ఎందుకు అన్‌ఇన్‌స్టాల్ చేశారు?",
  "chooseOne": "ఒకదాన్ని ఎంచుకోండి",
@@ -160,8 +175,11 @@ export const LOCALE_COPY_GROUP_5 = {
  "footerSource": "మూలం"
  },
  "vi": {
- "pageTitle": "MotionBlock Phản hồi",
- "metaDescription": "Phản hồi gỡ cài đặt tùy chọn cho MotionBlock.",
+ "reasonExpectations": "Tiện ích không hoạt động như tôi mong đợi",
+ "privacy": "Phản hồi của bạn sẽ kèm theo tên và phiên bản tiện ích, tên trình duyệt và ngôn ngữ của trình duyệt.",
+ "unavailable": "Hãy mở liên kết phản hồi trong trình duyệt sau khi gỡ cài đặt tiện ích.",
+ "pageTitle": "Phản hồi về MotionBlock",
+ "metaDescription": "Phản hồi tùy chọn sau khi gỡ cài đặt MotionBlock.",
  "brandHomeLabel": "Trang chủ OM Oleksandr Molodchyk",
  "navLabel": "Điều hướng chính",
  "navProjects": "Dự án",
@@ -169,13 +187,13 @@ export const LOCALE_COPY_GROUP_5 = {
  "navAbout": "Giới thiệu",
  "navContact": "Liên hệ",
  "headline": "Giúp cải thiện tiện ích",
- "intro": "Nếu MotionBlock bỏ lỡ mục tiêu, một nốt ngắn là đủ. Biểu mẫu này là tùy chọn và không yêu cầu thông tin liên hệ.",
+ "intro": "Nếu MotionBlock chưa đáp ứng mong đợi của bạn, hãy cho tôi biết lý do trong một vài câu. Bạn có thể gửi phản hồi mà không cần để lại thông tin liên hệ.",
  "privacyNote": "Tiện ích mở trang này sau khi gỡ cài đặt chỉ với các tham số chung về nguồn, phiên bản và ngôn ngữ trình duyệt. Đừng gửi dữ liệu cá nhân trừ khi bạn chủ động muốn chia sẻ.",
  "reasonLabel": "Vì sao bạn gỡ cài đặt?",
  "chooseOne": "Chọn một lý do",
- "reasonNotEnough": "Nó không chặn chuyển động hoặc phương tiện truyền thông mà tôi mong đợi",
+ "reasonNotEnough": "Tiện ích không chặn được hiệu ứng chuyển động hoặc nội dung đa phương tiện như tôi mong đợi",
  "reasonBlockedIncorrectly": "Chặn hoặc thay đổi nhầm thứ gì đó",
- "reasonSiteCompatibility": "Nó không hoạt động trên một trang web tôi cần",
+ "reasonSiteCompatibility": "Tiện ích không hoạt động trên trang web tôi cần dùng",
  "reasonConfiguration": "Khó cấu hình",
  "reasonBugSlowdown": "Gây lỗi, chậm hoặc vấn đề tương thích",
  "reasonNoLongerNeeded": "Tôi không còn cần nữa",
@@ -192,6 +210,9 @@ export const LOCALE_COPY_GROUP_5 = {
  "footerSource": "Mã nguồn"
  },
  "mk": {
+ "reasonExpectations": "Додатокот не работеше како што очекував",
+ "privacy": "Заедно со повратните информации се испраќаат името и верзијата на додатокот, како и името и јазикот на прелистувачот.",
+ "unavailable": "Откако ќе го отстраните додатокот, отворете ја врската за повратни информации во прелистувачот.",
  "pageTitle": "MotionBlock Повратни информации",
  "metaDescription": "Опционална повратна информација за деинсталирање за MotionBlock.",
  "brandHomeLabel": "Почетна страница на OM Oleksandr Molodchyk",
@@ -201,7 +222,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "navAbout": "За",
  "navContact": "Контакт",
  "headline": "Помогнете да се подобри проширувањето",
- "intro": "Ако MotionBlock промаши, една кратка нота е доволна. Овој формулар е опционален и не бара контакт информации.",
+ "intro": "Ако MotionBlock не ги исполни очекувањата, доволна е кратка белешка. Овој формулар е изборен и не бара контакт-информации.",
  "privacyNote": "Проширувањето ја отвора оваа страница по деинсталирање само со општи параметри за извор, верзија и јазик на прелистувачот. Не внесувајте лични податоци освен ако намерно сакате да ги споделите.",
  "reasonLabel": "Зошто го деинсталиравте?",
  "chooseOne": "Изберете едно",

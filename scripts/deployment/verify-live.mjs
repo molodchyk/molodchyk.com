@@ -13,7 +13,16 @@ const types = {
   '.html': 'html', '.css': 'css', '.js': 'javascript', '.txt': 'plain', '.xml': 'xml',
   '.woff2': 'woff2', '.png': 'png', '.svg': 'svg', '.jpg': 'jpeg', '.jpeg': 'jpeg', '.webp': 'webp'
 };
-const read = url => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(12000) });
+// Identify intentional release traffic without adding tracking to visitor requests.
+const agent = 'MolodchykReleaseCheck/' + (revision || 'local') + ' (+https://github.com/molodchyk/molodchyk.com/actions)';
+const counts = new Map();
+const read = url => {
+  const host = new URL(url).hostname;
+  counts.set(host, (counts.get(host) || 0) + 1);
+  return fetch(url, {
+    redirect: 'manual', headers: { 'User-Agent': agent }, signal: AbortSignal.timeout(12000)
+  });
+};
 const normalized = text => text.replace(/\r\n/g, '\n');
 
 async function checkFile(file) {
@@ -71,5 +80,7 @@ for (let attempt = 1; ; attempt++) {
     if (attempt === 5 || !revision) throw error;
     console.warn(error.message);
     await delay(5000 * attempt);
+  } finally {
+    console.log('Release check GETs so far for ' + (revision || 'local'), Object.fromEntries(counts));
   }
 }

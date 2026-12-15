@@ -75,6 +75,29 @@
   letter-spacing: -.055em;
 }
 
+html:lang(ko) .uninstall-main {
+  word-break: keep-all;
+}
+
+/* Leave room for joined letters and marks above and below the baseline. */
+html[dir="rtl"] .uninstall-copy h1 {
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+html:is(:lang(bn), :lang(gu), :lang(hi), :lang(kn), :lang(ml), :lang(mr), :lang(ne),
+  :lang(pa), :lang(si), :lang(ta), :lang(te), :lang(th)) .uninstall-copy h1 {
+  font-size: clamp(1.375rem, 4vw, 2.5rem);
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.site-footer #year,
+.feedback-form input[autocomplete="email"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 .uninstall-copy .intro {
   color: var(--muted);
   font-size: 1.16rem;
@@ -129,6 +152,11 @@
 .feedback-form textarea {
   min-height: 7rem;
   resize: vertical;
+  unicode-bidi: plaintext;
+}
+
+.feedback-form select {
+  text-overflow: ellipsis;
 }
 
 .feedback-form button {

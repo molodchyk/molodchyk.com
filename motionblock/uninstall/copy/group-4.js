@@ -1,5 +1,8 @@
 export const LOCALE_COPY_GROUP_4 = {
  "sq": {
+ "reasonExpectations": "Shtesa nuk funksionoi siç prisja",
+ "privacy": "Bashkë me komentet dërgohen emri dhe versioni i shtesës, si edhe emri dhe gjuha e shfletuesit.",
+ "unavailable": "Pasi të çinstaloni shtesën, hapni në shfletues lidhjen për të dërguar komente.",
  "pageTitle": "MotionBlock Komentet",
  "metaDescription": "Reagimet opsionale të çinstalimit për MotionBlock.",
  "brandHomeLabel": "Faqja kryesore e OM Oleksandr Molodchyk",
@@ -9,7 +12,7 @@ export const LOCALE_COPY_GROUP_4 = {
  "navAbout": "Rreth",
  "navContact": "Kontakt",
  "headline": "Ndihmoni në përmirësimin e shtesës",
- "intro": "Nëse MotionBlock humbur shenjën, mjafton një shënim i shkurtër. Ky formular është opsional dhe nuk kërkon informacion kontakti.",
+ "intro": "Nëse MotionBlock nuk i përmbushi pritjet, mjafton një shënim i shkurtër. Ky formular është opsional dhe nuk kërkon të dhëna kontakti.",
  "privacyNote": "Shtesa e hap këtë faqe pas çinstalimit vetëm me parametra të përgjithshëm për burimin, versionin dhe gjuhën e shfletuesit. Mos përfshini të dhëna personale nëse nuk doni t’i ndani me qëllim.",
  "reasonLabel": "Pse e çinstaluat?",
  "chooseOne": "Zgjidhni një",
@@ -32,6 +35,9 @@ export const LOCALE_COPY_GROUP_4 = {
  "footerSource": "Burimi"
  },
  "bn": {
+ "reasonExpectations": "এক্সটেনশনটি আমার প্রত্যাশামতো কাজ করেনি",
+ "privacy": "মতামত পাঠালে তার সঙ্গে এক্সটেনশনের নাম ও সংস্করণ এবং ব্রাউজারের নাম ও ভাষাও পাঠানো হবে।",
+ "unavailable": "এক্সটেনশনটি আনইনস্টল করার পর ব্রাউজারে মতামত দেওয়ার লিঙ্কটি খুলুন।",
  "pageTitle": "MotionBlock মতামত",
  "metaDescription": "MotionBlock জন্য ঐচ্ছিক প্রতিক্রিয়া আনইনস্টল করুন।",
  "brandHomeLabel": "OM Oleksandr Molodchyk হোম",
@@ -41,7 +47,7 @@ export const LOCALE_COPY_GROUP_4 = {
  "navAbout": "সম্পর্কে",
  "navContact": "যোগাযোগ",
  "headline": "এক্সটেনশনটি উন্নত করতে সাহায্য করুন",
- "intro": "যদি MotionBlock চিহ্নটি মিস করে থাকেন তবে একটি সংক্ষিপ্ত নোটই যথেষ্ট। এই ফর্মটি ঐচ্ছিক এবং যোগাযোগের তথ্যের প্রয়োজন হয় না।",
+ "intro": "MotionBlock প্রত্যাশা পূরণ না করলে একটি ছোট নোটই যথেষ্ট। এই ফর্মটি ঐচ্ছিক এবং যোগাযোগের তথ্য চায় না।",
  "privacyNote": "এক্সটেনশন আনইনস্টল হওয়ার পর এই পৃষ্ঠাটি শুধু সাধারণ source, version এবং browser-language প্যারামিটার নিয়ে খোলে। আপনি ইচ্ছাকৃতভাবে শেয়ার করতে না চাইলে ব্যক্তিগত তথ্য দেবেন না।",
  "reasonLabel": "কেন আনইনস্টল করলেন?",
  "chooseOne": "একটি বেছে নিন",
@@ -64,6 +70,9 @@ export const LOCALE_COPY_GROUP_4 = {
  "footerSource": "উৎস"
  },
  "id": {
+ "reasonExpectations": "Ekstensi tidak berfungsi seperti yang saya harapkan",
+ "privacy": "Saat Anda mengirim masukan, nama dan versi ekstensi serta nama dan bahasa browser juga dikirim.",
+ "unavailable": "Setelah menghapus ekstensi, buka tautan untuk memberikan masukan di browser Anda.",
  "pageTitle": "MotionBlock Umpan Balik",
  "metaDescription": "Umpan balik uninstall opsional untuk MotionBlock.",
  "brandHomeLabel": "Beranda OM Oleksandr Molodchyk",
@@ -73,7 +82,7 @@ export const LOCALE_COPY_GROUP_4 = {
  "navAbout": "Tentang",
  "navContact": "Kontak",
  "headline": "Bantu tingkatkan ekstensi",
- "intro": "Jika MotionBlock meleset dari sasaran, satu nada pendek sudah cukup. Formulir ini bersifat opsional dan tidak memerlukan informasi kontak.",
+ "intro": "Jika MotionBlock belum sesuai harapan, satu catatan singkat sudah cukup. Formulir ini opsional dan tidak memerlukan informasi kontak.",
  "privacyNote": "Ekstensi membuka halaman ini setelah dihapus hanya dengan parameter umum sumber, versi, dan bahasa browser. Jangan sertakan data pribadi kecuali Anda memang ingin membagikannya.",
  "reasonLabel": "Mengapa Anda menghapusnya?",
  "chooseOne": "Pilih satu",
@@ -96,6 +105,9 @@ export const LOCALE_COPY_GROUP_4 = {
  "footerSource": "Sumber"
  },
  "uz": {
+ "reasonExpectations": "Kengaytma men kutgandek ishlamadi",
+ "privacy": "Fikringiz bilan birga kengaytma nomi va versiyasi hamda brauzer nomi va tili ham yuboriladi.",
+ "unavailable": "Kengaytmani olib tashlagach, fikr bildirish havolasini brauzerda oching.",
  "pageTitle": "MotionBlock Fikr-mulohazalar",
  "metaDescription": "Ixtiyoriy o'chirish fikr-mulohazasini MotionBlock.",
  "brandHomeLabel": "OM Oleksandr Molodchyk bosh sahifasi",
@@ -105,7 +117,7 @@ export const LOCALE_COPY_GROUP_4 = {
  "navAbout": "Haqida",
  "navContact": "Aloqa",
  "headline": "Kengaytmani yaxshilashga yordam bering",
- "intro": "Agar MotionBlock maqsadga yetmasa, bitta qisqa nota yetarli. Ushbu shakl ixtiyoriy bo'lib, aloqa ma'lumotlarini talab qilmaydi.",
+ "intro": "MotionBlock kutganingizga mos kelmagan bo‘lsa, qisqa izoh yetarli. Bu forma ixtiyoriy va aloqa ma’lumotini talab qilmaydi.",
  "privacyNote": "Kengaytma olib tashlangandan keyin bu sahifani faqat manba, versiya va brauzer tili haqidagi umumiy parametrlar bilan ochadi. Shaxsiy ma’lumotlarni faqat ataylab ulashmoqchi bo‘lsangiz kiriting.",
  "reasonLabel": "Nega olib tashladingiz?",
  "chooseOne": "Bittasini tanlang",
@@ -128,6 +140,9 @@ export const LOCALE_COPY_GROUP_4 = {
  "footerSource": "Manba"
  },
  "ur": {
+ "reasonExpectations": "ایکسٹینشن نے میری توقع کے مطابق کام نہیں کیا",
+ "privacy": "آپ کی رائے کے ساتھ ایکسٹینشن کا نام اور ورژن، براؤزر کا نام اور اس کی زبان بھی بھیجی جاتی ہے۔",
+ "unavailable": "ایکسٹینشن ہٹانے کے بعد براؤزر میں رائے دینے کا لنک کھولیں۔",
  "pageTitle": "MotionBlock رائے",
  "metaDescription": "اختیاری ان انسٹال فیڈبیک MotionBlock کے لیے۔",
  "brandHomeLabel": "OM Oleksandr Molodchyk ہوم",
@@ -137,7 +152,7 @@ export const LOCALE_COPY_GROUP_4 = {
  "navAbout": "تعارف",
  "navContact": "رابطہ",
  "headline": "ایکسٹینشن کو بہتر بنانے میں مدد کریں",
- "intro": "اگر MotionBlock نشانہ نہیں لگا تو ایک مختصر نوٹ کافی ہے۔ یہ فارم اختیاری ہے اور رابطے کی معلومات کی ضرورت نہیں رکھتا۔",
+ "intro": "اگر MotionBlock توقع کے مطابق نہ تھا تو ایک مختصر نوٹ کافی ہے۔ یہ فارم اختیاری ہے اور رابطہ معلومات ضروری نہیں۔",
  "privacyNote": "ایکسٹینشن اَن انسٹال ہونے کے بعد یہ صفحہ صرف عمومی source، version اور browser-language پیرامیٹرز کے ساتھ کھلتا ہے۔ ذاتی ڈیٹا شامل نہ کریں جب تک آپ جان بوجھ کر اسے شیئر نہیں کرنا چاہتے۔",
  "reasonLabel": "آپ نے اَن انسٹال کیوں کیا؟",
  "chooseOne": "ایک منتخب کریں",
@@ -160,6 +175,9 @@ export const LOCALE_COPY_GROUP_4 = {
  "footerSource": "ماخذ"
  },
  "ko": {
+ "reasonExpectations": "확장 프로그램이 기대한 대로 작동하지 않았어요",
+ "privacy": "의견을 보내면 확장 프로그램의 이름과 버전, 브라우저의 이름과 언어도 함께 전송됩니다.",
+ "unavailable": "확장 프로그램을 삭제한 후 브라우저에서 의견 보내기 링크를 열어 주세요.",
  "pageTitle": "MotionBlock 피드백",
  "metaDescription": "선택 사항으로 삭제 피드백 MotionBlock.",
  "brandHomeLabel": "OM Oleksandr Molodchyk 홈",
@@ -169,7 +187,7 @@ export const LOCALE_COPY_GROUP_4 = {
  "navAbout": "소개",
  "navContact": "연락처",
  "headline": "확장 프로그램 개선에 도움을 주세요",
- "intro": "만약 MotionBlock 빗나갔다면, 짧은 음 한 개면 충분합니다. 이 양식은 선택 사항이며 연락처 정보는 필요 없습니다.",
+ "intro": "MotionBlock 이용 중 불편한 점이 있었다면 짧게 알려 주세요. 의견 제출은 선택 사항이며 연락처를 입력하지 않아도 됩니다.",
  "privacyNote": "확장 프로그램은 제거 후 출처, 버전, 브라우저 언어라는 일반 매개변수만 포함해 이 페이지를 엽니다. 의도적으로 공유하려는 경우가 아니라면 개인 정보를 포함하지 마세요.",
  "reasonLabel": "왜 제거하셨나요?",
  "chooseOne": "하나 선택",
@@ -192,6 +210,9 @@ export const LOCALE_COPY_GROUP_4 = {
  "footerSource": "소스"
  },
  "ro": {
+ "reasonExpectations": "Extensia nu a funcționat așa cum mă așteptam",
+ "privacy": "Odată cu feedbackul se trimit numele și versiunea extensiei, precum și numele și limba browserului.",
+ "unavailable": "După ce dezinstalezi extensia, deschide în browser linkul pentru feedback.",
  "pageTitle": "MotionBlock Feedback",
  "metaDescription": "Feedback opțional pentru dezinstalare pentru MotionBlock.",
  "brandHomeLabel": "Pagina principală OM Oleksandr Molodchyk",
@@ -201,7 +222,7 @@ export const LOCALE_COPY_GROUP_4 = {
  "navAbout": "Despre",
  "navContact": "Contact",
  "headline": "Ajută la îmbunătățirea extensiei",
- "intro": "Dacă MotionBlock ratat, o singură notă scurtă este suficientă. Acest formular este opțional și nu necesită informații de contact.",
+ "intro": "Dacă MotionBlock nu a funcționat așa cum te așteptai, e suficient un comentariu scurt. Formularul este opțional și nu necesită date de contact.",
  "privacyNote": "Extensia deschide această pagină după dezinstalare doar cu parametri generici pentru sursă, versiune și limba browserului. Nu include date personale decât dacă vrei intenționat să le distribui.",
  "reasonLabel": "De ce ai dezinstalat?",
  "chooseOne": "Alege o opțiune",
