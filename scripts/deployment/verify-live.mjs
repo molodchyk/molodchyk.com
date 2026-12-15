@@ -1,12 +1,18 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { publicFiles } from './files.mjs';
-import { readText } from '../validation/lib.mjs';
+import { readText, root } from '../validation/lib.mjs';
 
 const origin = 'https://molodchyk.com';
 const revision = process.env.GITHUB_SHA?.slice(0, 12);
-const files = [...publicFiles().keys()].filter(file => file.endsWith('/index.html') ||
-  ['index.html', 'robots.txt', 'sitemap.xml', 'site.js', 'styles.css'].includes(file));
+const files = [...publicFiles().keys()].filter(file => !['index.html', '404.html', '_headers'].includes(file));
+const policy = readText('scripts/deployment/_headers').match(/Content-Security-Policy: (.+)/)[1];
+const types = {
+  '.html': 'html', '.css': 'css', '.js': 'javascript', '.txt': 'plain', '.xml': 'xml',
+  '.woff2': 'woff2', '.png': 'png', '.svg': 'svg', '.jpg': 'jpeg', '.jpeg': 'jpeg', '.webp': 'webp'
+};
 const read = url => fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(12000) });
 const normalized = text => text.replace(/\r\n/g, '\n');
 
@@ -15,10 +21,17 @@ async function checkFile(file) {
   const response = await read(origin + route);
   assert.equal(response.status, 200, route + ' status');
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff', route + ' headers');
+  const extension = path.extname(file);
+  assert.ok(response.headers.get('content-type')?.includes(types[extension]), route + ' MIME type');
+  if (extension === '.html') assert.equal(response.headers.get('content-security-policy'), policy, route + ' policy');
   if (route === '/') {
     if (revision) assert.equal(response.headers.get('x-site-revision'), revision, 'Waiting for the deployed commit');
     assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex/i);
-    assert.match(response.headers.get('content-security-policy') || '', /frame-ancestors 'none'/);
+  }
+  if (!['.html', '.css', '.js', '.xml', '.txt', '.svg'].includes(extension)) {
+    const body = Buffer.from(await response.arrayBuffer());
+    assert.ok(body.equals(fs.readFileSync(path.join(root, 'dist', file))), 'Unexpected bytes at ' + route);
+    return;
   }
   const content = normalized(await response.text());
   const expected = normalized(readText('dist/' + file));
@@ -41,16 +54,18 @@ async function checkRedirects() {
   }
   const missing = await read(origin + '/missing-molodchyk-page-check/');
   assert.equal(missing.status, 404, 'Unpublished paths must return 404');
-  await missing.body?.cancel();
+  assert.ok(normalized(await missing.text()) === normalized(readText('dist/404.html')), 'Unexpected recovery page');
 }
 
 // Allow limited propagation time. Only public GETs are made, never form submissions.
 for (let attempt = 1; ; attempt++) {
   try {
     await checkFile('index.html');
-    for (const file of files) if (file !== 'index.html') await checkFile(file);
+    for (let offset = 0; offset < files.length; offset += 4) {
+      await Promise.all(files.slice(offset, offset + 4).map(checkFile));
+    }
     await checkRedirects();
-    console.log('Verified ' + files.length + ' production files, three redirects and a missing path.');
+    console.log('Verified ' + (files.length + 2) + ' release files including the recovery page, and three redirects.');
     break;
   } catch (error) {
     if (attempt === 5 || !revision) throw error;

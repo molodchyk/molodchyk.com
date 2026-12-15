@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Як заповнити описи в Chrome Web Store кількома мовами · Oleksandr Molodchyk</title>
+  <meta name="description" content="Упорядкуйте переклади описів за назвами файлів, зіставте їх із мовами на панелі розробника й перевірте результат перед публікацією.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/uk/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/chrome-web-store-localization/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Як заповнити описи в Chrome Web Store кількома мовами">
+  <meta property="og:description" content="Упорядкуйте переклади описів за назвами файлів, зіставте їх із мовами на панелі розробника й перевірте результат перед публікацією.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/uk/chrome-web-store-localization/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Перейти до вмісту</a>
+  <header class="archive-header">
+    <a href="/?lang=uk">Oleksandr Molodchyk</a>
+    <nav aria-label="Навігація">
+      <a href="/extensions/uk/">Усі інструкції</a>
+      <a href="/?lang=uk#contact">Контакти</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Мова">
+      <a href="/extensions/chrome-web-store-localization/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/chrome-web-store-localization/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/chrome-web-store-localization/" lang="uk" hreflang="uk" aria-current="page">Українська</a>
+      <a href="/extensions/vi/chrome-web-store-localization/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Як заповнити описи в Chrome Web Store кількома мовами</h1>
+    <p class="intro">Коли оновлюєте кілька перекладів, зберігайте окремий опис для кожної мовної версії. Почніть із двох мов. Переконайтеся, що обидва описи потрапили у відповідні поля, перш ніж заповнювати решту.</p>
+    <h2>Відокремте опис у магазині від інтерфейсу розширення</h2>
+    <p>У папках <code>_locales</code> розширення зберігаються тексти інтерфейсу. Для докладних описів на панелі Chrome Web Store програма StorePilot читає звичайні текстові файли, названі за кодами мов.</p>
+    <pre><code>my-extension/
+  store-listing/
+    chrome-web-store/
+      listing/
+        en.txt
+        de.txt
+        pt_BR.txt</code></pre>
+    <p>Збережіть англійський опис у <code>en.txt</code>, німецький у <code>de.txt</code>, а опис бразильською португальською в <code>pt_BR.txt</code>. Додайте лише ті мови, які хочете оновити. Перед імпортом перевірте перше речення в кожному файлі.</p>
+    <h2>Перевірте відповідність перед публікацією</h2>
+    <ol>
+      <li>У Firefox відкрийте налаштування StorePilot. Натисніть <strong>Import project/folder</strong> і виберіть папку проєкту. Перевірте, який проєкт активний.</li>
+      <li>Відкрийте відповідний запис на <a href="https://chrome.google.com/webstore/devconsole/">панелі розробника Chrome Web Store</a>. Звірте назву й ідентифікатор розширення.</li>
+      <li>Натисніть <strong>Fill descriptions</strong>. Зіставте розпізнані мовні версії з назвами файлів. Окремо перевірте кожну мовну версію, для якої не знайдено відповідника.</li>
+      <li>Перейдіть від англійського поля до німецького й назад. Перевірте перший і останній рядки, посилання та поділ на абзаци. Перегляньте збережену чернетку, перш ніж вирішити, чи надсилати її на перевірку.</li>
+    </ol>
+    <h2>Що робити, якщо бракує мови?</h2>
+    <p>Порівняйте назву файлу з мовою, вибраною на панелі. Наприклад, код португальської мови для Бразилії — <code>pt_BR</code>. Якщо ви редагували файли після імпорту, оновіть папку або імпортуйте її знову. Заповнення описів і подання версії на перевірку — окремі кроки.</p>
+    <p><a href="https://github.com/molodchyk/StorePilot#project-file-reference">Приклади папок для знімків екрана й інших полів опису в магазині</a></p>
+    <aside aria-label="Посилання на розширення">
+      <h2>StorePilot</h2>
+      <div class="links"><a href="https://addons.mozilla.org/firefox/addon/storepilot/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=chrome-web-store-localization" aria-label="StorePilot у Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/StorePilot">Вихідний код</a></div>
+    </aside>
+    <p class="next-guide"><a href="../chrome-history/">Як зберегти історію довше ніж 90 днів</a> · <a href="/extensions/uk/">Усі інструкції</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chrome oder Firefox beim Sperren von Windows stummschalten · Oleksandr Molodchyk</title>
+  <meta name="description" content="Finde den Tab, aus dem der Ton kommt, und richte Lockscreen Audio Guard für Chrome oder Firefox unter Windows ein.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/de/mute-on-lock/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/mute-on-lock/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/mute-on-lock/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/mute-on-lock/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/mute-on-lock/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/mute-on-lock/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Chrome oder Firefox beim Sperren von Windows stummschalten">
+  <meta property="og:description" content="Finde den Tab, aus dem der Ton kommt, und richte Lockscreen Audio Guard für Chrome oder Firefox unter Windows ein.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/de/mute-on-lock/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Zum Inhalt</a>
+  <header class="archive-header">
+    <a href="/?lang=de">Oleksandr Molodchyk</a>
+    <nav aria-label="Navigation">
+      <a href="/extensions/de/">Alle Anleitungen</a>
+      <a href="/?lang=de#contact">Kontakt</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Sprache">
+      <a href="/extensions/mute-on-lock/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/mute-on-lock/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+      <a href="/extensions/uk/mute-on-lock/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/mute-on-lock/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Chrome oder Firefox beim Sperren von Windows stummschalten</h1>
+    <p class="intro">Läuft die Musik nach dem Sperren von Windows weiter, prüfe zuerst, woher sie kommt. Eine Browser-Erweiterung kann einen Tab stummschalten. Für einen separaten Musikplayer brauchst du die Wiedergabesteuerung der App.</p>
+    <h2>Audioquelle prüfen</h2>
+    <p>Pausiere die Wiedergabe im Tab, aus dem der Ton kommt. Hörst du weiterhin etwas, prüfe andere Tabs und offene Desktop-Apps. Für eine einzelne Sitzung reicht es vielleicht, die Wiedergabe vor dem Sperren zu pausieren.</p>
+    <h2>Lockscreen Audio Guard einrichten</h2>
+    <p>Die Erweiterung schaltet Tabs stumm und pausiert die Wiedergabe, sofern der Browser das zulässt. Die Einrichtung hängt vom Browser ab.</p>
+    <ul>
+      <li><strong>Chrome.</strong> Installiere die Erweiterung aus dem Chrome Web Store. Du brauchst kein Hilfsprogramm.</li>
+      <li><strong>Firefox.</strong> Du brauchst Firefox ab Version 140 unter Windows und Python ab Version 3.10. Das kostenlose Hilfsprogramm meldet Firefox, wenn Windows gesperrt wird. Folge der <a href="https://github.com/molodchyk/disable-audio-on-lock#install-on-windows" hreflang="en">Installationsanleitung für Windows</a> und starte Firefox neu. Diese Version läuft nur unter Windows.</li>
+    </ul>
+    <h2>Prüfen, ob der Ton verstummt</h2>
+    <ol>
+      <li>Öffne nach der Installation eine normale Webseite und starte ein kurzes Video mit geringer Lautstärke.</li>
+      <li>Drück <kbd>Windows</kbd> + <kbd>L</kbd>. Achte darauf, ob der Ton aus dem Tab verstummt.</li>
+      <li>Entsperre den PC. Die stummgeschalteten Tabs sollten wieder die vorherige Toneinstellung haben. Ein pausiertes Video musst du eventuell selbst fortsetzen.</li>
+    </ol>
+    <p>Auf dem Sperrbildschirm können weiterhin Steuerelemente für die Wiedergabe zu sehen sein. Entscheidend ist, ob der Ton aus dem Tab bei gesperrtem Computer noch zu hören ist.</p>
+    <p>Wenn bereits während der Arbeit eine Vorschau startet, nutze die <a href="../stop-gifs/">Autoplay-Einstellungen für einzelne Websites</a>.</p>
+    <aside aria-label="Links zur Erweiterung">
+      <h2>Lockscreen Audio Guard</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/lockscreen-audio-guard/dfgpmhdddoegjgemiinjkicjjiaeojgk" aria-label="Lockscreen Audio Guard im Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/disable-audio-on-lock/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=mute-on-lock" aria-label="Lockscreen Audio Guard bei Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/lockscreen-audio-guard">Chrome-Quellcode</a> <a href="https://github.com/molodchyk/disable-audio-on-lock#install-on-windows" hreflang="en">Firefox einrichten</a></div>
+    </aside>
+    <p class="next-guide"><a href="../stop-gifs/">GIFs und Autoplay stoppen</a> · <a href="/extensions/de/">Alle Anleitungen</a></p>
+  </main>
+</body>
+</html>

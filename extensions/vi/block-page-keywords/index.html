@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chặn trang theo từ khóa mà vẫn dùng được phần còn lại của trang web · Oleksandr Molodchyk</title>
+  <meta name="description" content="Vẫn truy cập các diễn đàn hoặc trang video hữu ích trong khi lọc bớt những chủ đề gây xao nhãng trong phiên tập trung.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/vi/block-page-keywords/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/block-page-keywords/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/block-page-keywords/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/block-page-keywords/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/block-page-keywords/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/block-page-keywords/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Chặn trang theo từ khóa mà vẫn dùng được phần còn lại của trang web">
+  <meta property="og:description" content="Vẫn truy cập các diễn đàn hoặc trang video hữu ích trong khi lọc bớt những chủ đề gây xao nhãng trong phiên tập trung.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/vi/block-page-keywords/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Chuyển đến nội dung</a>
+  <header class="archive-header">
+    <a href="/?lang=vi">Oleksandr Molodchyk</a>
+    <nav aria-label="Điều hướng">
+      <a href="/extensions/vi/">Tất cả hướng dẫn</a>
+      <a href="/?lang=vi#contact">Liên hệ</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Ngôn ngữ">
+      <a href="/extensions/block-page-keywords/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/block-page-keywords/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/block-page-keywords/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/block-page-keywords/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Chặn trang theo từ khóa mà vẫn dùng được phần còn lại của trang web</h1>
+    <p class="intro">Giả sử bạn thường lên một diễn đàn để tìm lời giải cho các vấn đề lập trình nhưng lại bị cuốn vào những chủ đề về trò chơi điện tử. Nếu chặn cả diễn đàn, bạn cũng mất nguồn trợ giúp đó. Quy tắc theo từ khóa giúp bạn vẫn đọc được các trang về chủ đề khác.</p>
+    <h2>Bắt đầu với một cụm từ trên một trang web</h2>
+    <ol>
+      <li>Trong Defense Against Distractions, tạo một kế hoạch cho phiên tập trung. Thêm trang web bạn thường dùng vào kế hoạch.</li>
+      <li>Nhập một cụm từ đặc trưng, chẳng hạn <code>video games</code>, làm từ khóa. Với quy tắc đơn giản này, tiện ích chặn trang ngay khi phát hiện cụm từ.</li>
+      <li>Bật kế hoạch. Trên cùng trang web, mở một chủ đề có cụm từ đó và một chủ đề không liên quan. Kiểm tra cả hai trước khi thêm từ khóa hoặc đặt lịch.</li>
+    </ol>
+    <h2>Khi chỉ một lần xuất hiện cũng khiến trang bị chặn</h2>
+    <p>Một bài viết hữu ích có thể chỉ nhắc đến trò chơi một lần ở thanh bên. Nếu muốn ưu tiên các trang nhắc đến chủ đề nhiều lần, hãy thay cụm từ đơn giản bằng quy tắc tính điểm.</p>
+    <pre><code>video games, 50</code></pre>
+    <p>Mỗi lần khớp được 50 điểm. Ngưỡng chặn là 1.000 điểm, nên nếu chỉ dùng quy tắc này thì cần 20 lần khớp để chặn trang. Các quy tắc tính điểm khác có thể làm thay đổi con số đó. Hãy thử riêng từng ví dụ.</p>
+    <h2>Chỉ cho phép ngoại lệ khi cần</h2>
+    <p>Nếu bạn cần dùng một phần của trang web, hãy thêm phần đó vào danh sách cho phép trong kế hoạch. Dùng lịch hoặc khoảng thời gian làm việc Pomodoro để chọn lúc áp dụng. Hãy thử trong một phiên bình thường trước khi khóa lịch.</p>
+    <aside aria-label="Liên kết tiện ích">
+      <h2>Defense Against Distractions</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo" aria-label="Defense Against Distractions trên Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/Defense_against_Distractions">Mã nguồn</a></div>
+    </aside>
+    <p class="next-guide"><a href="../stop-gifs/">Dừng ảnh GIF và video tự phát</a> · <a href="/extensions/vi/">Tất cả hướng dẫn</a></p>
+  </main>
+</body>
+</html>

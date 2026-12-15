@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_3 = {
   "pt_BR": {
     "pageTitle": "Feedback do YouTube Mix Blocker",
     "metaDescription": "Feedback opcional após desinstalar o YouTube Mix Blocker.",
-    "brandHomeLabel": "Página inicial de Oleksandr Molodchyk",
+    "brandHomeLabel": "Página inicial de OM Oleksandr Molodchyk",
     "navLabel": "Navegação principal",
     "navProjects": "Projetos",
     "navNow": "Agora",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_3 = {
   "pt_PT": {
     "pageTitle": "Feedback do YouTube Mix Blocker",
     "metaDescription": "Feedback opcional após desinstalar o YouTube Mix Blocker.",
-    "brandHomeLabel": "Página inicial de Oleksandr Molodchyk",
+    "brandHomeLabel": "Página inicial de OM Oleksandr Molodchyk",
     "navLabel": "Navegação principal",
     "navProjects": "Projetos",
     "navNow": "Agora",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_3 = {
   "ru": {
     "pageTitle": "Отзыв о YouTube Mix Blocker",
     "metaDescription": "Необязательный отзыв после удаления YouTube Mix Blocker.",
-    "brandHomeLabel": "Главная страница Oleksandr Molodchyk",
+    "brandHomeLabel": "Главная страница OM Oleksandr Molodchyk",
     "navLabel": "Основная навигация",
     "navProjects": "Проекты",
     "navNow": "Сейчас",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_3 = {
   "sv": {
     "pageTitle": "Feedback för YouTube Mix Blocker",
     "metaDescription": "Frivillig feedback efter avinstallation av YouTube Mix Blocker.",
-    "brandHomeLabel": "Oleksandr Molodchyks startsida",
+    "brandHomeLabel": "OM Oleksandr Molodchyks startsida",
     "navLabel": "Huvudnavigering",
     "navProjects": "Projekt",
     "navNow": "Nu",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_3 = {
   "tr": {
     "pageTitle": "YouTube Mix Blocker geri bildirimi",
     "metaDescription": "YouTube Mix Blocker kaldırıldıktan sonra isteğe bağlı geri bildirim.",
-    "brandHomeLabel": "Oleksandr Molodchyk ana sayfası",
+    "brandHomeLabel": "OM Oleksandr Molodchyk ana sayfası",
     "navLabel": "Ana gezinme",
     "navProjects": "Projeler",
     "navNow": "Şimdi",

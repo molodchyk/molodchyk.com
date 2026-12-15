@@ -13,6 +13,9 @@ export function initializeHomePage() {
   const getCopy = () => translations[document.documentElement.lang];
   const localizeRepos = initializeGithubRepos(getCopy);
   const archiveLinks = document.querySelectorAll('[data-archive-link]');
+  const guides = [...document.querySelectorAll('a[href^="extensions/"]')].map(link => ({
+    link, topic: link.getAttribute('href').slice('extensions/'.length)
+  }));
   const copyEmail = document.querySelector('.copy-email');
   const copyStatus = document.querySelector('.copy-status');
   const address = document.querySelector('.contact-address');
@@ -28,15 +31,20 @@ export function initializeHomePage() {
     });
   }
 
-  function localizeArchiveLinks(selectedLanguage) {
+  function localizeProjectLinks(selectedLanguage) {
     const archivePath = selectedLanguage === 'vi' ? 'mail-archive/vi/' : 'mail-archive/';
     archiveLinks.forEach(link => { link.href = archivePath; });
+    const directory = selectedLanguage === 'en' ? 'extensions/' : 'extensions/' + selectedLanguage + '/';
+    for (const { link, topic } of guides) {
+      link.href = directory + topic;
+      link.hreflang = selectedLanguage;
+    }
   }
 
-  localizeArchiveLinks(language);
+  localizeProjectLinks(language);
   languageController.initializeLanguageSwitcher(selectedLanguage => {
     copyStatus.textContent = '';
-    localizeArchiveLinks(selectedLanguage);
+    localizeProjectLinks(selectedLanguage);
     localizeRepos();
   });
   document.querySelector('.header-controls').hidden = false;

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIF-Schleifen und Autoplay in Chrome stoppen · Oleksandr Molodchyk</title>
+  <meta name="description" content="Unterscheide animierte Bilder von Videos in Dauerschleife und blockiere gezielt einen Medientyp auf einer Website. Normale Fotos bleiben sichtbar.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/de/stop-gifs/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/stop-gifs/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/stop-gifs/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/stop-gifs/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/stop-gifs/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/stop-gifs/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GIF-Schleifen und Autoplay in Chrome stoppen">
+  <meta property="og:description" content="Unterscheide animierte Bilder von Videos in Dauerschleife und blockiere gezielt einen Medientyp auf einer Website. Normale Fotos bleiben sichtbar.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/de/stop-gifs/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Zum Inhalt</a>
+  <header class="archive-header">
+    <a href="/?lang=de">Oleksandr Molodchyk</a>
+    <nav aria-label="Navigation">
+      <a href="/extensions/de/">Alle Anleitungen</a>
+      <a href="/?lang=de#contact">Kontakt</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Sprache">
+      <a href="/extensions/stop-gifs/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/stop-gifs/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+      <a href="/extensions/uk/stop-gifs/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/stop-gifs/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>GIF-Schleifen und Autoplay in Chrome stoppen</h1>
+    <p class="intro">Läuft eine Animation weiter, obwohl Autoplay für Videos aus ist, kann es ein animiertes Bild sein. Umgekehrt liefern manche Websites unter der Bezeichnung „GIF“ ein kurzes, stummgeschaltetes Video aus.</p>
+    <h2>Finde zuerst den Medientyp heraus</h2>
+    <p>Klick mit der rechten Maustaste auf die Animation. Befehle wie <strong>Pause</strong> oder <strong>Steuerelemente anzeigen</strong> deuten auf ein Video hin. Bei einem Bild siehst du meist Bildoptionen. Manche Websites ersetzen dieses Menü. Ändere zum Testen jeweils nur eine Einstellung und lade die Seite neu.</p>
+    <h2>Nur die betroffene Website ändern</h2>
+    <p>Öffne auf der Seite das Popup von MotionBlock. Wähle unter <strong>Site media controls</strong> für den ermittelten Medientyp <strong>Block here</strong>. Lass die anderen Einstellungen beim Testen auf <strong>Use global</strong>.</p>
+    <ol>
+      <li>Beginne bei einem animierten Bild mit <strong>GIFs</strong>. Probiere bei animierten WebP- oder PNG-Dateien <strong>Animated images</strong> aus.</li>
+      <li>Verhält sich die Schleife wie ein Video, probiere <strong>GIFV</strong> oder <strong>Autoplay</strong> aus. Prüfe, ob du ein normales Video noch per Klick abspielen kannst.</li>
+      <li>Funktioniert die Seite danach nicht richtig, wähle zum Vergleich <strong>Allow this tab temporarily</strong>. Aktiviere anschließend mit <strong>Resume blocking</strong> wieder die Blockierung.</li>
+    </ol>
+    <p>Lass <strong>WebP</strong> im Popup ausgeschaltet, wenn du normale WebP-Fotos sehen möchtest. Eine Datei mit der Endung <code>.webp</code> kann auch ein Standbild sein.</p>
+    <h2>Geht es nur um Discord?</h2>
+    <p>Für Animationen der Benutzeroberfläche gibt es in Discord die <a href="https://support.discord.com/hc/en-us/articles/360040613412-Reduced-Motion-Setting">Einstellung für reduzierte Bewegung</a>. Mit <a href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb">Discord GIF Blocker für Chrome</a> kannst du im Webchat gesendete GIFs ausblenden. Die Desktop-App und die GIF-Auswahl bleiben unverändert.</p>
+    <aside aria-label="Links zur Erweiterung">
+      <h2>MotionBlock</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-label="MotionBlock im Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/MotionBlock">Quellcode</a></div>
+    </aside>
+    <p class="next-guide"><a href="../mute-on-lock/">Browser beim Sperren von Windows stummschalten</a> · <a href="/extensions/de/">Alle Anleitungen</a></p>
+  </main>
+</body>
+</html>

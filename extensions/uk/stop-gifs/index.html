@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Як зупинити зациклені GIF-анімації та автовідтворення в Chrome · Oleksandr Molodchyk</title>
+  <meta name="description" content="Відрізніть анімоване зображення від зацикленого відео, заблокуйте потрібний тип на одному сайті й залиште звичайні фото видимими.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/uk/stop-gifs/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/stop-gifs/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/stop-gifs/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/stop-gifs/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/stop-gifs/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/stop-gifs/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Як зупинити зациклені GIF-анімації та автовідтворення в Chrome">
+  <meta property="og:description" content="Відрізніть анімоване зображення від зацикленого відео, заблокуйте потрібний тип на одному сайті й залиште звичайні фото видимими.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/uk/stop-gifs/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Перейти до вмісту</a>
+  <header class="archive-header">
+    <a href="/?lang=uk">Oleksandr Molodchyk</a>
+    <nav aria-label="Навігація">
+      <a href="/extensions/uk/">Усі інструкції</a>
+      <a href="/?lang=uk#contact">Контакти</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Мова">
+      <a href="/extensions/stop-gifs/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/stop-gifs/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/stop-gifs/" lang="uk" hreflang="uk" aria-current="page">Українська</a>
+      <a href="/extensions/vi/stop-gifs/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Як зупинити зациклені GIF-анімації та автовідтворення в Chrome</h1>
+    <p class="intro">Якщо після вимкнення автовідтворення відео зображення далі рухається, це може бути анімована картинка. Буває й навпаки. Під назвою «GIF» сайт може показувати коротке відео без звуку.</p>
+    <h2>Спершу визначте тип анімації</h2>
+    <p>Клацніть правою кнопкою миші на рухомому об’єкті. Команди <strong>Пауза</strong> чи <strong>Показати елементи керування</strong> зазвичай вказують на відео. Меню з командами для зображень вказує на картинку. Деякі сайти замінюють це меню, тож змінюйте по одному налаштуванню й щоразу оновлюйте сторінку.</p>
+    <h2>Змініть налаштування лише для потрібного сайту</h2>
+    <p>Відкрийте спливне вікно MotionBlock на потрібній сторінці. У розділі <strong>Site media controls</strong> виберіть <strong>Block here</strong> для визначеного типу медіа. На час перевірки для інших типів залиште <strong>Use global</strong>.</p>
+    <ol>
+      <li>Для рухомого зображення спочатку спробуйте <strong>GIFs</strong>. Для анімованих WebP чи PNG виберіть <strong>Animated images</strong>.</li>
+      <li>Якщо анімація поводиться як відео, спробуйте <strong>GIFV</strong> або <strong>Autoplay</strong>. Переконайтеся, що звичайне відео можна запустити кнопкою відтворення.</li>
+      <li>Якщо сторінка перестала працювати належним чином, для порівняння виберіть <strong>Allow this tab temporarily</strong>. Завершивши перевірку, натисніть <strong>Resume blocking</strong>.</li>
+    </ol>
+    <p>Залиште <strong>WebP</strong> вимкненим, щоб бачити звичайні фото WebP. Файл із розширенням <code>.webp</code> може бути статичним зображенням.</p>
+    <h2>Потрібно лише для Discord?</h2>
+    <p>Щоб зменшити анімацію інтерфейсу, спробуйте <a href="https://support.discord.com/hc/en-us/articles/360040613412-Reduced-Motion-Setting">налаштування зменшення руху</a> в Discord. Щоб приховати GIF-анімації, надіслані в чаті на сайті Discord, установіть <a href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb">Discord GIF Blocker для Chrome</a>. Настільна програма та меню вибору GIF залишаться без змін.</p>
+    <aside aria-label="Посилання на розширення">
+      <h2>MotionBlock</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-label="MotionBlock у Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/MotionBlock">Вихідний код</a></div>
+    </aside>
+    <p class="next-guide"><a href="../mute-on-lock/">Як вимкнути звук у браузері під час блокування Windows</a> · <a href="/extensions/uk/">Усі інструкції</a></p>
+  </main>
+</body>
+</html>

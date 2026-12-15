@@ -3,7 +3,7 @@ import { getSafeExtensionVersion, getSafeLanguageTag } from '../../motionblock/u
 const PRODUCTS = new Map([
   ['browsevault', ['BrowseVault', 'meakjnaz']],
   ['defense-against-distractions', ['Defense Against Distractions', 'xoewaren']],
-  ['disable-audio-on-lock', ['disable audio on lock', 'mgaywdan']],
+  ['disable-audio-on-lock', ['Lockscreen Audio Guard', 'mgaywdan']],
   ['discord-gif-blocker', ['Discord GIF Blocker', 'mvkrplkv']],
   ['discord-image-blocker', ['Discord Image Blocker', 'mwlbeyla']],
   ['discord-search-blocker', ['Discord Search Blocker', 'mrpkzjpj']],

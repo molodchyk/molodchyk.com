@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uk" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Як вимкнути звук у Chrome чи Firefox під час блокування Windows · Oleksandr Molodchyk</title>
+  <meta name="description" content="Знайдіть вкладку, з якої лунає звук, і налаштуйте Lockscreen Audio Guard для Chrome або Firefox у Windows.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/uk/mute-on-lock/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/mute-on-lock/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/mute-on-lock/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/mute-on-lock/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/mute-on-lock/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/mute-on-lock/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Як вимкнути звук у Chrome чи Firefox під час блокування Windows">
+  <meta property="og:description" content="Знайдіть вкладку, з якої лунає звук, і налаштуйте Lockscreen Audio Guard для Chrome або Firefox у Windows.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/uk/mute-on-lock/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Перейти до вмісту</a>
+  <header class="archive-header">
+    <a href="/?lang=uk">Oleksandr Molodchyk</a>
+    <nav aria-label="Навігація">
+      <a href="/extensions/uk/">Усі інструкції</a>
+      <a href="/?lang=uk#contact">Контакти</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Мова">
+      <a href="/extensions/mute-on-lock/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/mute-on-lock/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/mute-on-lock/" lang="uk" hreflang="uk" aria-current="page">Українська</a>
+      <a href="/extensions/vi/mute-on-lock/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Як вимкнути звук у Chrome чи Firefox під час блокування Windows</h1>
+    <p class="intro">Якщо після блокування Windows музика далі грає, спершу з’ясуйте звідки. Розширення браузера може вимкнути звук у вкладці. Окремим музичним програвачем потрібно керувати в самій програмі.</p>
+    <h2>Перевірте джерело звуку</h2>
+    <p>Призупиніть відтворення у вкладці, з якої лунає звук. Якщо досі щось чути, перевірте інші вкладки й відкриті програми. Для одного сеансу може вистачити паузи перед блокуванням комп’ютера.</p>
+    <h2>Налаштуйте Lockscreen Audio Guard</h2>
+    <p>Розширення вимикає звук у вкладках і призупиняє відтворення, де браузер це дозволяє. Налаштування залежать від браузера.</p>
+    <ul>
+      <li><strong>Chrome.</strong> Установіть розширення з Chrome Web Store. Допоміжна програма не потрібна.</li>
+      <li><strong>Firefox.</strong> Потрібні Firefox версії 140 або новішої для Windows і Python версії 3.10 або новішої. Безплатна допоміжна програма повідомляє Firefox про блокування комп’ютера. Виконайте кроки з <a href="https://github.com/molodchyk/disable-audio-on-lock#install-on-windows" hreflang="en">інструкції зі встановлення для Windows</a> і перезапустіть Firefox. Ця версія працює лише у Windows.</li>
+    </ul>
+    <h2>Перевірте, чи вимикається звук</h2>
+    <ol>
+      <li>Після встановлення відкрийте звичайну вебсторінку й запустіть коротке відео з низькою гучністю.</li>
+      <li>Натисніть <kbd>Windows</kbd> + <kbd>L</kbd>. Перевірте, чи стих звук із вкладки.</li>
+      <li>Розблокуйте комп’ютер. У вкладках, де розширення вимкнуло звук, мають відновитися попередні налаштування. Щоб продовжити перегляд відео, можливо, доведеться натиснути кнопку відтворення.</li>
+    </ol>
+    <p>На екрані блокування можуть залишатися кнопки керування відтворенням. Перевірте, чи чути звук із вкладки, поки комп’ютер заблоковано.</p>
+    <p>Якщо під час роботи самостійно запускається відеопрев’ю, скористайтеся <a href="../stop-gifs/">налаштуваннями автовідтворення для окремих сайтів</a>.</p>
+    <aside aria-label="Посилання на розширення">
+      <h2>Lockscreen Audio Guard</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/lockscreen-audio-guard/dfgpmhdddoegjgemiinjkicjjiaeojgk" aria-label="Lockscreen Audio Guard у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/disable-audio-on-lock/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=mute-on-lock" aria-label="Lockscreen Audio Guard у Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/lockscreen-audio-guard">Код для Chrome</a> <a href="https://github.com/molodchyk/disable-audio-on-lock#install-on-windows" hreflang="en">Налаштування Firefox</a></div>
+    </aside>
+    <p class="next-guide"><a href="../stop-gifs/">Як зупинити GIF-анімації та автовідтворення</a> · <a href="/extensions/uk/">Усі інструкції</a></p>
+  </main>
+</body>
+</html>

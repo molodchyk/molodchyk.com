@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tắt tiếng Chrome hoặc Firefox khi khóa Windows · Oleksandr Molodchyk</title>
+  <meta name="description" content="Tìm thẻ đang phát âm thanh và thiết lập Lockscreen Audio Guard cho Chrome hoặc Firefox trên Windows.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/vi/mute-on-lock/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/mute-on-lock/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/mute-on-lock/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/mute-on-lock/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/mute-on-lock/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/mute-on-lock/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tắt tiếng Chrome hoặc Firefox khi khóa Windows">
+  <meta property="og:description" content="Tìm thẻ đang phát âm thanh và thiết lập Lockscreen Audio Guard cho Chrome hoặc Firefox trên Windows.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/vi/mute-on-lock/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Chuyển đến nội dung</a>
+  <header class="archive-header">
+    <a href="/?lang=vi">Oleksandr Molodchyk</a>
+    <nav aria-label="Điều hướng">
+      <a href="/extensions/vi/">Tất cả hướng dẫn</a>
+      <a href="/?lang=vi#contact">Liên hệ</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Ngôn ngữ">
+      <a href="/extensions/mute-on-lock/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/mute-on-lock/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/mute-on-lock/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/mute-on-lock/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Tắt tiếng Chrome hoặc Firefox khi khóa Windows</h1>
+    <p class="intro">Nếu nhạc vẫn phát sau khi bạn khóa Windows, trước hết hãy xác định nguồn phát. Tiện ích trình duyệt có thể tắt tiếng một thẻ. Với ứng dụng nghe nhạc độc lập, bạn cần dùng nút điều khiển của ứng dụng đó.</p>
+    <h2>Tìm nguồn phát âm thanh</h2>
+    <p>Tạm dừng nội dung đang phát trong thẻ. Nếu vẫn nghe thấy âm thanh, hãy kiểm tra các thẻ khác và ứng dụng đang mở trên máy tính. Nếu chỉ cần tắt tiếng lần này, bạn có thể tạm dừng nội dung trước khi khóa máy.</p>
+    <h2>Thiết lập Lockscreen Audio Guard</h2>
+    <p>Tiện ích tắt tiếng các thẻ và tạm dừng nội dung đang phát nếu trình duyệt cho phép. Cách thiết lập tùy thuộc vào trình duyệt của bạn.</p>
+    <ul>
+      <li><strong>Chrome.</strong> Cài tiện ích từ Chrome Web Store. Bạn không cần chương trình hỗ trợ.</li>
+      <li><strong>Firefox.</strong> Bạn cần Firefox 140 trở lên trên Windows và Python 3.10 trở lên. Chương trình hỗ trợ miễn phí sẽ báo cho Firefox biết khi bạn khóa máy. Làm theo <a href="https://github.com/molodchyk/disable-audio-on-lock#install-on-windows" hreflang="en">hướng dẫn cài đặt trên Windows</a> rồi khởi động lại Firefox. Phiên bản này chỉ chạy trên Windows.</li>
+    </ul>
+    <h2>Kiểm tra xem âm thanh đã tắt chưa</h2>
+    <ol>
+      <li>Sau khi cài đặt, hãy mở một trang web thông thường và phát một video ngắn ở âm lượng nhỏ.</li>
+      <li>Nhấn <kbd>Windows</kbd> + <kbd>L</kbd>. Kiểm tra xem âm thanh từ thẻ đã tắt chưa.</li>
+      <li>Mở khóa máy tính. Các thẻ đã bị tiện ích tắt tiếng sẽ trở về trạng thái âm thanh trước đó. Bạn có thể cần nhấn Phát để xem tiếp video đang tạm dừng.</li>
+    </ol>
+    <p>Các nút điều khiển vẫn có thể xuất hiện trên màn hình khóa. Điều cần kiểm tra là bạn có còn nghe âm thanh từ thẻ khi máy tính bị khóa hay không.</p>
+    <p>Để xử lý video xem trước tự phát trong lúc bạn đang làm việc, hãy dùng <a href="../stop-gifs/">tùy chọn tự động phát riêng cho từng trang web</a>.</p>
+    <aside aria-label="Liên kết tiện ích">
+      <h2>Lockscreen Audio Guard</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/lockscreen-audio-guard/dfgpmhdddoegjgemiinjkicjjiaeojgk" aria-label="Lockscreen Audio Guard trên Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/disable-audio-on-lock/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=mute-on-lock" aria-label="Lockscreen Audio Guard trên Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/lockscreen-audio-guard">Mã nguồn cho Chrome</a> <a href="https://github.com/molodchyk/disable-audio-on-lock#install-on-windows" hreflang="en">Thiết lập Firefox</a></div>
+    </aside>
+    <p class="next-guide"><a href="../stop-gifs/">Dừng ảnh GIF và video tự phát</a> · <a href="/extensions/vi/">Tất cả hướng dẫn</a></p>
+  </main>
+</body>
+</html>

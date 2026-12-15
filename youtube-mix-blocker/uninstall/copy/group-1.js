@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_1 = {
   "ar": {
     "pageTitle": "ملاحظات YouTube Mix Blocker",
     "metaDescription": "ملاحظات اختيارية بعد إلغاء تثبيت YouTube Mix Blocker.",
-    "brandHomeLabel": "الصفحة الرئيسية لأوليكساندر مولودتشيك",
+    "brandHomeLabel": "OM Oleksandr Molodchyk · الصفحة الرئيسية",
     "navLabel": "التنقل الرئيسي",
     "navProjects": "المشاريع",
     "navNow": "الآن",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_1 = {
   "ca": {
     "pageTitle": "Comentaris de YouTube Mix Blocker",
     "metaDescription": "Comentaris opcionals després de desinstal·lar YouTube Mix Blocker.",
-    "brandHomeLabel": "Inici d'Oleksandr Molodchyk",
+    "brandHomeLabel": "Inici d'OM Oleksandr Molodchyk",
     "navLabel": "Navegació principal",
     "navProjects": "Projectes",
     "navNow": "Ara",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_1 = {
   "cs": {
     "pageTitle": "Zpětná vazba k YouTube Mix Blocker",
     "metaDescription": "Volitelná zpětná vazba po odinstalování YouTube Mix Blocker.",
-    "brandHomeLabel": "Domovská stránka Oleksandra Molodchyka",
+    "brandHomeLabel": "OM Oleksandr Molodchyk · Domovská stránka",
     "navLabel": "Hlavní navigace",
     "navProjects": "Projekty",
     "navNow": "Teď",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_1 = {
   "de": {
     "pageTitle": "Feedback zu YouTube Mix Blocker",
     "metaDescription": "Optionales Feedback nach der Deinstallation von YouTube Mix Blocker.",
-    "brandHomeLabel": "Startseite von Oleksandr Molodchyk",
+    "brandHomeLabel": "Startseite von OM Oleksandr Molodchyk",
     "navLabel": "Hauptnavigation",
     "navProjects": "Projekte",
     "navNow": "Jetzt",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_1 = {
   "es": {
     "pageTitle": "Comentarios sobre YouTube Mix Blocker",
     "metaDescription": "Comentarios opcionales tras desinstalar YouTube Mix Blocker.",
-    "brandHomeLabel": "Inicio de Oleksandr Molodchyk",
+    "brandHomeLabel": "Inicio de OM Oleksandr Molodchyk",
     "navLabel": "Navegación principal",
     "navProjects": "Proyectos",
     "navNow": "Ahora",

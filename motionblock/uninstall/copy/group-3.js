@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_3 = {
  "lv": {
  "pageTitle": "MotionBlock Atsauksmes",
  "metaDescription": "Neobligātas atinstalēšanas atsauksmes par MotionBlock.",
- "brandHomeLabel": "Oleksandr Molodchyk sākumlapa",
+ "brandHomeLabel": "OM Oleksandr Molodchyk sākumlapa",
  "navLabel": "Galvenā navigācija",
  "navProjects": "Projekti",
  "navNow": "Tagad",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_3 = {
  "sr": {
  "pageTitle": "MotionBlock Повратне информације",
  "metaDescription": "Опционо деинсталирате повратне информације за MotionBlock.",
- "brandHomeLabel": "Почетна страница Oleksandr Molodchyk-а",
+ "brandHomeLabel": "Почетна страница OM Oleksandr Molodchyk-а",
  "navLabel": "Главна навигација",
  "navProjects": "Пројекти",
  "navNow": "Сада",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_3 = {
  "am": {
  "pageTitle": "MotionBlock ግብረመልስ",
  "metaDescription": "አማራጭ ለ MotionBlock ግብረመልስ ማራገፍ።",
- "brandHomeLabel": "የ Oleksandr Molodchyk መነሻ ገጽ",
+ "brandHomeLabel": "የ OM Oleksandr Molodchyk መነሻ ገጽ",
  "navLabel": "ዋና አሰሳ",
  "navProjects": "ፕሮጀክቶች",
  "navNow": "አሁን",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_3 = {
  "es": {
  "pageTitle": "MotionBlock Comentarios",
  "metaDescription": "Retroalimentación opcional de desinstalación para MotionBlock.",
- "brandHomeLabel": "Inicio de Oleksandr Molodchyk",
+ "brandHomeLabel": "Inicio de OM Oleksandr Molodchyk",
  "navLabel": "Navegación principal",
  "navProjects": "Proyectos",
  "navNow": "Ahora",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_3 = {
  "cs": {
  "pageTitle": "MotionBlock Zpětná vazba",
  "metaDescription": "Volitelná zpětná vazba k odinstalaci pro MotionBlock.",
- "brandHomeLabel": "Domovská stránka Oleksandra Molodchyka",
+ "brandHomeLabel": "OM Oleksandr Molodchyk · Domovská stránka",
  "navLabel": "Hlavní navigace",
  "navProjects": "Projekty",
  "navNow": "Teď",
@@ -162,7 +162,7 @@ export const LOCALE_COPY_GROUP_3 = {
  "kn": {
  "pageTitle": "MotionBlock ಪ್ರತಿಕ್ರಿಯೆ",
  "metaDescription": "MotionBlock ಗಾಗಿ ಐಚ್ಛಿಕ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಅಸ್ಥಾಪಿಸಿ.",
- "brandHomeLabel": "Oleksandr Molodchyk ಮುಖಪುಟ",
+ "brandHomeLabel": "OM Oleksandr Molodchyk ಮುಖಪುಟ",
  "navLabel": "ಮುಖ್ಯ ನ್ಯಾವಿಗೇಶನ್",
  "navProjects": "ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು",
  "navNow": "ಈಗ",
@@ -194,7 +194,7 @@ export const LOCALE_COPY_GROUP_3 = {
  "it": {
  "pageTitle": "MotionBlock Feedback",
  "metaDescription": "Feedback opzionale per la disinstallazione per MotionBlock.",
- "brandHomeLabel": "Home di Oleksandr Molodchyk",
+ "brandHomeLabel": "Home di OM Oleksandr Molodchyk",
  "navLabel": "Navigazione principale",
  "navProjects": "Progetti",
  "navNow": "Ora",

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phát riêng một video YouTube mà không mở danh sách Mix · Oleksandr Molodchyk</title>
+  <meta name="description" content="Giữ bài hát trong kết quả tìm kiếm, mở riêng video từ đúng thời điểm mong muốn và giữ nguyên danh sách phát bạn đã chọn.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/vi/youtube-mix/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/youtube-mix/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/youtube-mix/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/youtube-mix/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/youtube-mix/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/youtube-mix/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Phát riêng một video YouTube mà không mở danh sách Mix">
+  <meta property="og:description" content="Giữ bài hát trong kết quả tìm kiếm, mở riêng video từ đúng thời điểm mong muốn và giữ nguyên danh sách phát bạn đã chọn.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/vi/youtube-mix/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Chuyển đến nội dung</a>
+  <header class="archive-header">
+    <a href="/?lang=vi">Oleksandr Molodchyk</a>
+    <nav aria-label="Điều hướng">
+      <a href="/extensions/vi/">Tất cả hướng dẫn</a>
+      <a href="/?lang=vi#contact">Liên hệ</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Ngôn ngữ">
+      <a href="/extensions/youtube-mix/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/youtube-mix/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/youtube-mix/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/youtube-mix/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Phát riêng một video YouTube mà không mở danh sách Mix</h1>
+    <p class="intro">Nếu bài hát mở kèm hàng đợi có nhãn Mix thì bạn đã ở trong một danh sách phát. Tắt tính năng tự động phát vẫn giữ video hiện tại trong hàng đợi đó.</p>
+    <h2>Chỉ phát video này một lần</h2>
+    <p>Trong liên kết xem video YouTube trên máy tính, hãy giữ <code>v=</code> và mã video. Giữ cả <code>t=</code> nếu muốn bắt đầu từ một thời điểm cụ thể. Với liên kết Mix, hãy xóa các tham số <code>list=RD…</code>, <code>start_radio</code> và <code>index</code> cùng dấu <code>&amp;</code> đứng trước mỗi tham số.</p>
+    <p>Dưới đây là cùng một liên kết trước và sau khi chỉnh sửa.</p>
+    <pre><code>/watch?v=VIDEO_ID&amp;list=RDVIDEO_ID&amp;start_radio=1&amp;index=2&amp;t=20s
+
+/watch?v=VIDEO_ID&amp;t=20s</code></pre>
+    <p>Nhấn Enter. Video sẽ bắt đầu ở giây thứ 20 mà không kèm hàng đợi Mix. Nếu muốn phát lần lượt các video trong một danh sách phát thông thường, hãy giữ nguyên địa chỉ.</p>
+    <h2>Giữ bài hát trong kết quả tìm kiếm</h2>
+    <p>Đôi khi YouTube chỉ hiển thị bản thu bạn cần dưới dạng Mix. Nếu đã cài YouTube Mix Blocker, bạn có thể giữ kết quả đó và ẩn các danh sách Mix trên trang chủ.</p>
+    <ol>
+      <li>Mở <strong>Blocking settings</strong> trong tiện ích.</li>
+      <li>Trong mục <strong>Hide Mix cards</strong>, bỏ chọn <strong>Search results</strong>. Giữ dấu chọn ở <strong>Home and other recommendations</strong>.</li>
+      <li>Tiếp tục chọn <strong>Open selected videos without a Mix</strong> rồi nhấp lại vào bài hát.</li>
+    </ol>
+    <figure>
+      <img src="/extensions/youtube-mix/keep-search.png" alt="Đã bỏ chọn Search results. Home and other recommendations và Open selected videos without a Mix vẫn được chọn." width="904" height="1078" loading="lazy">
+      <figcaption>Đây là các tùy chọn tôi dùng trên Firefox để giữ bài hát trong kết quả tìm kiếm. Khi tôi thử các liên kết mẫu trên máy tính, video mở riêng ở giây thứ 20 và danh sách phát thông thường vẫn giữ đúng vị trí.</figcaption>
+    </figure>
+    <p>Để hiển thị tất cả các thẻ video, chọn <strong>Clean links only</strong>. Tùy chọn này cũng thay đổi các liên kết trực tiếp đến Mix. Hãy tạm dừng chặn trước khi mở danh sách Mix bạn muốn nghe trọn vẹn.</p>
+    <p><a href="https://www.youtube.com/watch?v=k6hLzhcaCc4">Xem video minh họa 36 giây</a> · <a href="https://support.google.com/youtube/answer/9011078?hl=vi">Cách hoạt động của YouTube Mix</a></p>
+    <aside aria-label="Liên kết tiện ích">
+      <h2>YouTube Mix Blocker</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-label="YouTube Mix Blocker trên Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=youtube-mix" aria-label="YouTube Mix Blocker trên Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/YouTubeMixBlocker">Mã nguồn</a></div>
+    </aside>
+    <p class="next-guide"><a href="../stop-gifs/">Dừng ảnh GIF và video tự phát</a> · <a href="/extensions/vi/">Tất cả hướng dẫn</a></p>
+  </main>
+</body>
+</html>

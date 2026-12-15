@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seiten nach Stichwort sperren und den Rest der Website nutzen · Oleksandr Molodchyk</title>
+  <meta name="description" content="Lass ein hilfreiches Forum oder eine Videoseite erreichbar und filtere während einer Fokusphase nur bestimmte Themen heraus.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/de/block-page-keywords/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/block-page-keywords/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/block-page-keywords/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/block-page-keywords/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/block-page-keywords/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/block-page-keywords/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Seiten nach Stichwort sperren und den Rest der Website nutzen">
+  <meta property="og:description" content="Lass ein hilfreiches Forum oder eine Videoseite erreichbar und filtere während einer Fokusphase nur bestimmte Themen heraus.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/de/block-page-keywords/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Zum Inhalt</a>
+  <header class="archive-header">
+    <a href="/?lang=de">Oleksandr Molodchyk</a>
+    <nav aria-label="Navigation">
+      <a href="/extensions/de/">Alle Anleitungen</a>
+      <a href="/?lang=de#contact">Kontakt</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Sprache">
+      <a href="/extensions/block-page-keywords/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/block-page-keywords/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+      <a href="/extensions/uk/block-page-keywords/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/block-page-keywords/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Seiten nach Stichwort sperren und den Rest der Website nutzen</h1>
+    <p class="intro">Stell dir vor, du suchst in einem Forum Hilfe beim Programmieren, bleibst aber immer wieder bei Beiträgen über Videospiele hängen. Sperrst du das ganze Forum, fehlt dir auch die Hilfe. Mit einer Stichwortregel bleiben Seiten zu anderen Themen erreichbar.</p>
+    <h2>Mit einem Ausdruck auf einer Website anfangen</h2>
+    <ol>
+      <li>Erstelle in Defense Against Distractions einen Plan für eine Fokusphase. Füge einen Eintrag für die Website hinzu, die du nutzt.</li>
+      <li>Gib einen eindeutigen Ausdruck wie <code>video games</code> als Stichwort ein. Bei einer einfachen Regel sperrt die Erweiterung die Seite, sobald sie den Ausdruck findet.</li>
+      <li>Aktiviere den Plan. Öffne auf der Website einen Beitrag mit dem Ausdruck und einen zu einem anderen Thema. Prüfe beide, bevor du weitere Stichwörter oder einen Zeitplan hinzufügst.</li>
+    </ol>
+    <h2>Wenn schon eine Erwähnung zu viel sperrt</h2>
+    <p>Ein hilfreicher Artikel erwähnt Spiele vielleicht nur einmal in der Seitenleiste. Damit mehrere Treffer stärker zählen, ersetze den einfachen Ausdruck durch eine Regel mit Punkten.</p>
+    <pre><code>video games, 50</code></pre>
+    <p>Jeder Treffer bringt 50 Punkte. Die Schwelle liegt bei 1.000 Punkten. Diese Regel allein löst also nach 20 Treffern eine Sperre aus. Andere Punkteregeln können die Zahl verändern. Teste die beiden Beispiele getrennt.</p>
+    <h2>Ausnahmen gezielt setzen</h2>
+    <p>Brauchst du einen Teil der Website unbedingt, trage ihn im Plan unter den erlaubten Websites ein. Lege per Zeitplan oder Pomodoro-Arbeitsphase fest, wann der Plan gilt. Teste ihn in einer normalen Sitzung, bevor du einen Zeitplan sperrst.</p>
+    <aside aria-label="Links zur Erweiterung">
+      <h2>Defense Against Distractions</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo" aria-label="Defense Against Distractions im Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/Defense_against_Distractions">Quellcode</a></div>
+    </aside>
+    <p class="next-guide"><a href="../stop-gifs/">GIFs und Autoplay stoppen</a> · <a href="/extensions/de/">Alle Anleitungen</a></p>
+  </main>
+</body>
+</html>

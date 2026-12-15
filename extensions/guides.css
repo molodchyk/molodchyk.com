@@ -16,6 +16,27 @@ header.archive-header > a:hover {
   text-decoration: underline;
 }
 
+.archive-header .guide-languages {
+  flex-basis: 100%;
+  gap: .125rem clamp(.8rem, 3vw, 1.25rem);
+  font-size: .875rem;
+}
+
+.guide-languages a {
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.guide-languages a:hover {
+  text-decoration: underline;
+}
+
+.guide-languages [aria-current="page"] {
+  box-shadow: inset 0 -2px var(--accent);
+  font-weight: 800;
+}
+
 h1 {
   font-size: clamp(2.1rem, 6vw, 3.15rem);
   font-weight: 800;
@@ -156,6 +177,7 @@ figcaption {
 
 @media (max-width: 34rem) {
   .archive-header { padding-block: .9rem; }
+  .archive-header .guide-languages { justify-content: space-between; gap: .25rem .4rem; font-size: .8125rem; }
   .tools li { grid-template-columns: 2.15rem minmax(0, 1fr); gap: .75rem; }
   .tools h3 { font-size: 1.1rem; }
   .links { column-gap: .9rem; }

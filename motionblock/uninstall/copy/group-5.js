@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "ru": {
  "pageTitle": "MotionBlock Отзывы",
  "metaDescription": "Опционально обратная связь по удалению для MotionBlock.",
- "brandHomeLabel": "Главная страница Oleksandr Molodchyk",
+ "brandHomeLabel": "Главная страница OM Oleksandr Molodchyk",
  "navLabel": "Основная навигация",
  "navProjects": "Проекты",
  "navNow": "Сейчас",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "ka": {
  "pageTitle": "MotionBlock კავშირი",
  "metaDescription": "სურვილისამებრ წაშალეთ გამოხმაურება MotionBlock.",
- "brandHomeLabel": "Oleksandr Molodchyk-ის მთავარი გვერდი",
+ "brandHomeLabel": "OM Oleksandr Molodchyk-ის მთავარი გვერდი",
  "navLabel": "მთავარი ნავიგაცია",
  "navProjects": "პროექტები",
  "navNow": "ახლა",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "et": {
  "pageTitle": "MotionBlock Tagasiside",
  "metaDescription": "Valikuline desinstalli tagasiside MotionBlock.",
- "brandHomeLabel": "Oleksandr Molodchyk i avaleht",
+ "brandHomeLabel": "OM Oleksandr Molodchyk i avaleht",
  "navLabel": "Põhinavigeerimine",
  "navProjects": "Projektid",
  "navNow": "Praegu",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "sv": {
  "pageTitle": "MotionBlock Feedback",
  "metaDescription": "Valfri avinstallationsfeedback för MotionBlock.",
- "brandHomeLabel": "Oleksandr Molodchyk s startsida",
+ "brandHomeLabel": "OM Oleksandr Molodchyk s startsida",
  "navLabel": "Huvudnavigering",
  "navProjects": "Projekt",
  "navNow": "Nu",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "te": {
  "pageTitle": "MotionBlock అభిప్రాయం",
  "metaDescription": "MotionBlock కోసం ఐచ్ఛిక అభిప్రాయాన్ని అన్ఇన్ స్టాల్ చేయండి.",
- "brandHomeLabel": "Oleksandr Molodchyk హోమ్",
+ "brandHomeLabel": "OM Oleksandr Molodchyk హోమ్",
  "navLabel": "ప్రధాన నావిగేషన్",
  "navProjects": "ప్రాజెక్టులు",
  "navNow": "ఇప్పుడు",
@@ -162,7 +162,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "vi": {
  "pageTitle": "MotionBlock Phản hồi",
  "metaDescription": "Phản hồi gỡ cài đặt tùy chọn cho MotionBlock.",
- "brandHomeLabel": "Trang chủ Oleksandr Molodchyk",
+ "brandHomeLabel": "Trang chủ OM Oleksandr Molodchyk",
  "navLabel": "Điều hướng chính",
  "navProjects": "Dự án",
  "navNow": "Hiện tại",
@@ -194,7 +194,7 @@ export const LOCALE_COPY_GROUP_5 = {
  "mk": {
  "pageTitle": "MotionBlock Повратни информации",
  "metaDescription": "Опционална повратна информација за деинсталирање за MotionBlock.",
- "brandHomeLabel": "Почетна страница на Oleksandr Molodchyk",
+ "brandHomeLabel": "Почетна страница на OM Oleksandr Molodchyk",
  "navLabel": "Главна навигација",
  "navProjects": "Проекти",
  "navNow": "Сега",

@@ -8,12 +8,18 @@ const urlList = [...readText('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].ma
 const sitemap = new Set(urlList);
 const directory = readText('extensions/index.html');
 const workflow = readText('.github/workflows/pages.yml');
-const reachable = new Set();
 const documents = new Map();
+const languages = ['en', 'de', 'uk', 'vi'];
+const directoryFor = language => language === 'en' ? '/extensions/' : '/extensions/' + language + '/';
+const externalLinks = html => Array.from(html.matchAll(/<a\b[^>]*\bhref="(https:[^"]+)"/g), ([, address]) => {
+  const url = new URL(address.replaceAll('&amp;', '&'));
+  if (url.hostname === 'support.google.com') url.searchParams.delete('hl');
+  return url.href;
+}).sort();
 
 assert.equal(sitemap.size, urlList.length, 'Duplicate URL in sitemap');
 assert.ok(readText('robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
-for (const item of ['sitemap.xml', 'robots.txt', 'extensions']) {
+for (const item of ['sitemap.xml', 'robots.txt', 'extensions', '404.html']) {
   assert.ok(workflow.split('\n').some(line => line.includes('cp ') && line.split(/\s+/).includes(item)),
     'Deployment is missing ' + item);
 }
@@ -44,15 +50,31 @@ for (const file of walkFiles(path.join(root, 'extensions'))) {
     const file = path.join(root, link.pathname, link.pathname.endsWith('/') ? 'index.html' : '');
     assert.ok(fs.existsSync(file), 'Missing link on ' + route + ' to ' + reference);
     if (link.hash) assert.ok(readText(path.relative(root, file)).includes('id="' + link.hash.slice(1) + '"'));
-    if (route === '/extensions/') reachable.add(link.pathname);
+  }
+  const language = html.match(/<html lang="([^"]+)"/)?.[1];
+  assert.ok(languages.includes(language), 'Unknown language on ' + route);
+  const base = directoryFor(language);
+  assert.ok(route.startsWith(base), 'Language and path disagree on ' + route);
+  const topic = route.slice(base.length);
+  const english = documents.get(directoryFor('en') + topic);
+  assert.ok(english, 'Missing English original for ' + route);
+  assert.deepEqual(externalLinks(html), externalLinks(english), 'Store, source or support link mismatch on ' + route);
+  assert.ok(html.includes('property="og:url" content="' + origin + route + '"'));
+  assert.equal((html.match(/aria-current="page"/g) || []).length, 1, 'Current language on ' + route);
+  if (topic) {
+    assert.ok(documents.get(base).includes('<a href="' + topic + '"'), 'Missing directory entry for ' + route);
+  }
+  for (const alternate of languages) {
+    const target = directoryFor(alternate) + topic;
+    assert.ok(documents.has(target), 'Missing translation ' + target);
+    assert.ok(html.includes('rel="alternate" hreflang="' + alternate + '" href="' + origin + target + '"'),
+      'Incorrect alternate from ' + route + ' to ' + target);
+    const current = alternate === language ? ' aria-current="page"' : '';
+    assert.ok(html.includes('<a href="' + target + '" lang="' + alternate + '" hreflang="' + alternate + '"' + current + '>'),
+      'Check language switch from ' + route + ' to ' + target);
   }
 }
 assert.ok(documents.get('/').includes('href="extensions/"'), 'Link to the directory from the homepage');
-for (const route of documents.keys()) {
-  if (route.startsWith('/extensions/') && route !== '/extensions/') {
-    assert.ok(reachable.has(route), 'Guide missing from directory ' + route);
-  }
-}
 const stores = [...directory.matchAll(/href="https:\/\/(?:chromewebstore\.google\.com\/detail\/|addons\.mozilla\.org\/firefox\/addon\/)([^"]+)"/g)];
 assert.ok(stores.length > 0);
-console.log('Verified ' + sitemap.size + ' canonical pages and internal guide links. ' + stores.length + ' store links in the directory.');
+console.log('Verified ' + sitemap.size + ' canonical pages, guide language links and ' + stores.length + ' store links per directory.');

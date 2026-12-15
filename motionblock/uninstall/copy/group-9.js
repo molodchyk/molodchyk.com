@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_9 = {
  "ca": {
  "pageTitle": "MotionBlock Comentaris",
  "metaDescription": "Comentaris opcionals de desinstal·lació per a MotionBlock.",
- "brandHomeLabel": "Inici d'Oleksandr Molodchyk",
+ "brandHomeLabel": "Inici d'OM Oleksandr Molodchyk",
  "navLabel": "Navegació principal",
  "navProjects": "Projectes",
  "navNow": "Ara",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_9 = {
  "sl": {
  "pageTitle": "MotionBlock Povratne informacije",
  "metaDescription": "Neobvezne povratne informacije za odstranitev za MotionBlock.",
- "brandHomeLabel": "Domača stran Oleksandra Molodchyka",
+ "brandHomeLabel": "OM Oleksandr Molodchyk · Domača stran",
  "navLabel": "Glavna navigacija",
  "navProjects": "Projekti",
  "navNow": "Zdaj",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_9 = {
  "gu": {
  "pageTitle": "MotionBlock પ્રતિસાદ",
  "metaDescription": "MotionBlock માટે વૈકલ્પિક પ્રતિસાદ અનઇન્સ્ટોલ કરો.",
- "brandHomeLabel": "Oleksandr Molodchyk હોમ",
+ "brandHomeLabel": "OM Oleksandr Molodchyk હોમ",
  "navLabel": "મુખ્ય નેવિગેશન",
  "navProjects": "પ્રોજેક્ટ્સ",
  "navNow": "હમણાં",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_9 = {
  "ms": {
  "pageTitle": "MotionBlock Maklum Balas",
  "metaDescription": "Maklum balas nyahpasang pilihan untuk MotionBlock.",
- "brandHomeLabel": "Laman utama Oleksandr Molodchyk",
+ "brandHomeLabel": "Laman utama OM Oleksandr Molodchyk",
  "navLabel": "Navigasi utama",
  "navProjects": "Projek",
  "navNow": "Kini",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_9 = {
  "pt_BR": {
  "pageTitle": "MotionBlock Feedback",
  "metaDescription": "Feedback opcional de desinstalação para MotionBlock.",
- "brandHomeLabel": "Página inicial de Oleksandr Molodchyk",
+ "brandHomeLabel": "Página inicial de OM Oleksandr Molodchyk",
  "navLabel": "Navegação principal",
  "navProjects": "Projetos",
  "navNow": "Agora",
@@ -162,7 +162,7 @@ export const LOCALE_COPY_GROUP_9 = {
  "ne": {
  "pageTitle": "MotionBlock प्रतिक्रिया",
  "metaDescription": "MotionBlock का लागि वैकल्पिक स्थापनाबाट हटाइएको पृष्ठपोषण ।",
- "brandHomeLabel": "Oleksandr Molodchyk गृहपृष्ठ",
+ "brandHomeLabel": "OM Oleksandr Molodchyk गृहपृष्ठ",
  "navLabel": "मुख्य नेभिगेसन",
  "navProjects": "परियोजनाहरू",
  "navNow": "अहिले",

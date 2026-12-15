@@ -39,7 +39,7 @@ export const LOCALE_COPY_GROUP_8 = {
   hu: makeCopy([
     'Visszajelzés a YouTube Mix Blockerről',
     'Opcionális visszajelzés a YouTube Mix Blocker eltávolítása után.',
-    'Oleksandr Molodchyk kezdőlapja',
+    'OM Oleksandr Molodchyk kezdőlapja',
     'Fő navigáció',
     'Projektek',
     'Most',
@@ -71,7 +71,7 @@ export const LOCALE_COPY_GROUP_8 = {
   hy: makeCopy([
     'Կարծիք YouTube Mix Blocker-ի մասին',
     'Ընտրովի կարծիք YouTube Mix Blocker-ը հեռացնելուց հետո։',
-    'Oleksandr Molodchyk-ի գլխավոր էջ',
+    'OM Oleksandr Molodchyk-ի գլխավոր էջ',
     'Հիմնական նավարկում',
     'Նախագծեր',
     'Հիմա',
@@ -103,7 +103,7 @@ export const LOCALE_COPY_GROUP_8 = {
   ka: makeCopy([
     'YouTube Mix Blocker-ის გამოხმაურება',
     'სურვილისამებრ გამოხმაურება YouTube Mix Blocker-ის წაშლის შემდეგ.',
-    'Oleksandr Molodchyk-ის მთავარი გვერდი',
+    'OM Oleksandr Molodchyk-ის მთავარი გვერდი',
     'მთავარი ნავიგაცია',
     'პროექტები',
     'ახლა',
@@ -135,7 +135,7 @@ export const LOCALE_COPY_GROUP_8 = {
   kn: makeCopy([
     'YouTube Mix Blocker ಪ್ರತಿಕ್ರಿಯೆ',
     'YouTube Mix Blocker ಅನ್ನು ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ನಂತರದ ಐಚ್ಛಿಕ ಪ್ರತಿಕ್ರಿಯೆ.',
-    'Oleksandr Molodchyk ಮುಖಪುಟ',
+    'OM Oleksandr Molodchyk ಮುಖಪುಟ',
     'ಮುಖ್ಯ ನ್ಯಾವಿಗೇಶನ್',
     'ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು',
     'ಈಗ',
@@ -167,7 +167,7 @@ export const LOCALE_COPY_GROUP_8 = {
   lt: makeCopy([
     'Atsiliepimai apie YouTube Mix Blocker',
     'Pasirenkamas atsiliepimas pašalinus YouTube Mix Blocker.',
-    'Oleksandr Molodchyk pradžia',
+    'OM Oleksandr Molodchyk pradžia',
     'Pagrindinė navigacija',
     'Projektai',
     'Dabar',
@@ -199,7 +199,7 @@ export const LOCALE_COPY_GROUP_8 = {
   lv: makeCopy([
     'Atsauksmes par YouTube Mix Blocker',
     'Neobligāta atsauksme pēc YouTube Mix Blocker atinstalēšanas.',
-    'Oleksandr Molodchyk sākumlapa',
+    'OM Oleksandr Molodchyk sākumlapa',
     'Galvenā navigācija',
     'Projekti',
     'Tagad',
@@ -231,7 +231,7 @@ export const LOCALE_COPY_GROUP_8 = {
   mk: makeCopy([
     'Повратни информации за YouTube Mix Blocker',
     'Изборни повратни информации по деинсталирање на YouTube Mix Blocker.',
-    'Почетна страница на Oleksandr Molodchyk',
+    'Почетна страница на OM Oleksandr Molodchyk',
     'Главна навигација',
     'Проекти',
     'Сега',
@@ -263,7 +263,7 @@ export const LOCALE_COPY_GROUP_8 = {
   ml: makeCopy([
     'YouTube Mix Blocker ഫീഡ്‌ബാക്ക്',
     'YouTube Mix Blocker അൺഇൻസ്റ്റാൾ ചെയ്തതിന് ശേഷമുള്ള ഐച്ഛിക ഫീഡ്‌ബാക്ക്.',
-    'Oleksandr Molodchyk ഹോം',
+    'OM Oleksandr Molodchyk ഹോം',
     'പ്രധാന നാവിഗേഷൻ',
     'പ്രോജക്റ്റുകൾ',
     'ഇപ്പോൾ',
@@ -295,7 +295,7 @@ export const LOCALE_COPY_GROUP_8 = {
   mr: makeCopy([
     'YouTube Mix Blocker अभिप्राय',
     'YouTube Mix Blocker अनइन्स्टॉल केल्यानंतर ऐच्छिक अभिप्राय.',
-    'Oleksandr Molodchyk मुख्यपृष्ठ',
+    'OM Oleksandr Molodchyk मुख्यपृष्ठ',
     'मुख्य नेव्हिगेशन',
     'प्रकल्प',
     'आता',
@@ -327,7 +327,7 @@ export const LOCALE_COPY_GROUP_8 = {
   ne: makeCopy([
     'YouTube Mix Blocker प्रतिक्रिया',
     'YouTube Mix Blocker अनइन्स्टल गरेपछि वैकल्पिक प्रतिक्रिया।',
-    'Oleksandr Molodchyk गृहपृष्ठ',
+    'OM Oleksandr Molodchyk गृहपृष्ठ',
     'मुख्य नेभिगेसन',
     'परियोजनाहरू',
     'अहिले',
@@ -359,7 +359,7 @@ export const LOCALE_COPY_GROUP_8 = {
   no: makeCopy([
     'Tilbakemelding for YouTube Mix Blocker',
     'Valgfri tilbakemelding etter avinstallering av YouTube Mix Blocker.',
-    'Oleksandr Molodchyk startside',
+    'OM Oleksandr Molodchyk startside',
     'Hovednavigasjon',
     'Prosjekter',
     'Nå',

@@ -1,7 +1,7 @@
 export const BASE_COPY = {
   "pageTitle": "MotionBlock Feedback",
   "metaDescription": "Optional uninstall feedback for MotionBlock.",
-  "brandHomeLabel": "Oleksandr Molodchyk home",
+  "brandHomeLabel": "OM Oleksandr Molodchyk home",
   "navLabel": "Main navigation",
   "navProjects": "Projects",
   "navNow": "Now",

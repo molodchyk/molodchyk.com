@@ -1,7 +1,7 @@
 export const BASE_COPY = {
   "pageTitle": "YouTube Mix Blocker Feedback",
   "metaDescription": "Optional uninstall feedback for YouTube Mix Blocker.",
-  "brandHomeLabel": "Oleksandr Molodchyk home",
+  "brandHomeLabel": "OM Oleksandr Molodchyk home",
   "navLabel": "Main navigation",
   "navProjects": "Projects",
   "navNow": "Now",

@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "az": {
  "pageTitle": "MotionBlock Rəy",
  "metaDescription": "MotionBlock üçün istəyə bağlı silinmə geribildirimi.",
- "brandHomeLabel": "Oleksandr Molodchyk ana səhifəsi",
+ "brandHomeLabel": "OM Oleksandr Molodchyk ana səhifəsi",
  "navLabel": "Əsas naviqasiya",
  "navProjects": "Layihələr",
  "navNow": "İndi",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "sk": {
  "pageTitle": "MotionBlock Spätná väzba",
  "metaDescription": "Voliteľná spätná väzba na odinštalovanie pre MotionBlock.",
- "brandHomeLabel": "Domovská stránka Oleksandra Molodchyka",
+ "brandHomeLabel": "OM Oleksandr Molodchyk · Domovská stránka",
  "navLabel": "Hlavná navigácia",
  "navProjects": "Projekty",
  "navNow": "Teraz",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "pa": {
  "pageTitle": "MotionBlock ਫੀਡਬੈਕ",
  "metaDescription": "MotionBlock ਲਈ ਵਿਕਲਪਿਕ ਫੀਡਬੈਕ ਨੂੰ ਅਣਇੰਸਟਾਲ ਕਰੋ।",
- "brandHomeLabel": "Oleksandr Molodchyk ਹੋਮ",
+ "brandHomeLabel": "OM Oleksandr Molodchyk ਹੋਮ",
  "navLabel": "ਮੁੱਖ ਨੇਵੀਗੇਸ਼ਨ",
  "navProjects": "ਪ੍ਰੋਜੈਕਟ",
  "navNow": "ਹੁਣ",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "sw": {
  "pageTitle": "MotionBlock Maoni",
  "metaDescription": "Hiari ondoa maoni kwa MotionBlock.",
- "brandHomeLabel": "Nyumbani kwa Oleksandr Molodchyk",
+ "brandHomeLabel": "Nyumbani kwa OM Oleksandr Molodchyk",
  "navLabel": "Urambazaji mkuu",
  "navProjects": "Miradi",
  "navNow": "Sasa",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "pl": {
  "pageTitle": "MotionBlock Opinie",
  "metaDescription": "Opcjonalna informacja zwrotna z instalacji dla MotionBlock.",
- "brandHomeLabel": "Strona główna Oleksandra Molodchyka",
+ "brandHomeLabel": "OM Oleksandr Molodchyk · Strona główna",
  "navLabel": "Główna nawigacja",
  "navProjects": "Projekty",
  "navNow": "Teraz",
@@ -162,7 +162,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "ar": {
  "pageTitle": "MotionBlock التعليقات",
  "metaDescription": "ملاحظات اختيارية لإزالة التثبيت MotionBlock.",
- "brandHomeLabel": "الصفحة الرئيسية لأوليكساندر مولودتشيك",
+ "brandHomeLabel": "OM Oleksandr Molodchyk · الصفحة الرئيسية",
  "navLabel": "التنقل الرئيسي",
  "navProjects": "المشاريع",
  "navNow": "الآن",
@@ -194,7 +194,7 @@ export const LOCALE_COPY_GROUP_2 = {
  "tr": {
  "pageTitle": "MotionBlock Geri Bildirim",
  "metaDescription": "MotionBlock için isteğe bağlı silinme geri bildirimi.",
- "brandHomeLabel": "Oleksandr Molodchyk ana sayfası",
+ "brandHomeLabel": "OM Oleksandr Molodchyk ana sayfası",
  "navLabel": "Ana gezinme",
  "navProjects": "Projeler",
  "navNow": "Şimdi",

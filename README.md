@@ -20,7 +20,7 @@ The website and browser extensions are separate projects with separate release s
 ## What This Contains
 
 - A localized homepage with a focus timer demo, selected projects, contact links, and recent public GitHub activity.
-- [Browser extensions and guides](https://molodchyk.com/extensions/) with direct store links. The guides are static English articles and work without JavaScript.
+- [Browser extensions and guides](https://molodchyk.com/extensions/) with direct store links. The directory and seven guides work without JavaScript in English, German, Ukrainian and Vietnamese.
 - A Molodchyk Mail Archive homepage and privacy policy at `/mail-archive/`.
 - A MotionBlock uninstall feedback page at `/motionblock/uninstall/`.
 - A YouTube Mix Blocker uninstall feedback page at `/youtube-mix-blocker/uninstall/`.
@@ -34,14 +34,15 @@ This is a static website. Browsers receive the HTML, CSS and JavaScript as writt
 
 - `index.html` is the public homepage entry.
 - `site.js` is a thin ES module entry for the homepage.
-- `styles.css` is a thin CSS entry that imports shared and page-owned styles.
+- The homepage requests its shared and page-specific styles in parallel. The legacy `styles.css` entry retains the same order, checked at build time.
 - `pages/home/` owns homepage copy, initialization, and page-specific styles.
 - `scripts/app/` owns shared page behavior such as language and theme switching.
 - `scripts/features/github-repos/` loads and renders recent public pushes. The homepage contains static repository links for when GitHub is unavailable.
 - `scripts/platform/` owns small browser/platform helpers.
 - `motionblock/uninstall/` and `youtube-mix-blocker/uninstall/` own their product-specific feedback pages.
 - `extensions/uninstall/` owns the shared survey, product registry, and metadata handling.
-- `extensions/index.html` lists public tools. New guides go in `extensions/<topic>/index.html`. Link them from the directory and include the canonical URL in `sitemap.xml`. Keep the uninstall surveys out of the sitemap.
+- `extensions/index.html` lists public tools. Keep English guides at `extensions/<topic>/` and translations in `extensions/{de,uk,vi}/<topic>/`. Include each page in its local directory and the sitemap. Keep alternate language links reciprocal. Checks compare the external links with the English originals. Keep surveys and the error page out of the sitemap.
+- `404.html` provides links to the homepage, guides and contact section, retaining the requested language when available.
 - `extensions/guides.css` extends the Mail Archive article styles and uses the existing theme and font tokens.
 - `styles/uninstall-feedback.css` styles the feedback pages using shared site foundations.
 - `docs/website-modularization-playbook.md` defines the target structure, file-size budgets, folder-density budgets, and migration rules.
@@ -90,6 +91,8 @@ The uninstall feedback pages support the same 66 Chrome Web Store visible locale
 
 The shared form reuses those translations for common fields. Its new reason, metadata notice, and invalid link message are available in English, German, Ukrainian, and Vietnamese, with English fallback.
 
+The browser uses English immediately or requests a single translation group. The two `translations.js` files map language codes to static imports. Keep these maps in sync with their groups. The build validates every translation. A missing or slow group falls back to English without changing the submitted browser language. The shared form disables submission and clears the old destination during a product change.
+
 Keep machine field names, endpoint URLs, and hidden form semantics stable across locales so feedback remains analyzable.
 
 ## Local Checks
@@ -104,7 +107,7 @@ rg -n -i "password|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|be
 
 `npm run check` validates:
 
-- inline script syntax;
+- inline script syntax and hashes for the Cloudflare content security policy;
 - local module, stylesheet, and deployed asset references;
 - homepage and uninstall locale key parity;
 - sitemap, guide navigation, internal targets and deployment paths;
@@ -114,11 +117,13 @@ rg -n -i "password|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|be
 - file-size budgets;
 - folder-density budgets.
 
+After `npm run build`, use `npm run test:browser` with `PW_MODULE` pointing to an installed Playwright or playwright-core package and a matching Chromium installation. Set `PW_CHANNEL=chrome` to use installed Chrome. The workflow tests a fresh browser without deployment secrets before either host can publish. It serves the release files locally and intercepts all outbound requests, including all 15 form destinations. This checks fields and routing without submitting feedback. It cannot verify delivery to the mailbox.
+
 ## Deployment
 
 ### Cloudflare Workers Static Assets
 
-`molodchyk.com` is published by the Cloudflare job in [Publish website](.github/workflows/pages.yml). A push to `main` validates the site, prepares the release, runs a Wrangler dry run, publishes, then verifies production. The workflow also allows a manual run on `main`. GitHub Pages receives the same public files as a fallback.
+`molodchyk.com` is published by the Cloudflare job in [Publish website](.github/workflows/pages.yml). A push to `main` validates the site, tests the release in Chrome, runs a Wrangler dry run, publishes, then verifies production. The isolated deploy job installs the locked Wrangler dependencies in [tools](scripts/deployment/tools/) with install scripts disabled. The workflow also allows a manual run on `main`. GitHub Pages receives the same public files as a fallback.
 
 `wrangler.jsonc` configures a static site with no server script. Wrangler runs `npm run build` to validate the site and copy tracked public files to `dist/`. The publication list lives in [scripts/deployment/files.mjs](scripts/deployment/files.mjs). Stage new assets in Git before testing. Keep repository metadata, local settings, tests and build tools outside the published directory.
 
@@ -144,7 +149,7 @@ The workflow prepares `_site/` manually. If a new public top-level folder is add
 
 ### Verification
 
-Run `node scripts/deployment/verify-live.mjs` after building the release that should be live. This checks public pages, the crawler policy, the sitemap, redirects and response headers using GET requests only. CI also checks the deployed commit. If the check fails after publishing, compare `X-Site-Revision` with the expected commit before retrying or rolling back in Workers deployments.
+Run `node scripts/deployment/verify-live.mjs` after building the release that should be live. It compares all public files, including binary assets, against the build, checks the recovery page, crawler policy, sitemap, redirects and response headers using GET requests only. CI also checks the deployed commit. If the check fails after publishing, compare `X-Site-Revision` with the expected commit before retrying or rolling back in Workers deployments.
 
 After pushing a site change, also open these links in a browser.
 

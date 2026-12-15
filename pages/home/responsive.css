@@ -1,3 +1,12 @@
+/* Keep the existing navigation and timer in place while their controls initialize. */
+@media (scripting: enabled) {
+  .header-controls[hidden],
+  .timer-actions[hidden] {
+    display: flex !important;
+    visibility: hidden;
+  }
+}
+
 @media (max-width: 62rem) {
   :root {
     --header-offset: 8rem;
@@ -117,6 +126,15 @@
 
   .hero h1 {
     font-size: clamp(2.8rem, 10.55vw, 3.4rem);
+  }
+
+  .hero-actions {
+    justify-content: center;
+    gap: .45rem 1.5rem;
+  }
+
+  .hero-actions .button-primary {
+    flex-basis: 100%;
   }
 
   .focus-panel {

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ein YouTube-Video ohne Mix abspielen · Oleksandr Molodchyk</title>
+  <meta name="description" content="Öffne einen Song einzeln ab der gewünschten Stelle, behalte ihn in der Suche und lass selbst gewählte Playlists unverändert.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/de/youtube-mix/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/youtube-mix/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/youtube-mix/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/youtube-mix/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/youtube-mix/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/youtube-mix/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ein YouTube-Video ohne Mix abspielen">
+  <meta property="og:description" content="Öffne einen Song einzeln ab der gewünschten Stelle, behalte ihn in der Suche und lass selbst gewählte Playlists unverändert.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/de/youtube-mix/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Zum Inhalt</a>
+  <header class="archive-header">
+    <a href="/?lang=de">Oleksandr Molodchyk</a>
+    <nav aria-label="Navigation">
+      <a href="/extensions/de/">Alle Anleitungen</a>
+      <a href="/?lang=de#contact">Kontakt</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Sprache">
+      <a href="/extensions/youtube-mix/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/youtube-mix/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+      <a href="/extensions/uk/youtube-mix/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/youtube-mix/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Ein YouTube-Video ohne Mix abspielen</h1>
+    <p class="intro">Öffnet sich ein Song mit einer Warteschlange namens Mix, läuft er bereits in einer Playlist. Auch wenn du Autoplay ausschaltest, bleibt das aktuelle Video in der Warteschlange.</p>
+    <h2>Nur dieses Video abspielen</h2>
+    <p>Lass im YouTube-Link am Computer <code>v=</code> und die Video-ID stehen. Behalte auch <code>t=</code>, wenn du an einer bestimmten Stelle starten möchtest. Entferne bei einem Mix die Parameter <code>list=RD…</code>, <code>start_radio</code> und <code>index</code> jeweils mit dem vorangestellten <code>&amp;</code>.</p>
+    <p>So sieht derselbe Link vor und nach der Änderung aus.</p>
+    <pre><code>/watch?v=VIDEO_ID&amp;list=RDVIDEO_ID&amp;start_radio=1&amp;index=2&amp;t=20s
+
+/watch?v=VIDEO_ID&amp;t=20s</code></pre>
+    <p>Drück die Eingabetaste. Das Video sollte bei 0:20 ohne Mix starten. Willst du eine normale Playlist der Reihe nach hören, lass die Adresse unverändert.</p>
+    <h2>Songs in der Suche behalten</h2>
+    <p>Manchmal bietet YouTube die gesuchte Aufnahme nur als Mix an. Mit YouTube Mix Blocker kannst du dieses Suchergebnis behalten und gleichzeitig Mixe auf der Startseite ausblenden.</p>
+    <ol>
+      <li>Öffne in der Erweiterung <strong>Blocking settings</strong>.</li>
+      <li>Entferne unter <strong>Hide Mix cards</strong> das Häkchen bei <strong>Search results</strong>. Lass <strong>Home and other recommendations</strong> aktiviert.</li>
+      <li>Lass <strong>Open selected videos without a Mix</strong> aktiviert. Klick noch einmal auf den Song.</li>
+    </ol>
+    <figure>
+      <img src="/extensions/youtube-mix/keep-search.png" alt="„Search results“ ist ausgeschaltet. „Home and other recommendations“ und „Open selected videos without a Mix“ sind aktiviert." width="904" height="1078" loading="lazy">
+      <figcaption>Mit diesen Firefox-Einstellungen blieb der Song bei mir in der Suche. Im Test mit Beispiellinks am Computer öffnete sich das Video einzeln bei 0:20. Die normale Playlist behielt ihre Position.</figcaption>
+    </figure>
+    <p>Möchtest du alle Karten sehen, wähle <strong>Clean links only</strong>. Damit ändern sich auch direkte Mix-Links. Pausiere die Blockierung, bevor du einen Mix öffnest, den du ganz hören möchtest.</p>
+    <p><a href="https://www.youtube.com/watch?v=k6hLzhcaCc4">36-Sekunden-Demo ansehen</a> · <a href="https://support.google.com/youtube/answer/9011078?hl=de">So funktionieren YouTube-Mixe</a></p>
+    <aside aria-label="Links zur Erweiterung">
+      <h2>YouTube Mix Blocker</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-label="YouTube Mix Blocker im Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=youtube-mix" aria-label="YouTube Mix Blocker bei Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/YouTubeMixBlocker">Quellcode</a></div>
+    </aside>
+    <p class="next-guide"><a href="../stop-gifs/">GIFs und Autoplay stoppen</a> · <a href="/extensions/de/">Alle Anleitungen</a></p>
+  </main>
+</body>
+</html>

@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_7 = {
  "th": {
  "pageTitle": "ข้อเสนอแนะ MotionBlock",
  "metaDescription": "ข้อเสนอแนะการถอนการติดตั้งเพิ่มเติมสําหรับ MotionBlock",
- "brandHomeLabel": "หน้าแรกของ Oleksandr Molodchyk",
+ "brandHomeLabel": "หน้าแรกของ OM Oleksandr Molodchyk",
  "navLabel": "การนำทางหลัก",
  "navProjects": "โปรเจกต์",
  "navNow": "ตอนนี้",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_7 = {
  "da": {
  "pageTitle": "MotionBlock Feedback",
  "metaDescription": "Valgfri afinstallationsfeedback til MotionBlock.",
- "brandHomeLabel": "Oleksandr Molodchyk s startside",
+ "brandHomeLabel": "OM Oleksandr Molodchyk s startside",
  "navLabel": "Hovednavigation",
  "navProjects": "Projekter",
  "navNow": "Nu",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_7 = {
  "fi": {
  "pageTitle": "MotionBlock Palaute",
  "metaDescription": "Valinnainen poistopalaute MotionBlock.",
- "brandHomeLabel": "Oleksandr Molodchyk in etusivu",
+ "brandHomeLabel": "OM Oleksandr Molodchyk in etusivu",
  "navLabel": "Päänavigaatio",
  "navProjects": "Projektit",
  "navNow": "Nyt",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_7 = {
  "ta": {
  "pageTitle": "MotionBlock பின்னூட்டம்",
  "metaDescription": "MotionBlock க்கான விருப்ப கருத்து நிறுவல் நீக்கம்.",
- "brandHomeLabel": "Oleksandr Molodchyk முகப்பு",
+ "brandHomeLabel": "OM Oleksandr Molodchyk முகப்பு",
  "navLabel": "முதன்மை வழிசெலுத்தல்",
  "navProjects": "திட்டங்கள்",
  "navNow": "இப்போது",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_7 = {
  "nl": {
  "pageTitle": "MotionBlock Feedback",
  "metaDescription": "Optionele feedback om het verwijderen van de installatie voor MotionBlock.",
- "brandHomeLabel": "Startpagina van Oleksandr Molodchyk",
+ "brandHomeLabel": "Startpagina van OM Oleksandr Molodchyk",
  "navLabel": "Hoofdnavigatie",
  "navProjects": "Projecten",
  "navNow": "Nu",
@@ -162,7 +162,7 @@ export const LOCALE_COPY_GROUP_7 = {
  "pt_PT": {
  "pageTitle": "MotionBlock Feedback",
  "metaDescription": "Feedback opcional de desinstalação para MotionBlock.",
- "brandHomeLabel": "Página inicial de Oleksandr Molodchyk",
+ "brandHomeLabel": "Página inicial de OM Oleksandr Molodchyk",
  "navLabel": "Navegação principal",
  "navProjects": "Projetos",
  "navNow": "Agora",
@@ -194,7 +194,7 @@ export const LOCALE_COPY_GROUP_7 = {
  "si": {
  "pageTitle": "MotionBlock ප් රතිපෝෂණය",
  "metaDescription": "MotionBlock සඳහා විකල්ප ප්රතිපෝෂණය අස්ථාපනය කරන්න.",
- "brandHomeLabel": "Oleksandr Molodchyk මුල් පිටුව",
+ "brandHomeLabel": "OM Oleksandr Molodchyk මුල් පිටුව",
  "navLabel": "ප්‍රධාන සංචාලනය",
  "navProjects": "ව්‍යාපෘති",
  "navNow": "දැන්",

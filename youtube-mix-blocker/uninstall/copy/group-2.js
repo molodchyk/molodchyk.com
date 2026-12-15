@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_2 = {
   "fr": {
     "pageTitle": "Retour sur YouTube Mix Blocker",
     "metaDescription": "Retour facultatif après la désinstallation de YouTube Mix Blocker.",
-    "brandHomeLabel": "Accueil d'Oleksandr Molodchyk",
+    "brandHomeLabel": "Accueil d'OM Oleksandr Molodchyk",
     "navLabel": "Navigation principale",
     "navProjects": "Projets",
     "navNow": "Maintenant",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_2 = {
   "hr": {
     "pageTitle": "Povratne informacije za YouTube Mix Blocker",
     "metaDescription": "Neobavezne povratne informacije nakon deinstalacije YouTube Mix Blockera.",
-    "brandHomeLabel": "Početna stranica Oleksandra Molodchyka",
+    "brandHomeLabel": "OM Oleksandr Molodchyk · Početna stranica",
     "navLabel": "Glavna navigacija",
     "navProjects": "Projekti",
     "navNow": "Sada",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_2 = {
   "id": {
     "pageTitle": "Masukan YouTube Mix Blocker",
     "metaDescription": "Masukan opsional setelah menghapus YouTube Mix Blocker.",
-    "brandHomeLabel": "Beranda Oleksandr Molodchyk",
+    "brandHomeLabel": "Beranda OM Oleksandr Molodchyk",
     "navLabel": "Navigasi utama",
     "navProjects": "Proyek",
     "navNow": "Sekarang",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_2 = {
   "ko": {
     "pageTitle": "YouTube Mix Blocker 피드백",
     "metaDescription": "YouTube Mix Blocker 제거 후 선택적으로 남기는 피드백입니다.",
-    "brandHomeLabel": "Oleksandr Molodchyk 홈",
+    "brandHomeLabel": "OM Oleksandr Molodchyk 홈",
     "navLabel": "기본 탐색",
     "navProjects": "프로젝트",
     "navNow": "현재",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_2 = {
   "pl": {
     "pageTitle": "Opinia o YouTube Mix Blocker",
     "metaDescription": "Opcjonalna opinia po odinstalowaniu YouTube Mix Blocker.",
-    "brandHomeLabel": "Strona główna Oleksandra Molodchyka",
+    "brandHomeLabel": "OM Oleksandr Molodchyk · Strona główna",
     "navLabel": "Główna nawigacja",
     "navProjects": "Projekty",
     "navNow": "Teraz",

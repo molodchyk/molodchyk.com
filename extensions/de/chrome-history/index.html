@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Den Chrome-Verlauf länger als 90 Tage behalten · Oleksandr Molodchyk</title>
+  <meta name="description" content="Finde eine frühere Seite wieder, prüfe, welche Daten noch vorhanden sind, und sichere den Verlauf, bevor ältere Einträge verschwinden.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/de/chrome-history/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/chrome-history/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/chrome-history/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/chrome-history/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/chrome-history/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/chrome-history/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Den Chrome-Verlauf länger als 90 Tage behalten">
+  <meta property="og:description" content="Finde eine frühere Seite wieder, prüfe, welche Daten noch vorhanden sind, und sichere den Verlauf, bevor ältere Einträge verschwinden.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/de/chrome-history/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Zum Inhalt</a>
+  <header class="archive-header">
+    <a href="/?lang=de">Oleksandr Molodchyk</a>
+    <nav aria-label="Navigation">
+      <a href="/extensions/de/">Alle Anleitungen</a>
+      <a href="/?lang=de#contact">Kontakt</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Sprache">
+      <a href="/extensions/chrome-history/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/chrome-history/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+      <a href="/extensions/uk/chrome-history/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/chrome-history/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Den Chrome-Verlauf länger als 90 Tage behalten</h1>
+    <p class="intro">Im Verlauf von Chrome siehst du die letzten 90 Tage. Suchst du eine Seite, die du vor einem halben Jahr besucht hast, prüfe zuerst, ob du die Adresse noch an einer anderen Stelle findest.</p>
+    <h2>Einen älteren Besuch finden</h2>
+    <ol>
+      <li>Drück unter Windows <kbd>Strg</kbd> + <kbd>H</kbd>. Suche nach einem markanten Wort aus dem Seitentitel oder nach der Domain.</li>
+      <li>Sieh in deinen Lesezeichen, Recherchenotizen und früheren Exporten des Verlaufs nach. Hast du den Link in einer E-Mail oder einem Dokument gespeichert, suche auch dort.</li>
+      <li>Gibt es keine Aufzeichnung mehr, kann eine neu installierte Erweiterung den fehlenden Eintrag nicht wiederherstellen.</li>
+    </ol>
+    <h2>Den noch verfügbaren Verlauf sichern</h2>
+    <p>BrowseVault speichert einen eigenen lokalen Verlauf in deinem Browserprofil. Öffne die Erweiterung und synchronisiere die Einträge, die Chrome noch hat. Künftige Seitenaufrufe kann BrowseVault fortlaufend erfassen. Am ältesten Datum nach der Synchronisierung erkennst du, wie weit dein Archiv zurückreicht.</p>
+    <p>Suchst du beispielsweise auf der Chrome-Entwicklerseite eine Seite mit „tabs“ im Titel, probiere diese Suche in BrowseVault aus.</p>
+    <pre><code>site:developer.chrome.com title:tabs</code></pre>
+    <h2>Eine Kopie außerhalb des Browserprofils anlegen</h2>
+    <p>Exportiere eine vollständige <strong>JSON-Sicherung</strong> und prüfe den Sicherungsstatus und die Anzahl der Einträge. Einen HTML-Bericht kannst du gut offline lesen. Zum Wiederherstellen des Archivs brauchst du die JSON-Sicherung. Bewahre sie vertraulich auf, denn sie enthält besuchte Adressen und Zeitangaben.</p>
+    <p>Brauchst du nur die Quellen für ein bestimmtes Projekt, erfasst <a href="https://chromewebstore.google.com/detail/research-replay-tab-histo/mlpocccfoionnmekbgohedmkilfidlhe">Research Replay</a> die Tabs während einer Sitzung, die du selbst startest. Vor dem Schließen kannst du Notizen hinzufügen.</p>
+    <p><a href="https://support.google.com/chrome/answer/95589?hl=de&amp;co=GENIE.Platform%3DDesktop">Welche Seiten im Chrome-Verlauf stehen</a></p>
+    <aside aria-label="Links zur Erweiterung">
+      <h2>BrowseVault</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/browsevault-history-searc/imecemnmedkkkboidgmdnjjaelfcaajo" aria-label="BrowseVault im Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/BrowseVault">Quellcode</a></div>
+    </aside>
+    <p class="next-guide"><a href="../new-tab/">Eigene Seite für neue Tabs wählen</a> · <a href="/extensions/de/">Alle Anleitungen</a></p>
+  </main>
+</body>
+</html>

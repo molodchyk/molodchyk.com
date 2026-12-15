@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Як відтворити одне відео на YouTube без міксу · Oleksandr Molodchyk</title>
+  <meta name="description" content="Залиште пісню в результатах пошуку, відкрийте відео окремо з потрібного моменту та збережіть вибраний список відтворення.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/uk/youtube-mix/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/youtube-mix/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/youtube-mix/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/youtube-mix/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/youtube-mix/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/youtube-mix/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Як відтворити одне відео на YouTube без міксу">
+  <meta property="og:description" content="Залиште пісню в результатах пошуку, відкрийте відео окремо з потрібного моменту та збережіть вибраний список відтворення.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/uk/youtube-mix/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Перейти до вмісту</a>
+  <header class="archive-header">
+    <a href="/?lang=uk">Oleksandr Molodchyk</a>
+    <nav aria-label="Навігація">
+      <a href="/extensions/uk/">Усі інструкції</a>
+      <a href="/?lang=uk#contact">Контакти</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Мова">
+      <a href="/extensions/youtube-mix/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/youtube-mix/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/youtube-mix/" lang="uk" hreflang="uk" aria-current="page">Українська</a>
+      <a href="/extensions/vi/youtube-mix/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Як відтворити одне відео на YouTube без міксу</h1>
+    <p class="intro">Якщо разом із піснею відкривається черга з позначкою Mix, ви вже слухаєте список відтворення. Вимкнення автовідтворення залишить поточне відео в цій черзі.</p>
+    <h2>Відтворіть лише це відео</h2>
+    <p>У посиланні на відео YouTube на комп’ютері залиште <code>v=</code> та ідентифікатор відео. Збережіть і <code>t=</code>, якщо хочете почати з певного моменту. З посилання на мікс видаліть параметри <code>list=RD…</code>, <code>start_radio</code> та <code>index</code> разом зі знаком <code>&amp;</code> перед кожним із них.</p>
+    <p>Ось те саме посилання до й після редагування.</p>
+    <pre><code>/watch?v=VIDEO_ID&amp;list=RDVIDEO_ID&amp;start_radio=1&amp;index=2&amp;t=20s
+
+/watch?v=VIDEO_ID&amp;t=20s</code></pre>
+    <p>Натисніть Enter. Відео має початися з позначки 0:20 без черги міксу. Якщо хочете слухати звичайний список відтворення по порядку, залиште адресу без змін.</p>
+    <h2>Залиште пісні в результатах пошуку</h2>
+    <p>Іноді YouTube пропонує потрібний запис лише в складі міксу. Якщо у вас установлено YouTube Mix Blocker, можна залишити цей результат у пошуку й приховати мікси на головній сторінці.</p>
+    <ol>
+      <li>Відкрийте <strong>Blocking settings</strong> у розширенні.</li>
+      <li>У розділі <strong>Hide Mix cards</strong> зніміть позначку <strong>Search results</strong>. Залиште <strong>Home and other recommendations</strong> увімкненим.</li>
+      <li>Залиште позначку <strong>Open selected videos without a Mix</strong>. Знову натисніть на пісню.</li>
+    </ol>
+    <figure>
+      <img src="/extensions/youtube-mix/keep-search.png" alt="Позначку Search results знято. Home and other recommendations та Open selected videos without a Mix увімкнено." width="904" height="1078" loading="lazy">
+      <figcaption>З цими налаштуваннями Firefox пісня залишилася в результатах пошуку. Коли я перевірив тестові посилання на комп’ютері, відео відкрилося окремо на позначці 0:20, а звичайний список відтворення зберіг свою позицію.</figcaption>
+    </figure>
+    <p>Щоб бачити всі картки, виберіть <strong>Clean links only</strong>. Цей режим змінює й прямі посилання на мікси. Призупиніть блокування, перш ніж відкрити мікс, який хочете послухати повністю.</p>
+    <p><a href="https://www.youtube.com/watch?v=k6hLzhcaCc4">Переглянути демонстрацію за 36 секунд</a> · <a href="https://support.google.com/youtube/answer/9011078?hl=uk">Як працюють мікси YouTube</a></p>
+    <aside aria-label="Посилання на розширення">
+      <h2>YouTube Mix Blocker</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-label="YouTube Mix Blocker у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=youtube-mix" aria-label="YouTube Mix Blocker у Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/YouTubeMixBlocker">Вихідний код</a></div>
+    </aside>
+    <p class="next-guide"><a href="../stop-gifs/">Як зупинити GIF-анімації та автовідтворення</a> · <a href="/extensions/uk/">Усі інструкції</a></p>
+  </main>
+</body>
+</html>

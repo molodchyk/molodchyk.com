@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lưu lịch sử Chrome lâu hơn 90 ngày · Oleksandr Molodchyk</title>
+  <meta name="description" content="Tìm lại trang web đã xem, kiểm tra những gì còn có thể khôi phục và sao lưu trước khi các lượt truy cập cũ biến mất.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/vi/chrome-history/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/chrome-history/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/chrome-history/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/chrome-history/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/chrome-history/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/chrome-history/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lưu lịch sử Chrome lâu hơn 90 ngày">
+  <meta property="og:description" content="Tìm lại trang web đã xem, kiểm tra những gì còn có thể khôi phục và sao lưu trước khi các lượt truy cập cũ biến mất.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/vi/chrome-history/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Chuyển đến nội dung</a>
+  <header class="archive-header">
+    <a href="/?lang=vi">Oleksandr Molodchyk</a>
+    <nav aria-label="Điều hướng">
+      <a href="/extensions/vi/">Tất cả hướng dẫn</a>
+      <a href="/?lang=vi#contact">Liên hệ</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Ngôn ngữ">
+      <a href="/extensions/chrome-history/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/chrome-history/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/chrome-history/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/chrome-history/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Lưu lịch sử Chrome lâu hơn 90 ngày</h1>
+    <p class="intro">Trang Lịch sử của Chrome hiển thị các trang bạn đã truy cập trong 90 ngày qua. Nếu cần tìm một trang đã xem cách đây sáu tháng, trước tiên hãy kiểm tra xem địa chỉ đó còn được lưu ở đâu khác không.</p>
+    <h2>Tìm lại trang đã truy cập từ lâu</h2>
+    <ol>
+      <li>Trên Windows, nhấn <kbd>Ctrl</kbd> + <kbd>H</kbd>. Tìm theo một từ đặc trưng trong tiêu đề hoặc theo tên miền của trang web.</li>
+      <li>Kiểm tra dấu trang, ghi chú nghiên cứu và các tệp lịch sử đã xuất trước đó. Nếu từng lưu liên kết trong email hoặc tài liệu, hãy tìm cả ở đó.</li>
+      <li>Nếu không còn bản ghi nào, một tiện ích mới cài không thể tạo lại lượt truy cập đã mất.</li>
+    </ol>
+    <h2>Lưu những lượt truy cập Chrome vẫn còn ghi nhận</h2>
+    <p>BrowseVault lưu lịch sử riêng trên máy, trong hồ sơ trình duyệt của bạn. Mở tiện ích và đồng bộ các lượt truy cập Chrome vẫn còn lưu. Sau đó, tiện ích có thể ghi lại những lượt truy cập mới. Hãy xem ngày cũ nhất sau khi đồng bộ để biết kho lưu trữ bắt đầu từ khi nào.</p>
+    <p>Ví dụ, để tìm trang có từ “tabs” trong tiêu đề trên trang dành cho nhà phát triển Chrome, hãy thử truy vấn sau trong BrowseVault.</p>
+    <pre><code>site:developer.chrome.com title:tabs</code></pre>
+    <h2>Tạo bản sao bên ngoài hồ sơ trình duyệt</h2>
+    <p>Xuất một <strong>bản sao lưu JSON</strong> đầy đủ rồi kiểm tra trạng thái sao lưu và số lượng bản ghi. Báo cáo HTML thuận tiện để đọc ngoại tuyến. Khi cần khôi phục kho lưu trữ, hãy dùng bản sao lưu JSON. Giữ kín tệp này vì trong đó có địa chỉ và thời điểm bạn đã truy cập.</p>
+    <p>Nếu chỉ cần ghi lại nguồn tham khảo cho một dự án cụ thể, <a href="https://chromewebstore.google.com/detail/research-replay-tab-histo/mlpocccfoionnmekbgohedmkilfidlhe">Research Replay</a> có thể lưu các thẻ trong phiên do bạn bắt đầu và cho phép bạn thêm ghi chú trước khi đóng thẻ.</p>
+    <p><a href="https://support.google.com/chrome/answer/95589?hl=vi&amp;co=GENIE.Platform%3DDesktop">Những gì Chrome lưu trong lịch sử duyệt web</a></p>
+    <aside aria-label="Liên kết tiện ích">
+      <h2>BrowseVault</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/browsevault-history-searc/imecemnmedkkkboidgmdnjjaelfcaajo" aria-label="BrowseVault trên Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/BrowseVault">Mã nguồn</a></div>
+    </aside>
+    <p class="next-guide"><a href="../new-tab/">Chọn địa chỉ cho thẻ mới</a> · <a href="/extensions/vi/">Tất cả hướng dẫn</a></p>
+  </main>
+</body>
+</html>

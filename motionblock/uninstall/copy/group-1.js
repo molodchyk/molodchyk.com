@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_1 = {
  "de": {
  "pageTitle": "MotionBlock Rückmeldung",
  "metaDescription": "Optionales Deinstallationsfeedback für MotionBlock.",
- "brandHomeLabel": "Startseite von Oleksandr Molodchyk",
+ "brandHomeLabel": "Startseite von OM Oleksandr Molodchyk",
  "navLabel": "Hauptnavigation",
  "navProjects": "Projekte",
  "navNow": "Jetzt",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_1 = {
  "lt": {
  "pageTitle": "MotionBlock Atsiliepimai",
  "metaDescription": "Pasirenkamas MotionBlock pašalinimo atsiliepimas.",
- "brandHomeLabel": "Oleksandr Molodchyk pradžia",
+ "brandHomeLabel": "OM Oleksandr Molodchyk pradžia",
  "navLabel": "Pagrindinė navigacija",
  "navProjects": "Projektai",
  "navNow": "Dabar",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_1 = {
  "uk": {
  "pageTitle": "MotionBlock Відгуки",
  "metaDescription": "Необов'язковий зворотний зв'язок щодо видалення для MotionBlock.",
- "brandHomeLabel": "Головна сторінка Oleksandr Molodchyk",
+ "brandHomeLabel": "Головна сторінка OM Oleksandr Molodchyk",
  "navLabel": "Основна навігація",
  "navProjects": "Проєкти",
  "navNow": "Зараз",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_1 = {
  "zh_CN": {
  "pageTitle": "MotionBlock 反馈",
  "metaDescription": "可选卸载反馈以供 MotionBlock。",
- "brandHomeLabel": "Oleksandr Molodchyk 主页",
+ "brandHomeLabel": "OM Oleksandr Molodchyk 主页",
  "navLabel": "主导航",
  "navProjects": "项目",
  "navNow": "近况",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_1 = {
  "eu": {
  "pageTitle": "MotionBlock Iritzia",
  "metaDescription": "Aukerazko desinstalazio iritzia MotionBlock.",
- "brandHomeLabel": "Oleksandr Molodchyk-en hasiera",
+ "brandHomeLabel": "OM Oleksandr Molodchyk-en hasiera",
  "navLabel": "Nabigazio nagusia",
  "navProjects": "Proiektuak",
  "navNow": "Orain",
@@ -162,7 +162,7 @@ export const LOCALE_COPY_GROUP_1 = {
  "el": {
  "pageTitle": "MotionBlock Ανατροφοδότηση",
  "metaDescription": "Προαιρετικά σχόλια απεγκατάστασης για MotionBlock.",
- "brandHomeLabel": "Αρχική σελίδα Oleksandr Molodchyk",
+ "brandHomeLabel": "Αρχική σελίδα OM Oleksandr Molodchyk",
  "navLabel": "Κύρια πλοήγηση",
  "navProjects": "Έργα",
  "navNow": "Τώρα",
@@ -194,7 +194,7 @@ export const LOCALE_COPY_GROUP_1 = {
  "ml": {
  "pageTitle": "MotionBlock ഫീഡ്ബാക്ക്",
  "metaDescription": "MotionBlock-നായി ഓപ്ഷണൽ ഫീഡ് ബാക്ക് അൺഇൻസ്റ്റാൾ ചെയ്യുക.",
- "brandHomeLabel": "Oleksandr Molodchyk ഹോം",
+ "brandHomeLabel": "OM Oleksandr Molodchyk ഹോം",
  "navLabel": "പ്രധാന നാവിഗേഷൻ",
  "navProjects": "പ്രോജക്റ്റുകൾ",
  "navNow": "ഇപ്പോൾ",

@@ -2,7 +2,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: base-uri 'none'; object-src 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; worker-src 'none'; script-src 'self' 'sha256-Cy1HCEm574er2iVb05VP6onBC/hY3voT8iVS5T6PI/k=' 'sha256-rU+cqTXRj3jylyHHB/ZTyW9g6PZuJjn92VfUPmlAn7E='; style-src 'self' 'sha256-a68bJzaNJgp+w3fCF8Gqe51gb8t5e8Gc3y7C/QE3tH8=' 'sha256-z20HXo0XhmfMre343J8fPcnpXGtgcXX73OHk7BxXMAY='; style-src-attr 'unsafe-hashes' 'sha256-ZdHxw9eWtnxUb3mk6tBS+gIiVUPE3pGM470keHPDFlE='; connect-src 'self' https://api.github.com; form-action 'self' https://formspree.io
 
 https://:site.:account.workers.dev/*
   X-Robots-Tag: noindex

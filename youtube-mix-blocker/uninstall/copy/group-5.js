@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_5 = {
   "it": {
     "pageTitle": "Feedback su YouTube Mix Blocker",
     "metaDescription": "Feedback facoltativo dopo la disinstallazione di YouTube Mix Blocker.",
-    "brandHomeLabel": "Home di Oleksandr Molodchyk",
+    "brandHomeLabel": "Home di OM Oleksandr Molodchyk",
     "navLabel": "Navigazione principale",
     "navProjects": "Progetti",
     "navNow": "Ora",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_5 = {
   "ja": {
     "pageTitle": "YouTube Mix Blocker フィードバック",
     "metaDescription": "YouTube Mix Blocker のアンインストール後に任意で送信できるフィードバックです。",
-    "brandHomeLabel": "Oleksandr Molodchyk ホーム",
+    "brandHomeLabel": "OM Oleksandr Molodchyk ホーム",
     "navLabel": "メインナビゲーション",
     "navProjects": "プロジェクト",
     "navNow": "現在",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_5 = {
   "ms": {
     "pageTitle": "Maklum balas YouTube Mix Blocker",
     "metaDescription": "Maklum balas pilihan selepas menyahpasang YouTube Mix Blocker.",
-    "brandHomeLabel": "Laman utama Oleksandr Molodchyk",
+    "brandHomeLabel": "Laman utama OM Oleksandr Molodchyk",
     "navLabel": "Navigasi utama",
     "navProjects": "Projek",
     "navNow": "Kini",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_5 = {
   "nl": {
     "pageTitle": "Feedback over YouTube Mix Blocker",
     "metaDescription": "Optionele feedback na het verwijderen van YouTube Mix Blocker.",
-    "brandHomeLabel": "Startpagina van Oleksandr Molodchyk",
+    "brandHomeLabel": "Startpagina van OM Oleksandr Molodchyk",
     "navLabel": "Hoofdnavigatie",
     "navProjects": "Projecten",
     "navNow": "Nu",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_5 = {
   "ro": {
     "pageTitle": "Feedback pentru YouTube Mix Blocker",
     "metaDescription": "Feedback opțional după dezinstalarea YouTube Mix Blocker.",
-    "brandHomeLabel": "Pagina principală Oleksandr Molodchyk",
+    "brandHomeLabel": "Pagina principală OM Oleksandr Molodchyk",
     "navLabel": "Navigare principală",
     "navProjects": "Proiecte",
     "navNow": "Acum",

@@ -3,32 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mute Chrome when you lock Windows · Oleksandr Molodchyk</title>
-  <meta name="description" content="Check which tab is playing, stop browser audio while the PC is locked and test what happens after you unlock it.">
+  <title>Mute Chrome or Firefox when you lock Windows · Oleksandr Molodchyk</title>
+  <meta name="description" content="Find the tab that’s playing audio and set up Lockscreen Audio Guard for Chrome or Firefox on Windows.">
   <link rel="canonical" href="https://molodchyk.com/extensions/mute-on-lock/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/mute-on-lock/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/mute-on-lock/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/mute-on-lock/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/mute-on-lock/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/mute-on-lock/">
   <link rel="icon" type="image/png" href="/assets/site-icon.png">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Mute Chrome when you lock Windows">
-  <meta property="og:description" content="Check which tab is playing, stop browser audio while the PC is locked and test what happens after you unlock it.">
+  <meta property="og:title" content="Mute Chrome or Firefox when you lock Windows">
+  <meta property="og:description" content="Find the tab that’s playing audio and set up Lockscreen Audio Guard for Chrome or Firefox on Windows.">
   <meta property="og:url" content="https://molodchyk.com/extensions/mute-on-lock/">
-  <link rel="stylesheet" href="/extensions/guides.css?v=20261213">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
 </head>
 <body>
   <a class="skip-link" href="#guide">Skip to content</a>
   <header class="archive-header">
-    <a href="/">Oleksandr Molodchyk</a>
+    <a href="/?lang=en">Oleksandr Molodchyk</a>
     <nav aria-label="Site">
       <a href="/extensions/">All guides</a>
+      <a href="/?lang=en#contact">Contact</a>
       <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Language">
+      <a href="/extensions/mute-on-lock/" lang="en" hreflang="en" aria-current="page">English</a>
+      <a href="/extensions/de/mute-on-lock/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/mute-on-lock/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/mute-on-lock/" lang="vi" hreflang="vi">Tiếng Việt</a>
     </nav>
   </header>
   <main id="guide">
-    <h1>Mute Chrome when you lock Windows</h1>
-    <p class="intro">If music continues after you lock Windows, first check where it’s playing. A browser extension can mute a Chrome tab. An independent music player needs its own playback controls.</p>
+    <h1>Mute Chrome or Firefox when you lock Windows</h1>
+    <p class="intro">If music keeps playing when you lock Windows, check where it’s coming from. A browser extension can mute a tab. A separate music player has its own playback controls.</p>
     <h2>Check the source of the sound</h2>
     <p>Pause the player in the tab that’s making sound. If you still hear audio, check for a second tab or an open desktop app. For a single session, pausing the player before you lock the computer may be enough.</p>
-    <h2>Mute browser tabs automatically</h2>
-    <p>Lockscreen Audio Guard acts when Chrome reports that the computer is locked. It mutes tabs and pauses page players where the browser allows it. It has no popup or options to configure.</p>
+    <h2>Set up Lockscreen Audio Guard</h2>
+    <p>The extension mutes tabs and pauses media where the browser allows it. Setup depends on your browser.</p>
+    <ul>
+      <li><strong>Chrome.</strong> Install the extension from the Chrome Web Store. No helper is needed.</li>
+      <li><strong>Firefox.</strong> Use Firefox 140 or later on Windows with Python 3.10 or later. The free Windows helper tells Firefox when the computer locks. Follow the <a href="https://github.com/molodchyk/disable-audio-on-lock#install-on-windows" hreflang="en">Windows installation guide</a> and restart Firefox. This version only works on Windows.</li>
+    </ul>
+    <h2>Check that the sound stops</h2>
     <ol>
       <li>After installing, open an ordinary web page and start a short video at low volume.</li>
       <li>Press <kbd>Windows</kbd> + <kbd>L</kbd>. Listen for the tab to fall silent.</li>
@@ -38,7 +55,7 @@
     <p>For a preview that starts while you’re still working, use <a href="../stop-gifs/">site-specific autoplay controls</a> instead.</p>
     <aside aria-label="Extension links">
       <h2>Lockscreen Audio Guard</h2>
-      <div class="links"><a href="https://chromewebstore.google.com/detail/lockscreen-audio-guard/dfgpmhdddoegjgemiinjkicjjiaeojgk" aria-label="Lockscreen Audio Guard on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/lockscreen-audio-guard">Source code</a></div>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/lockscreen-audio-guard/dfgpmhdddoegjgemiinjkicjjiaeojgk" aria-label="Lockscreen Audio Guard on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/disable-audio-on-lock/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=mute-on-lock" aria-label="Lockscreen Audio Guard on Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/lockscreen-audio-guard">Chrome source code</a> <a href="https://github.com/molodchyk/disable-audio-on-lock#install-on-windows" hreflang="en">Set up Firefox</a></div>
     </aside>
     <p class="next-guide"><a href="../stop-gifs/">Stop GIFs and autoplay</a> · <a href="/extensions/">All guides</a></p>
   </main>

@@ -14,7 +14,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  browser_checks:
+    name: Test release in Chrome
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the release with no external submissions
+        env:
+          PW_CHANNEL: chrome
+        run: |
+          npm run build
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund --ignore-scripts playwright-core@1.66.0
+          PW_MODULE="$RUNNER_TEMP/browser/node_modules/playwright-core" npm run test:browser
+
   cloudflare:
+    needs: browser_checks
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -37,7 +57,9 @@ jobs:
       - name: Install and test the pinned deployment tool
         working-directory: ${{ runner.temp }}
         run: |
-          npm install --prefix tooling --no-audit --no-fund --ignore-scripts wrangler@4.173.1
+          mkdir tooling
+          cp "$GITHUB_WORKSPACE/scripts/deployment/tools/package.json" "$GITHUB_WORKSPACE/scripts/deployment/tools/package-lock.json" tooling/
+          npm ci --prefix tooling --no-audit --no-fund --ignore-scripts
           tooling/node_modules/.bin/wrangler deploy --dry-run --config website/wrangler.json
 
       - name: Publish only the validated assets
@@ -54,6 +76,7 @@ jobs:
 
   pages_build:
     name: Prepare Pages fallback
+    needs: browser_checks
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -75,7 +98,7 @@ jobs:
           cp CNAME .nojekyll dist/
           cd dist
           mkdir -p _site
-          cp index.html styles.css site.js CNAME robots.txt sitemap.xml _site/
+          cp index.html 404.html styles.css site.js CNAME robots.txt sitemap.xml _site/
           cp .nojekyll _site/.nojekyll
           cp -R assets _site/assets
           cp -R pages _site/pages

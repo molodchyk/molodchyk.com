@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { root } from '../validation/lib.mjs';
 
-const rootFiles = new Set(['index.html', 'site.js', 'styles.css', 'robots.txt', 'sitemap.xml']);
+const rootFiles = new Set(['index.html', '404.html', 'site.js', 'styles.css', 'robots.txt', 'sitemap.xml']);
 const webFolders = /^(assets|extensions|mail-archive|motionblock|pages|styles|youtube-mix-blocker|scripts\/(app|features|platform))\//;
 const webFile = /\.(css|html|js|jpg|jpeg|png|svg|webp|woff2)$/;
 

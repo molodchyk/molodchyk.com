@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Điền mô tả trên Chrome Web Store bằng nhiều ngôn ngữ · Oleksandr Molodchyk</title>
+  <meta name="description" content="Đặt tên tệp theo ngôn ngữ, ghép từng mô tả với trường tương ứng trong trang quản lý và kiểm tra kết quả trước khi phát hành.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/vi/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/chrome-web-store-localization/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Điền mô tả trên Chrome Web Store bằng nhiều ngôn ngữ">
+  <meta property="og:description" content="Đặt tên tệp theo ngôn ngữ, ghép từng mô tả với trường tương ứng trong trang quản lý và kiểm tra kết quả trước khi phát hành.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/vi/chrome-web-store-localization/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Chuyển đến nội dung</a>
+  <header class="archive-header">
+    <a href="/?lang=vi">Oleksandr Molodchyk</a>
+    <nav aria-label="Điều hướng">
+      <a href="/extensions/vi/">Tất cả hướng dẫn</a>
+      <a href="/?lang=vi#contact">Liên hệ</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Ngôn ngữ">
+      <a href="/extensions/chrome-web-store-localization/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/chrome-web-store-localization/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/chrome-web-store-localization/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/chrome-web-store-localization/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Điền mô tả trên Chrome Web Store bằng nhiều ngôn ngữ</h1>
+    <p class="intro">Khi cập nhật nhiều bản dịch, hãy lưu riêng mô tả cho từng ngôn ngữ và khu vực. Bắt đầu với hai ngôn ngữ. Sau khi kiểm tra cả hai mô tả đã vào đúng ô, hãy điền các bản còn lại.</p>
+    <h2>Tách nội dung trên cửa hàng khỏi giao diện tiện ích</h2>
+    <p>Các thư mục <code>_locales</code> của tiện ích chứa văn bản dùng trong giao diện. Để điền phần mô tả dài trên trang quản lý Chrome Web Store, StorePilot đọc các tệp văn bản thuần có tên theo mã ngôn ngữ.</p>
+    <pre><code>my-extension/
+  store-listing/
+    chrome-web-store/
+      listing/
+        en.txt
+        de.txt
+        pt_BR.txt</code></pre>
+    <p>Lưu mô tả tiếng Anh trong <code>en.txt</code>, tiếng Đức trong <code>de.txt</code> và tiếng Bồ Đào Nha dùng ở Brazil trong <code>pt_BR.txt</code>. Chỉ thêm những ngôn ngữ bạn muốn sửa. Kiểm tra câu đầu tiên trong từng tệp trước khi nhập.</p>
+    <h2>Kiểm tra từng bản dịch trước khi phát hành</h2>
+    <ol>
+      <li>Trong Firefox, mở phần tùy chọn của StorePilot. Chọn <strong>Import project/folder</strong> rồi chọn thư mục dự án. Kiểm tra xem bạn đang dùng đúng dự án chưa.</li>
+      <li>Mở mục tương ứng trên <a href="https://chrome.google.com/webstore/devconsole/">trang quản lý dành cho nhà phát triển Chrome Web Store</a>. Kiểm tra tên và mã của tiện ích.</li>
+      <li>Chọn <strong>Fill descriptions</strong>. Đối chiếu danh sách ngôn ngữ đã ghép với tên tệp. Kiểm tra riêng từng ngôn ngữ chưa ghép được.</li>
+      <li>Chuyển qua lại giữa ô tiếng Anh và tiếng Đức. Kiểm tra dòng đầu, dòng cuối, các liên kết và cách ngắt đoạn. Đọc lại bản nháp đã lưu trước khi quyết định gửi xét duyệt.</li>
+    </ol>
+    <h2>Nếu thiếu một ngôn ngữ thì sao?</h2>
+    <p>Đối chiếu tên tệp với ngôn ngữ đã chọn trên trang quản lý. Ví dụ, tiếng Bồ Đào Nha dùng ở Brazil có mã <code>pt_BR</code>. Nếu đã sửa tệp sau khi nhập, hãy làm mới hoặc nhập lại thư mục. Điền mô tả và gửi bản phát hành là hai bước riêng biệt.</p>
+    <p><a href="https://github.com/molodchyk/StorePilot#project-file-reference">Ví dụ về thư mục ảnh chụp màn hình và các trường khác trên cửa hàng</a></p>
+    <aside aria-label="Liên kết tiện ích">
+      <h2>StorePilot</h2>
+      <div class="links"><a href="https://addons.mozilla.org/firefox/addon/storepilot/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=chrome-web-store-localization" aria-label="StorePilot trên Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/StorePilot">Mã nguồn</a></div>
+    </aside>
+    <p class="next-guide"><a href="../chrome-history/">Lưu lịch sử lâu hơn 90 ngày</a> · <a href="/extensions/vi/">Tất cả hướng dẫn</a></p>
+  </main>
+</body>
+</html>

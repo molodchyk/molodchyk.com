@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beschreibungen im Chrome Web Store in mehreren Sprachen ausfüllen · Oleksandr Molodchyk</title>
+  <meta name="description" content="Ordne übersetzte Beschreibungen nach Dateinamen den Sprachen im Dashboard zu und prüfe das Ergebnis vor der Veröffentlichung.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/de/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/chrome-web-store-localization/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/chrome-web-store-localization/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Beschreibungen im Chrome Web Store in mehreren Sprachen ausfüllen">
+  <meta property="og:description" content="Ordne übersetzte Beschreibungen nach Dateinamen den Sprachen im Dashboard zu und prüfe das Ergebnis vor der Veröffentlichung.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/de/chrome-web-store-localization/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Zum Inhalt</a>
+  <header class="archive-header">
+    <a href="/?lang=de">Oleksandr Molodchyk</a>
+    <nav aria-label="Navigation">
+      <a href="/extensions/de/">Alle Anleitungen</a>
+      <a href="/?lang=de#contact">Kontakt</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Sprache">
+      <a href="/extensions/chrome-web-store-localization/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/chrome-web-store-localization/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+      <a href="/extensions/uk/chrome-web-store-localization/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/chrome-web-store-localization/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Beschreibungen im Chrome Web Store in mehreren Sprachen ausfüllen</h1>
+    <p class="intro">Speichere beim Aktualisieren mehrerer Übersetzungen für jede Sprachvariante eine eigene Beschreibung. Beginne mit zwei Sprachen und prüfe die Zuordnung, bevor du die übrigen Felder ausfüllst.</p>
+    <h2>Store-Eintrag und Benutzeroberfläche trennen</h2>
+    <p>Die Ordner unter <code>_locales</code> enthalten die Oberflächentexte der Erweiterung. Für die ausführlichen Beschreibungen im Dashboard des Chrome Web Store liest StorePilot einfache Textdateien, die nach der jeweiligen Sprachvariante benannt sind.</p>
+    <pre><code>my-extension/
+  store-listing/
+    chrome-web-store/
+      listing/
+        en.txt
+        de.txt
+        pt_BR.txt</code></pre>
+    <p>Speichere die englische Beschreibung in <code>en.txt</code>, die deutsche in <code>de.txt</code> und die für brasilianisches Portugiesisch in <code>pt_BR.txt</code>. Nimm nur die Sprachen auf, die du ändern möchtest. Kontrolliere vor dem Import den ersten Satz jeder Datei.</p>
+    <h2>Zuordnung vor der Veröffentlichung prüfen</h2>
+    <ol>
+      <li>Öffne in Firefox die Optionen von StorePilot. Wähle <strong>Import project/folder</strong> und dann deinen Projektordner. Prüfe, welches Projekt aktiv ist.</li>
+      <li>Öffne im <a href="https://chrome.google.com/webstore/devconsole/">Entwickler-Dashboard des Chrome Web Store</a> den passenden Eintrag. Gleiche den Namen der Erweiterung und die ID ab.</li>
+      <li>Wähle <strong>Fill descriptions</strong>. Vergleiche die erkannten Sprachvarianten mit den Dateinamen. Prüfe jede nicht zugeordnete Sprachvariante einzeln.</li>
+      <li>Wechsle zwischen dem englischen und dem deutschen Feld. Kontrolliere die erste und letzte Zeile, die Links und die Absatzumbrüche. Sieh dir den gespeicherten Entwurf an, bevor du ihn zur Prüfung einreichst.</li>
+    </ol>
+    <h2>Was tun, wenn eine Sprache fehlt?</h2>
+    <p>Vergleiche den Dateinamen mit der im Dashboard ausgewählten Sprache. Für brasilianisches Portugiesisch gilt zum Beispiel <code>pt_BR</code>. Hast du die Dateien nach dem Import bearbeitet, aktualisiere den Ordner oder importiere ihn erneut. Das Ausfüllen der Beschreibungen und das Einreichen einer Version sind getrennte Schritte.</p>
+    <p><a href="https://github.com/molodchyk/StorePilot#project-file-reference">Ordnerbeispiele für Screenshots und weitere Felder des Store-Eintrags</a></p>
+    <aside aria-label="Links zur Erweiterung">
+      <h2>StorePilot</h2>
+      <div class="links"><a href="https://addons.mozilla.org/firefox/addon/storepilot/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=chrome-web-store-localization" aria-label="StorePilot bei Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/StorePilot">Quellcode</a></div>
+    </aside>
+    <p class="next-guide"><a href="../chrome-history/">Verlauf länger als 90 Tage behalten</a> · <a href="/extensions/de/">Alle Anleitungen</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Як зберегти історію Chrome довше ніж 90 днів · Oleksandr Molodchyk</title>
+  <meta name="description" content="Знайдіть раніше відкриту сторінку, з’ясуйте, які дані можна відновити, і створіть резервну копію до зникнення давніх записів.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/uk/chrome-history/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/chrome-history/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/chrome-history/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/chrome-history/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/chrome-history/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/chrome-history/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Як зберегти історію Chrome довше ніж 90 днів">
+  <meta property="og:description" content="Знайдіть раніше відкриту сторінку, з’ясуйте, які дані можна відновити, і створіть резервну копію до зникнення давніх записів.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/uk/chrome-history/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Перейти до вмісту</a>
+  <header class="archive-header">
+    <a href="/?lang=uk">Oleksandr Molodchyk</a>
+    <nav aria-label="Навігація">
+      <a href="/extensions/uk/">Усі інструкції</a>
+      <a href="/?lang=uk#contact">Контакти</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Мова">
+      <a href="/extensions/chrome-history/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/chrome-history/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/chrome-history/" lang="uk" hreflang="uk" aria-current="page">Українська</a>
+      <a href="/extensions/vi/chrome-history/" lang="vi" hreflang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Як зберегти історію Chrome довше ніж 90 днів</h1>
+    <p class="intro">У розділі «Історія» Chrome показує сторінки, відвідані за останні 90 днів. Якщо вам потрібна сторінка, яку ви відкривали пів року тому, спершу перевірте, чи збереглася її адреса деінде.</p>
+    <h2>Знайдіть давній запис</h2>
+    <ol>
+      <li>У Windows натисніть <kbd>Ctrl</kbd> + <kbd>H</kbd>. Шукайте за характерним словом із заголовка сторінки або за доменом сайту.</li>
+      <li>Перевірте закладки, нотатки до досліджень і попередні експорти історії. Якщо ви зберегли посилання в листі чи документі, пошукайте й там.</li>
+      <li>Якщо жодного запису не залишилося, щойно встановлене розширення не зможе відтворити втрачене відвідування.</li>
+    </ol>
+    <h2>Збережіть історію, яка ще доступна в Chrome</h2>
+    <p>BrowseVault веде окрему локальну історію у профілі браузера. Відкрийте розширення й синхронізуйте відвідування, які ще доступні в Chrome. Надалі воно може записувати нові відвідування. Після синхронізації знайдіть найдавнішу дату, щоб знати, з якого дня починається ваш архів.</p>
+    <p>Наприклад, щоб знайти сторінку зі словом «tabs» у заголовку на сайті для розробників Chrome, спробуйте такий запит у BrowseVault.</p>
+    <pre><code>site:developer.chrome.com title:tabs</code></pre>
+    <h2>Створіть копію поза профілем браузера</h2>
+    <p>Експортуйте повну <strong>резервну копію у форматі JSON</strong> і перевірте стан копіювання та кількість записів. Звіт HTML зручно читати офлайн. Для відновлення архіву використовуйте копію JSON. Зберігайте її в приватному місці, адже вона містить адреси відвіданих сторінок і час відвідувань.</p>
+    <p>Якщо вам потрібні лише джерела певного проєкту, <a href="https://chromewebstore.google.com/detail/research-replay-tab-histo/mlpocccfoionnmekbgohedmkilfidlhe">Research Replay</a> записує вкладки протягом сеансу, який ви самі розпочинаєте, і дає змогу додати нотатки перед закриттям вкладок.</p>
+    <p><a href="https://support.google.com/chrome/answer/95589?hl=uk&amp;co=GENIE.Platform%3DDesktop">Що Chrome зберігає в історії перегляду</a></p>
+    <aside aria-label="Посилання на розширення">
+      <h2>BrowseVault</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/browsevault-history-searc/imecemnmedkkkboidgmdnjjaelfcaajo" aria-label="BrowseVault у Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/BrowseVault">Вихідний код</a></div>
+    </aside>
+    <p class="next-guide"><a href="../new-tab/">Як задати власну адресу для нової вкладки</a> · <a href="/extensions/uk/">Усі інструкції</a></p>
+  </main>
+</body>
+</html>

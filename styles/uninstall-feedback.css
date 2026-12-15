@@ -2,6 +2,18 @@
 @import url("base.css?v=20261203");
 @import url("layout.css?v=20261203");
 
+#feedback-form:not([action]) {
+  display: none;
+}
+
+.feedback-contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 750;
+  color: var(--accent);
+}
+
 :root {
   --feedback-surface: #fff;
 }

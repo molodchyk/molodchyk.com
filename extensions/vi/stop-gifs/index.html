@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dừng ảnh GIF lặp lại và video tự phát trong Chrome · Oleksandr Molodchyk</title>
+  <meta name="description" content="Phân biệt ảnh động và video lặp lại, chặn đúng loại nội dung trên từng trang web và giữ lại ảnh tĩnh.">
+  <link rel="canonical" href="https://molodchyk.com/extensions/vi/stop-gifs/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/stop-gifs/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/stop-gifs/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/stop-gifs/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/stop-gifs/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/stop-gifs/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dừng ảnh GIF lặp lại và video tự phát trong Chrome">
+  <meta property="og:description" content="Phân biệt ảnh động và video lặp lại, chặn đúng loại nội dung trên từng trang web và giữ lại ảnh tĩnh.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/vi/stop-gifs/">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Chuyển đến nội dung</a>
+  <header class="archive-header">
+    <a href="/?lang=vi">Oleksandr Molodchyk</a>
+    <nav aria-label="Điều hướng">
+      <a href="/extensions/vi/">Tất cả hướng dẫn</a>
+      <a href="/?lang=vi#contact">Liên hệ</a>
+      <a href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <nav class="guide-languages" aria-label="Ngôn ngữ">
+      <a href="/extensions/stop-gifs/" lang="en" hreflang="en">English</a>
+      <a href="/extensions/de/stop-gifs/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/extensions/uk/stop-gifs/" lang="uk" hreflang="uk">Українська</a>
+      <a href="/extensions/vi/stop-gifs/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="guide">
+    <h1>Dừng ảnh GIF lặp lại và video tự phát trong Chrome</h1>
+    <p class="intro">Nếu bạn tắt tự động phát video mà hình vẫn chuyển động, đó có thể là ảnh động. Ngược lại, một số trang gọi nội dung là “GIF” nhưng thực tế lại phát một video ngắn đã tắt tiếng.</p>
+    <h2>Xác định loại nội dung đang chuyển động</h2>
+    <p>Nhấp chuột phải vào nội dung đó. Các lệnh như <strong>Tạm dừng</strong> hoặc <strong>Hiện các nút điều khiển</strong> thường cho biết đây là video. Nếu thấy các lệnh dành cho hình ảnh thì đó có thể là ảnh. Một số trang dùng trình đơn riêng, vì vậy hãy thử thay đổi từng tùy chọn rồi tải lại trang để kiểm tra.</p>
+    <h2>Chỉ thay đổi trang web gây phiền cho bạn</h2>
+    <p>Mở cửa sổ MotionBlock ngay trên trang đó. Trong <strong>Site media controls</strong>, chọn <strong>Block here</strong> cho loại nội dung vừa xác định. Giữ các mục còn lại ở <strong>Use global</strong> trong lúc thử.</p>
+    <ol>
+      <li>Với ảnh động, hãy thử <strong>GIFs</strong> trước. Với ảnh WebP hoặc PNG động, thử <strong>Animated images</strong>.</li>
+      <li>Nếu nội dung lặp lại giống video, thử <strong>GIFV</strong> hoặc <strong>Autoplay</strong>. Kiểm tra xem bạn vẫn có thể nhấn Phát để xem một video bình thường hay không.</li>
+      <li>Nếu trang hoạt động không đúng, chọn <strong>Allow this tab temporarily</strong> để so sánh. Khi kiểm tra xong, chọn <strong>Resume blocking</strong>.</li>
+    </ol>
+    <p>Hãy để <strong>WebP</strong> ở trạng thái tắt trong cửa sổ tiện ích nếu bạn muốn xem ảnh WebP thông thường. Tệp có đuôi <code>.webp</code> cũng có thể là ảnh tĩnh.</p>
+    <h2>Chỉ cần chặn trên Discord?</h2>
+    <p>Để giảm hiệu ứng giao diện, hãy thử <a href="https://support.discord.com/hc/en-us/articles/360040613412-Reduced-Motion-Setting">tùy chọn giảm chuyển động</a> của Discord. Để ẩn ảnh GIF người khác gửi trong cuộc trò chuyện, dùng <a href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb">Discord GIF Blocker cho Chrome</a> trên trang web Discord. Tiện ích vẫn giữ bộ chọn GIF và không ảnh hưởng đến ứng dụng trên máy tính.</p>
+    <aside aria-label="Liên kết tiện ích">
+      <h2>MotionBlock</h2>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-label="MotionBlock trên Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/MotionBlock">Mã nguồn</a></div>
+    </aside>
+    <p class="next-guide"><a href="../mute-on-lock/">Tắt tiếng trình duyệt khi khóa Windows</a> · <a href="/extensions/vi/">Tất cả hướng dẫn</a></p>
+  </main>
+</body>
+</html>

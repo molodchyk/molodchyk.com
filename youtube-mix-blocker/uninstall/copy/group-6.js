@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_6 = {
   "th": {
     "pageTitle": "ความคิดเห็นเกี่ยวกับ YouTube Mix Blocker",
     "metaDescription": "ความคิดเห็นแบบไม่บังคับหลังจากถอนการติดตั้ง YouTube Mix Blocker",
-    "brandHomeLabel": "หน้าแรกของ Oleksandr Molodchyk",
+    "brandHomeLabel": "หน้าแรกของ OM Oleksandr Molodchyk",
     "navLabel": "การนำทางหลัก",
     "navProjects": "โปรเจกต์",
     "navNow": "ตอนนี้",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_6 = {
   "uk": {
     "pageTitle": "Відгук про YouTube Mix Blocker",
     "metaDescription": "Необов'язковий відгук після видалення YouTube Mix Blocker.",
-    "brandHomeLabel": "Головна сторінка Oleksandr Molodchyk",
+    "brandHomeLabel": "Головна сторінка OM Oleksandr Molodchyk",
     "navLabel": "Основна навігація",
     "navProjects": "Проєкти",
     "navNow": "Зараз",

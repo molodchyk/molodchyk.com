@@ -28,7 +28,15 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261215">
+  <link rel="stylesheet" href="styles/tokens.css?v=20261203">
+  <link rel="stylesheet" href="styles/base.css?v=20261203">
+  <link rel="stylesheet" href="styles/layout.css?v=20261203">
+  <link rel="stylesheet" href="pages/home/home.css?v=20261215">
+  <link rel="stylesheet" href="pages/home/focus.css?v=20261203">
+  <link rel="stylesheet" href="pages/home/responsive.css?v=20261215">
+  <link rel="modulepreload" href="pages/home/index.js?v=20261215">
+  <link rel="modulepreload" href="pages/home/copy.js?v=20261215">
+  <script type="module" src="site.js?v=20261215"></script>
 </head>
 <body>
   <a class="skip-link" href="#top" data-i18n="skipLink">Skip to content</a>
@@ -60,10 +68,10 @@
           </button>
         </div>
         <div class="language-switcher" role="group" aria-label="Language" data-i18n-label="languageLabel">
-          <button type="button" data-language="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
-          <button type="button" data-language="de" aria-pressed="false" lang="de" aria-label="Deutsch">DE</button>
-          <button type="button" data-language="uk" aria-pressed="false" lang="uk" aria-label="Українська">УКР</button>
-          <button type="button" data-language="vi" aria-pressed="false" lang="vi" aria-label="Tiếng Việt">VI</button>
+          <button type="button" data-language="en" aria-pressed="true" lang="en" aria-label="EN · English">EN</button>
+          <button type="button" data-language="de" aria-pressed="false" lang="de" aria-label="DE · Deutsch">DE</button>
+          <button type="button" data-language="uk" aria-pressed="false" lang="uk" aria-label="УКР · Українська">УКР</button>
+          <button type="button" data-language="vi" aria-pressed="false" lang="vi" aria-label="VI · Tiếng Việt">VI</button>
         </div>
       </div>
     </div>
@@ -243,6 +251,5 @@
     <span>&copy; <span id="year">2023–2026</span> Oleksandr Molodchyk</span>
     <a class="outbound" href="https://github.com/molodchyk/molodchyk.com" data-i18n="footerSource">Site source</a>
   </footer>
-  <script type="module" src="site.js?v=20261215"></script>
 </body>
 </html>

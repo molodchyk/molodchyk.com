@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_4 = {
   "vi": {
     "pageTitle": "Phản hồi về YouTube Mix Blocker",
     "metaDescription": "Phản hồi tùy chọn sau khi gỡ cài đặt YouTube Mix Blocker.",
-    "brandHomeLabel": "Trang chủ Oleksandr Molodchyk",
+    "brandHomeLabel": "Trang chủ OM Oleksandr Molodchyk",
     "navLabel": "Điều hướng chính",
     "navProjects": "Dự án",
     "navNow": "Hiện tại",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_4 = {
   "zh_TW": {
     "pageTitle": "YouTube Mix Blocker 意見回饋",
     "metaDescription": "解除安裝 YouTube Mix Blocker 後的選填回饋。",
-    "brandHomeLabel": "Oleksandr Molodchyk 首頁",
+    "brandHomeLabel": "OM Oleksandr Molodchyk 首頁",
     "navLabel": "主要導覽",
     "navProjects": "專案",
     "navNow": "近況",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_4 = {
   "zh_CN": {
     "pageTitle": "YouTube Mix Blocker 反馈",
     "metaDescription": "卸载 YouTube Mix Blocker 后的可选反馈。",
-    "brandHomeLabel": "Oleksandr Molodchyk 主页",
+    "brandHomeLabel": "OM Oleksandr Molodchyk 主页",
     "navLabel": "主导航",
     "navProjects": "项目",
     "navNow": "近况",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_4 = {
   "fil": {
     "pageTitle": "Feedback para sa YouTube Mix Blocker",
     "metaDescription": "Opsyonal na feedback pagkatapos i-uninstall ang YouTube Mix Blocker.",
-    "brandHomeLabel": "Home ni Oleksandr Molodchyk",
+    "brandHomeLabel": "Home ni OM Oleksandr Molodchyk",
     "navLabel": "Pangunahing nabigasyon",
     "navProjects": "Mga proyekto",
     "navNow": "Ngayon",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_4 = {
   "hi": {
     "pageTitle": "YouTube Mix Blocker प्रतिक्रिया",
     "metaDescription": "YouTube Mix Blocker हटाने के बाद वैकल्पिक प्रतिक्रिया।",
-    "brandHomeLabel": "Oleksandr Molodchyk होम",
+    "brandHomeLabel": "OM Oleksandr Molodchyk होम",
     "navLabel": "मुख्य नेविगेशन",
     "navProjects": "प्रोजेक्ट",
     "navNow": "अभी",

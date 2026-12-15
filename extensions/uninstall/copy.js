@@ -1,4 +1,7 @@
-import { BASE_COPY, LOCALE_COPY } from '../../motionblock/uninstall/copy/index.js?v=20260704-1';
+import { BASE_COPY } from '../../motionblock/uninstall/copy/base.js';
+import { catalog } from '../../motionblock/uninstall/translations.js';
+
+export const loadFeedbackLocale = catalog.load;
 
 const SHARED_FORM_COPY = {
   en: {
@@ -24,6 +27,6 @@ const SHARED_FORM_COPY = {
 };
 
 export function getFeedbackCopy(locale, productName) {
-  const copy = { ...BASE_COPY, ...LOCALE_COPY[locale], ...(SHARED_FORM_COPY[locale] ?? SHARED_FORM_COPY.en) };
+  const copy = { ...BASE_COPY, ...catalog.copy[locale], ...(SHARED_FORM_COPY[locale] ?? SHARED_FORM_COPY.en) };
   return { ...copy, intro: copy.intro.replaceAll('MotionBlock', () => productName) };
 }

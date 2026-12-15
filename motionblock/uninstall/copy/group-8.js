@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "fa": {
  "pageTitle": "MotionBlock بازخورد",
  "metaDescription": "بازخورد حذف نصب اختیاری برای MotionBlock.",
- "brandHomeLabel": "خانه Oleksandr Molodchyk",
+ "brandHomeLabel": "خانه OM Oleksandr Molodchyk",
  "navLabel": "ناوبری اصلی",
  "navProjects": "پروژه‌ها",
  "navNow": "اکنون",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "hu": {
  "pageTitle": "MotionBlock Visszajelzés",
  "metaDescription": "Opcionális eltávolítási visszacsatolás MotionBlock számára.",
- "brandHomeLabel": "Oleksandr Molodchyk kezdőlapja",
+ "brandHomeLabel": "OM Oleksandr Molodchyk kezdőlapja",
  "navLabel": "Fő navigáció",
  "navProjects": "Projektek",
  "navNow": "Most",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "hy": {
  "pageTitle": "MotionBlock հետադարձ կապ",
  "metaDescription": "Ընտրովի ապատեղադրման հետադարձ կապ MotionBlock-ի համար:",
- "brandHomeLabel": "Oleksandr Molodchyk-ի գլխավոր էջ",
+ "brandHomeLabel": "OM Oleksandr Molodchyk-ի գլխավոր էջ",
  "navLabel": "Հիմնական նավարկում",
  "navProjects": "Նախագծեր",
  "navNow": "Հիմա",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "zh_TW": {
  "pageTitle": "MotionBlock 回饋",
  "metaDescription": "MotionBlock 可選擇卸載回饋。",
- "brandHomeLabel": "Oleksandr Molodchyk 首頁",
+ "brandHomeLabel": "OM Oleksandr Molodchyk 首頁",
  "navLabel": "主要導覽",
  "navProjects": "專案",
  "navNow": "近況",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "fr": {
  "pageTitle": "MotionBlock Retour d’information",
  "metaDescription": "Retour optionnel sur la désinstallation pour MotionBlock.",
- "brandHomeLabel": "Accueil d'Oleksandr Molodchyk",
+ "brandHomeLabel": "Accueil d'OM Oleksandr Molodchyk",
  "navLabel": "Navigation principale",
  "navProjects": "Projets",
  "navNow": "Maintenant",
@@ -162,7 +162,7 @@ export const LOCALE_COPY_GROUP_8 = {
  "bg": {
  "pageTitle": "MotionBlock Обратна връзка",
  "metaDescription": "Опционална обратна връзка за премахване на MotionBlock.",
- "brandHomeLabel": "Начална страница на Oleksandr Molodchyk",
+ "brandHomeLabel": "Начална страница на OM Oleksandr Molodchyk",
  "navLabel": "Основна навигация",
  "navProjects": "Проекти",
  "navNow": "Сега",

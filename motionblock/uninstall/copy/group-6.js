@@ -2,7 +2,7 @@ export const LOCALE_COPY_GROUP_6 = {
  "hi": {
  "pageTitle": "MotionBlock प्रतिक्रिया",
  "metaDescription": "MotionBlock के लिए वैकल्पिक अनइंस्टॉल फीडबैक",
- "brandHomeLabel": "Oleksandr Molodchyk होम",
+ "brandHomeLabel": "OM Oleksandr Molodchyk होम",
  "navLabel": "मुख्य नेविगेशन",
  "navProjects": "प्रोजेक्ट",
  "navNow": "अभी",
@@ -34,7 +34,7 @@ export const LOCALE_COPY_GROUP_6 = {
  "fil": {
  "pageTitle": "MotionBlock Feedback",
  "metaDescription": "Opsyonal na feedback sa pag-uninstall para sa MotionBlock.",
- "brandHomeLabel": "Home ni Oleksandr Molodchyk",
+ "brandHomeLabel": "Home ni OM Oleksandr Molodchyk",
  "navLabel": "Pangunahing nabigasyon",
  "navProjects": "Mga proyekto",
  "navNow": "Ngayon",
@@ -66,7 +66,7 @@ export const LOCALE_COPY_GROUP_6 = {
  "no": {
  "pageTitle": "MotionBlock Tilbakemelding",
  "metaDescription": "Valgfri avinstalleringstilbakemelding for MotionBlock.",
- "brandHomeLabel": "Oleksandr Molodchyk startside",
+ "brandHomeLabel": "OM Oleksandr Molodchyk startside",
  "navLabel": "Hovednavigasjon",
  "navProjects": "Prosjekter",
  "navNow": "Nå",
@@ -98,7 +98,7 @@ export const LOCALE_COPY_GROUP_6 = {
  "he": {
  "pageTitle": "MotionBlock משוב",
  "metaDescription": "משוב אופציונלי להסרת MotionBlock.",
- "brandHomeLabel": "דף הבית של Oleksandr Molodchyk",
+ "brandHomeLabel": "דף הבית של OM Oleksandr Molodchyk",
  "navLabel": "ניווט ראשי",
  "navProjects": "פרויקטים",
  "navNow": "עכשיו",
@@ -130,7 +130,7 @@ export const LOCALE_COPY_GROUP_6 = {
  "ja": {
  "pageTitle": "MotionBlock フィードバック",
  "metaDescription": "オプションでアンインストールフィードバック MotionBlock。",
- "brandHomeLabel": "Oleksandr Molodchyk ホーム",
+ "brandHomeLabel": "OM Oleksandr Molodchyk ホーム",
  "navLabel": "メインナビゲーション",
  "navProjects": "プロジェクト",
  "navNow": "現在",
@@ -162,7 +162,7 @@ export const LOCALE_COPY_GROUP_6 = {
  "hr": {
  "pageTitle": "MotionBlock Povratne informacije",
  "metaDescription": "Opcionalna povratna informacija o deinstalaciji za MotionBlock.",
- "brandHomeLabel": "Početna stranica Oleksandra Molodchyka",
+ "brandHomeLabel": "OM Oleksandr Molodchyk · Početna stranica",
  "navLabel": "Glavna navigacija",
  "navProjects": "Projekti",
  "navNow": "Sada",
@@ -194,7 +194,7 @@ export const LOCALE_COPY_GROUP_6 = {
  "mr": {
  "pageTitle": "MotionBlock अभिप्राय",
  "metaDescription": "MotionBlock साठी पर्यायी अनइन्स्टॉल फीडबॅक.",
- "brandHomeLabel": "Oleksandr Molodchyk मुख्यपृष्ठ",
+ "brandHomeLabel": "OM Oleksandr Molodchyk मुख्यपृष्ठ",
  "navLabel": "मुख्य नेव्हिगेशन",
  "navProjects": "प्रकल्प",
  "navNow": "आता",

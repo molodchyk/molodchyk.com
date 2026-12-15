@@ -1,10 +1,8 @@
-import { fetchGithubRepos } from './githubApi.js?v=20261203';
-import { createRepoRow } from './repoCard.js?v=20261203';
-
 export function initializeGithubRepos(getCopy) {
   const grid = document.getElementById('repoGrid');
   const caption = document.getElementById('repo-caption');
   let repos = [];
+  let createRepoRow;
 
   function render() {
     if (!repos.length || grid.contains(document.activeElement)) {
@@ -22,6 +20,12 @@ export function initializeGithubRepos(getCopy) {
 
   async function load() {
     try {
+      // Keep optional activity code off the initial language, contact and timer path.
+      const [{ fetchGithubRepos }, view] = await Promise.all([
+        import('./githubApi.js?v=20261203'),
+        import('./repoCard.js?v=20261203')
+      ]);
+      createRepoRow = view.createRepoRow;
       repos = await fetchGithubRepos();
     } catch {
       return;
