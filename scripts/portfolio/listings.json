@@ -1,0 +1,61 @@
+{
+  "browsevault": {
+    "chrome": "browsevault-history-searc/imecemnmedkkkboidgmdnjjaelfcaajo",
+    "firefox": "browsevault"
+  },
+  "defense-against-distractions": {
+    "chrome": "defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo",
+    "firefox": "defense-against-distractions"
+  },
+  "discord-gif-blocker": {
+    "chrome": "discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb",
+    "firefox": "discord-gif-blocker"
+  },
+  "discord-search-blocker": {
+    "chrome": "discord-search-blocker/nkmoecimnipoeijdcbohpebjpofmhegb",
+    "firefox": "discord-search-blocker"
+  },
+  "element-evidence": {
+    "chrome": "element-evidence-copy-dom/apfhomkgobbbiflimeeagaecempkgbmf",
+    "firefox": "element-evidence"
+  },
+  "forvo-helper": {
+    "chrome": "forvo-helper/ilodmdikhcoohlpmdkkkfjjjickipobh",
+    "firefox": "forvo-helper"
+  },
+  "hide-youtube-channels": {
+    "chrome": "hide-channels-for-youtube/gmpckmpdnnelimnhglmndapamkedldoh"
+  },
+  "lockscreen-audio-guard": {
+    "chrome": "lockscreen-audio-guard/dfgpmhdddoegjgemiinjkicjjiaeojgk",
+    "firefox": "disable-audio-on-lock"
+  },
+  "motionblock": {
+    "chrome": "motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng",
+    "firefox": "motionblock"
+  },
+  "new-tab-custom-url": {
+    "chrome": "new-tab-custom-url/agdlledcbbecekajeeapdaklfkpbpbli",
+    "firefox": "new-tab-website-shortcut"
+  },
+  "play-one-short": {
+    "chrome": "play-one-short-for-youtub/gmdkiolnoamdmcnpnpmhlkjobafleghp"
+  },
+  "research-replay": {
+    "chrome": "research-replay-tab-histo/mlpocccfoionnmekbgohedmkilfidlhe",
+    "firefox": "research-replay"
+  },
+  "search-panel-controls": {
+    "chrome": "hide-ai-panels-for-google/bkkhmmjpmgbpeccenfmhjgolcccmcbjj"
+  },
+  "storepilot": {
+    "firefox": "storepilot"
+  },
+  "tab-group-history": {
+    "chrome": "tab-group-history-restore/fdgbofinboojdaiebfpmaabcmagfgeld"
+  },
+  "youtube-mix-blocker": {
+    "chrome": "youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga",
+    "firefox": "youtube-mix-blocker"
+  }
+}

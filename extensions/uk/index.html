@@ -5,144 +5,215 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Розширення для браузера та інструкції · Oleksandr Molodchyk</title>
   <meta name="description" content="Розширення Олександра Молодчика для Chrome і Firefox допомагають керувати автовідтворенням, фільтрувати сторінки, зберігати історію перегляду, досліджувати теми й публікувати розширення.">
+  <meta name="theme-color" content="#f8f7f3" id="theme-color-meta">
   <link rel="canonical" href="https://molodchyk.com/extensions/uk/">
   <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/">
   <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/">
   <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/">
   <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/">
   <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/">
-  <link rel="icon" type="image/png" href="/assets/site-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Розширення для браузера та інструкції">
+  <meta property="og:title" content="Розширення для браузера та інструкції · Oleksandr Molodchyk">
   <meta property="og:description" content="Розширення Олександра Молодчика для Chrome і Firefox допомагають керувати автовідтворенням, фільтрувати сторінки, зберігати історію перегляду, досліджувати теми й публікувати розширення.">
   <meta property="og:url" content="https://molodchyk.com/extensions/uk/">
-  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/scripts/app/start.js?v=20261226"></script>
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261203">
+  <link rel="stylesheet" href="/styles/base.css?v=20261203">
+  <link rel="stylesheet" href="/styles/article.css?v=20261226">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261226">
+  <link rel="stylesheet" href="/styles/controls.css?v=20261226">
+  <script type="module" src="/scripts/app/controls.js?v=20261226"></script>
+  <link rel="stylesheet" href="/extensions/directory.css?v=20261226">
+  <script type="module" src="/extensions/directory.js?v=20261226"></script>
 </head>
-<body>
+<body class="directory">
   <a class="skip-link" href="#guide">Перейти до вмісту</a>
-  <header class="archive-header">
-    <a href="/?lang=uk">Oleksandr Molodchyk</a>
-    <nav aria-label="Навігація">
-      <a href="/?lang=uk#projects">Проєкти</a>
-      <a href="/?lang=uk#contact">Контакти</a>
-      <a href="https://github.com/molodchyk">GitHub</a>
+  <header class="archive-header portfolio-bar">
+    <a class="brand" href="/uk/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+    <nav class="guide-nav" aria-label="Головна навігація">
+      <a href="/uk/#projects">Проєкти</a>
+      <a href="/uk/#contact">Контакт</a>
+      <a class="outbound" href="https://github.com/molodchyk">GitHub</a>
     </nav>
-    <nav class="guide-languages" aria-label="Мова">
-      <a href="/extensions/" lang="en" hreflang="en">English</a>
-      <a href="/extensions/de/" lang="de" hreflang="de">Deutsch</a>
-      <a href="/extensions/uk/" lang="uk" hreflang="uk" aria-current="page">Українська</a>
-      <a href="/extensions/vi/" lang="vi" hreflang="vi">Tiếng Việt</a>
-    </nav>
+    <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Вигляд" title="Вигляд"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Вигляд">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>Системна</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Світла</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Темна</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Мова · </span><span lang="uk">Українська</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Мова">
+          <a href="/extensions/" lang="en" hreflang="en">English</a>
+          <a href="/extensions/de/" lang="de" hreflang="de">Deutsch</a>
+          <a href="/extensions/uk/" lang="uk" hreflang="uk" aria-current="page">Українська</a>
+          <a href="/extensions/vi/" lang="vi" hreflang="vi">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
   </header>
   <main id="guide">
     <h1>Розширення для браузера та інструкції</h1>
     <p class="intro">Слухайте окрему пісню без міксу, зупиняйте зациклені GIF-анімації або довше зберігайте історію перегляду. Посилання для Chrome і Firefox ведуть до офіційних магазинів.</p>
+    <div class="finder" role="search" hidden>
+      <label><svg class="symbol icon-search" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" autocomplete="off" placeholder="Пошук розширень" aria-label="Пошук розширень"></label>
+      <div role="group" aria-label="Браузер" class="browsers">
+        <button type="button" aria-pressed="true" data-browser="all">Усі</button>
+        <button type="button" aria-pressed="false" data-browser="chrome">Chrome</button>
+        <button type="button" aria-pressed="false" data-browser="firefox">Firefox</button>
+      </div>
+      <div class="finder-status">
+        <span role="status" data-many="розширень" data-one="розширення" data-empty="Нічого не знайдено. Спробуйте інше слово чи браузер."></span>
+        <button type="button" hidden data-clear>Скинути фільтри</button>
+      </div>
+    </div>
     <h2>Відтворення та зосередженість</h2>
     <ul class="tools">
-      <li>
-        <img src="/youtube-mix-blocker/uninstall/assets/icon-128.png" width="48" height="48" alt="">
+      <li data-product="youtube-mix-blocker" data-stores="chrome firefox">
+        <img src="/youtube-mix-blocker/uninstall/assets/icon-128.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="youtube-mix/">YouTube Mix Blocker</a></h3>
+          <h3><a href="youtube-mix/" lang="en">YouTube Mix Blocker</a></h3>
           <p>Слухайте пісню окремо й залишайте її в результатах пошуку.</p>
-          <div class="links"><a href="youtube-mix/" aria-label="Інструкція до YouTube Mix Blocker">Інструкція</a> <a href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-label="YouTube Mix Blocker у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="YouTube Mix Blocker у Firefox Add-ons">Firefox</a></div>
+          <div class="links"><a href="youtube-mix/" aria-label="Інструкція · YouTube Mix Blocker">Інструкція</a> <a href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-label="YouTube Mix Blocker у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="YouTube Mix Blocker у Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/motionblock/uninstall/assets/icon-128.png" width="48" height="48" alt="">
+      <li data-product="motionblock" data-stores="chrome firefox">
+        <img src="/motionblock/uninstall/assets/icon-128.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="stop-gifs/">MotionBlock</a></h3>
+          <h3><a href="stop-gifs/" lang="en">MotionBlock</a></h3>
           <p>Блокуйте зациклену анімацію та відеопрев’ю на вибраних сайтах.</p>
-          <div class="links"><a href="stop-gifs/" aria-label="Інструкція до MotionBlock">Інструкція</a> <a href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-label="MotionBlock у Chrome Web Store">Chrome</a></div>
+          <div class="links"><a href="stop-gifs/" aria-label="Інструкція · MotionBlock">Інструкція</a> <a href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-label="MotionBlock у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/motionblock/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="MotionBlock у Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/discord-gif-blocker.png" width="48" height="48" alt="">
+      <li data-product="hide-youtube-channels" data-stores="chrome">
+        <img src="/assets/extension-icons/hide-youtube-channels.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="https://github.com/molodchyk/DiscordGIFBlocker">Discord GIF Blocker</a></h3>
-          <p>Приховуйте GIF-анімації, які інші надсилають у вебверсії Discord.</p>
-          <div class="links"><a href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb" aria-label="Discord GIF Blocker у Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/DiscordGIFBlocker" aria-label="Код розширення Discord GIF Blocker">Код</a></div>
+          <h3><a href="https://github.com/molodchyk/HideYouTubeChannels" lang="en">Hide Channels for YouTube</a></h3>
+          <p>Приховуйте відео або лише їхні обкладинки з вибраних каналів YouTube на комп’ютері.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/hide-channels-for-youtube/gmpckmpdnnelimnhglmndapamkedldoh" aria-label="Hide Channels for YouTube у Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/HideYouTubeChannels" aria-label="Код · Hide Channels for YouTube">Код</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/discord-search-blocker.png" width="48" height="48" alt="">
+      <li data-product="play-one-short" data-stores="chrome">
+        <img src="/assets/extension-icons/play-one-short.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="https://github.com/molodchyk/DiscordSearchBlocker">Discord Search Blocker</a></h3>
-          <p>Приховуйте поле пошуку в каналі на discord.com.</p>
-          <div class="links"><a href="https://chromewebstore.google.com/detail/discord-search-blocker/nkmoecimnipoeijdcbohpebjpofmhegb" aria-label="Discord Search Blocker у Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/DiscordSearchBlocker" aria-label="Код розширення Discord Search Blocker">Код</a></div>
+          <h3><a href="https://github.com/molodchyk/PlayOneShort" lang="en">Play One Short for YouTube</a></h3>
+          <p>Переглядайте одне коротке відео, змінюйте швидкість і самі вирішуйте, коли повторити.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/play-one-short-for-youtub/gmdkiolnoamdmcnpnpmhlkjobafleghp" aria-label="Play One Short for YouTube у Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/PlayOneShort" aria-label="Код · Play One Short for YouTube">Код</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/defense-against-distractions.png" width="48" height="48" alt="">
+      <li data-product="search-panel-controls" data-stores="chrome">
+        <img src="/assets/extension-icons/search-panel-controls.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="block-page-keywords/">Defense Against Distractions</a></h3>
+          <h3><a href="https://github.com/molodchyk/SearchPanelControls" lang="en">Hide AI Panels for Google Search</a></h3>
+          <p>Згортайте огляди ШІ в Пошуку Google та відкривайте їх за потреби.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/hide-ai-panels-for-google/bkkhmmjpmgbpeccenfmhjgolcccmcbjj" aria-label="Hide AI Panels for Google Search у Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/SearchPanelControls" aria-label="Код · Hide AI Panels for Google Search">Код</a></div>
+        </div>
+      </li>
+      <li data-product="defense-against-distractions" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/defense-against-distractions.png" width="48" height="48" alt="" loading="lazy">
+        <div>
+          <h3><a href="block-page-keywords/" lang="en">Defense Against Distractions</a></h3>
           <p>Фільтруйте теми за текстом сторінки за розкладом або під час сеансу зосередженої роботи.</p>
-          <div class="links"><a href="block-page-keywords/" aria-label="Інструкція до Defense Against Distractions">Інструкція</a> <a href="https://chromewebstore.google.com/detail/defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo" aria-label="Defense Against Distractions у Chrome Web Store">Chrome</a></div>
+          <div class="links"><a href="block-page-keywords/" aria-label="Інструкція · Defense Against Distractions">Інструкція</a> <a href="https://chromewebstore.google.com/detail/defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo" aria-label="Defense Against Distractions у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/defense-against-distractions/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Defense Against Distractions у Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/lockscreen-audio-guard.png" width="48" height="48" alt="">
+      <li data-product="discord-gif-blocker" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/discord-gif-blocker.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="mute-on-lock/">Lockscreen Audio Guard</a></h3>
+          <h3><a href="https://github.com/molodchyk/DiscordGIFBlocker" lang="en">Discord GIF Blocker</a></h3>
+          <p>Приховуйте GIF-анімації, які інші надсилають у вебверсії Discord.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb" aria-label="Discord GIF Blocker у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/discord-gif-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Discord GIF Blocker у Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/DiscordGIFBlocker" aria-label="Код · Discord GIF Blocker">Код</a></div>
+        </div>
+      </li>
+      <li data-product="discord-search-blocker" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/discord-search-blocker.png" width="48" height="48" alt="" loading="lazy">
+        <div>
+          <h3><a href="https://github.com/molodchyk/DiscordSearchBlocker" lang="en">Discord Search Blocker</a></h3>
+          <p>Приховуйте поле пошуку в каналі на discord.com.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/discord-search-blocker/nkmoecimnipoeijdcbohpebjpofmhegb" aria-label="Discord Search Blocker у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/discord-search-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Discord Search Blocker у Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/DiscordSearchBlocker" aria-label="Код · Discord Search Blocker">Код</a></div>
+        </div>
+      </li>
+      <li data-product="lockscreen-audio-guard" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/lockscreen-audio-guard.png" width="48" height="48" alt="" loading="lazy">
+        <div>
+          <h3><a href="mute-on-lock/" lang="en">Lockscreen Audio Guard</a></h3>
           <p>Вимикайте звук у вкладках, коли Windows заблоковано. Для Firefox потрібна допоміжна програма для Windows.</p>
-          <div class="links"><a href="mute-on-lock/" aria-label="Інструкція до Lockscreen Audio Guard">Інструкція</a> <a href="https://chromewebstore.google.com/detail/lockscreen-audio-guard/dfgpmhdddoegjgemiinjkicjjiaeojgk" aria-label="Lockscreen Audio Guard у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/disable-audio-on-lock/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Lockscreen Audio Guard у Firefox Add-ons">Firefox</a></div>
+          <div class="links"><a href="mute-on-lock/" aria-label="Інструкція · Lockscreen Audio Guard">Інструкція</a> <a href="https://chromewebstore.google.com/detail/lockscreen-audio-guard/dfgpmhdddoegjgemiinjkicjjiaeojgk" aria-label="Lockscreen Audio Guard у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/disable-audio-on-lock/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Lockscreen Audio Guard у Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
     </ul>
     <h2>Історія, вкладки та дослідження</h2>
     <ul class="tools">
-      <li>
-        <img src="/assets/extension-icons/browsevault.png" width="48" height="48" alt="">
+      <li data-product="tab-group-history" data-stores="chrome">
+        <img src="/assets/extension-icons/tab-group-history.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="chrome-history/">BrowseVault</a></h3>
+          <h3><a href="https://github.com/molodchyk/TabGroupHistory" lang="en">Tab Group History &amp; Restore</a></h3>
+          <p>Зберігайте версії групи вкладок і відновлюйте лише ті вкладки, яких бракує.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/tab-group-history-restore/fdgbofinboojdaiebfpmaabcmagfgeld" aria-label="Tab Group History &amp; Restore у Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/TabGroupHistory" aria-label="Код · Tab Group History &amp; Restore">Код</a></div>
+        </div>
+      </li>
+      <li data-product="browsevault" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/browsevault.png" width="48" height="48" alt="" loading="lazy">
+        <div>
+          <h3><a href="chrome-history/" lang="en">BrowseVault</a></h3>
           <p>Знаходьте давні відвідування й зберігайте локальну копію історії, доки записи ще доступні.</p>
-          <div class="links"><a href="chrome-history/" aria-label="Інструкція до BrowseVault">Інструкція</a> <a href="https://chromewebstore.google.com/detail/browsevault-history-searc/imecemnmedkkkboidgmdnjjaelfcaajo" aria-label="BrowseVault у Chrome Web Store">Chrome</a></div>
+          <div class="links"><a href="chrome-history/" aria-label="Інструкція · BrowseVault">Інструкція</a> <a href="https://chromewebstore.google.com/detail/browsevault-history-searc/imecemnmedkkkboidgmdnjjaelfcaajo" aria-label="BrowseVault у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/browsevault/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="BrowseVault у Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/new-tab-custom-url.png" width="48" height="48" alt="">
+      <li data-product="new-tab-custom-url" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/new-tab-custom-url.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="new-tab/">New Tab: Custom URL</a></h3>
+          <h3><a href="new-tab/" lang="en">New Tab: Custom URL</a></h3>
           <p>Відкривайте вибраний сайт або порожню сторінку в кожній новій вкладці.</p>
-          <div class="links"><a href="new-tab/" aria-label="Інструкція до New Tab: Custom URL">Інструкція</a> <a href="https://chromewebstore.google.com/detail/new-tab-custom-url/agdlledcbbecekajeeapdaklfkpbpbli" aria-label="New Tab: Custom URL у Chrome Web Store">Chrome</a></div>
+          <div class="links"><a href="new-tab/" aria-label="Інструкція · New Tab: Custom URL">Інструкція</a> <a href="https://chromewebstore.google.com/detail/new-tab-custom-url/agdlledcbbecekajeeapdaklfkpbpbli" aria-label="New Tab: Custom URL у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/new-tab-website-shortcut/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="New Tab: Custom URL у Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/research-replay.png" width="48" height="48" alt="">
+      <li data-product="research-replay" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/research-replay.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="https://github.com/molodchyk/research-replay">Research Replay</a></h3>
+          <h3><a href="https://github.com/molodchyk/research-replay" lang="en">Research Replay</a></h3>
           <p>Зберігайте вкладки, джерела й рішення під час сеансу дослідження, який ви самі розпочали.</p>
-          <div class="links"><a href="https://chromewebstore.google.com/detail/research-replay-tab-histo/mlpocccfoionnmekbgohedmkilfidlhe" aria-label="Research Replay у Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/research-replay" aria-label="Код розширення Research Replay">Код</a></div>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/research-replay-tab-histo/mlpocccfoionnmekbgohedmkilfidlhe" aria-label="Research Replay у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/research-replay/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Research Replay у Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/research-replay" aria-label="Код · Research Replay">Код</a></div>
         </div>
       </li>
     </ul>
     <h2>Публікація, розробка та мова</h2>
     <ul class="tools">
-      <li>
-        <img src="/assets/extension-icons/storepilot.png" width="48" height="48" alt="">
+      <li data-product="storepilot" data-stores="firefox">
+        <img src="/assets/extension-icons/storepilot.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="chrome-web-store-localization/">StorePilot</a></h3>
+          <h3><a href="chrome-web-store-localization/" lang="en">StorePilot</a></h3>
           <p>Завантажуйте описи та знімки екрана з локальних файлів у Chrome Web Store через Firefox.</p>
-          <div class="links"><a href="chrome-web-store-localization/" aria-label="Інструкція до StorePilot">Інструкція</a> <a href="https://addons.mozilla.org/firefox/addon/storepilot/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="StorePilot у Firefox Add-ons">Firefox</a></div>
+          <div class="links"><a href="chrome-web-store-localization/" aria-label="Інструкція · StorePilot">Інструкція</a> <a href="https://addons.mozilla.org/firefox/addon/storepilot/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="StorePilot у Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/element-evidence.png" width="48" height="48" alt="">
+      <li data-product="element-evidence" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/element-evidence.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="https://github.com/molodchyk/element-evidence">Element Evidence</a></h3>
+          <h3><a href="https://github.com/molodchyk/element-evidence" lang="en">Element Evidence</a></h3>
           <p>Копіюйте вибраний у DevTools елемент разом із його HTML та локаторами у форматі JSON.</p>
-          <div class="links"><a href="https://chromewebstore.google.com/detail/element-evidence-copy-dom/apfhomkgobbbiflimeeagaecempkgbmf" aria-label="Element Evidence у Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/element-evidence" aria-label="Код розширення Element Evidence">Код</a></div>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/element-evidence-copy-dom/apfhomkgobbbiflimeeagaecempkgbmf" aria-label="Element Evidence у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/element-evidence/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Element Evidence у Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/element-evidence" aria-label="Код · Element Evidence">Код</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/forvo-helper.png" width="48" height="48" alt="">
+      <li data-product="forvo-helper" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/forvo-helper.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="https://github.com/molodchyk/forvo-helper">Forvo Helper</a></h3>
+          <h3><a href="https://github.com/molodchyk/forvo-helper" lang="en">Forvo Helper</a></h3>
           <p>Запускайте аудіозапис на Forvo з клавіатури й перевіряйте наголос в українських словах.</p>
-          <div class="links"><a href="https://chromewebstore.google.com/detail/forvo-helper/ilodmdikhcoohlpmdkkkfjjjickipobh" aria-label="Forvo Helper у Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/forvo-helper" aria-label="Код розширення Forvo Helper">Код</a></div>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/forvo-helper/ilodmdikhcoohlpmdkkkfjjjickipobh" aria-label="Forvo Helper у Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/forvo-helper/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Forvo Helper у Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/forvo-helper" aria-label="Код · Forvo Helper">Код</a></div>
         </div>
       </li>
     </ul>
     <p class="next-guide">Шукаєте програму для Windows? <a href="/mail-archive/" hreflang="en">Пошук у Gmail без інтернету (англійською)</a>.</p>
   </main>
+  <footer class="guide-footer"><details class="page-feedback">
+        <summary>Відгук про сторінку</summary>
+        <div><p>Запропонуйте зміну або повідомте про неробоче посилання. Не надсилайте особистих документів і паролів.</p><a dir="ltr" href="mailto:molodchykr@gmail.com?subject=molodchyk.com%20%C2%B7%20%D0%A0%D0%BE%D0%B7%D1%88%D0%B8%D1%80%D0%B5%D0%BD%D0%BD%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D1%80%D0%B0%D1%83%D0%B7%D0%B5%D1%80%D0%B0%20%D1%82%D0%B0%20%D1%96%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D1%96%D1%97%20%C2%B7%20uk">molodchykr@gmail.com</a></div>
+      </details></footer>
 </body>
 </html>

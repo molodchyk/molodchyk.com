@@ -1,0 +1,96 @@
+.directory main, .directory .guide-footer { width: min(calc(100% - 2.5rem), 58rem); }
+.directory main { padding-block: clamp(2rem, 4vw, 4rem); }
+.directory h1 {
+  font-size: clamp(2.15rem, 4.2vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  text-wrap: pretty;
+}
+.directory .intro {
+  color: var(--muted);
+  font-size: clamp(1.06rem, 1.65vw, 1.4rem);
+  line-height: 1.5;
+  margin: .85em 0 1.6em;
+  letter-spacing: -.017em;
+  font-weight: 530;
+}
+
+.finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem clamp(1.5rem, 3vw, 3rem);
+  font-size: clamp(1.04rem, 1.52vw, 1.3rem);
+}
+.finder label { display: flex; position: relative; align-items: center; }
+.finder label .symbol { position: absolute; left: 1rem; width: 1.25em; height: 1.25em; pointer-events: none; color: var(--muted); }
+.finder input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85em;
+  padding: .5em .9em .5em 2.85em;
+  background: transparent;
+  border-radius: .5em;
+  border: 1.4px solid var(--muted);
+  font: inherit;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.finder input::placeholder { color: var(--muted); opacity: .9; }
+.browsers { display: flex; gap: clamp(1rem, 2.4vw, 2.35rem); }
+.finder button {
+  min-height: 2.75rem;
+  border: none;
+  padding: .23em 0;
+  font-weight: 780;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .37em;
+}
+.finder button:is([aria-pressed=true],:hover) { color: var(--accent); text-decoration-thickness: .16em; }
+.finder .finder-status {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: clamp(1rem, 1.17vw, 1.12rem);
+  color: var(--muted);
+  font-weight: 650;
+}
+.finder-status button { color: var(--accent); }
+.directory h2 {
+  margin: 1.6em 0 .45em;
+  font-size: clamp(1.45rem, 2.7vw, 2.5rem);
+  letter-spacing: -.042em;
+  text-wrap: pretty;
+}
+.finder + h2 { margin-top: .62em; }
+.directory .tools li { grid-template-columns: 3.3rem minmax(0, 1fr); gap: clamp(1rem, 1.9vw, 1.8rem); padding-block: 1.25rem .98rem; }
+.directory .tools img { margin-top: .33rem; }
+.directory .tools h3 { font-size: clamp(1.2rem, 1.82vw, 1.7rem); letter-spacing: -.03em; line-height: 1.28; }
+.directory .tools p, .directory .links { font-size: clamp(1rem, 1.34vw, 1.24rem); line-height: 1.45; }
+.directory .links a { font-size: 1em; min-height: 2.75rem; color: var(--accent); }
+.directory .links { column-gap: 1.42rem; }
+
+@media (max-width: 43rem) {
+  .finder { grid-template-columns: 1fr; gap: .52rem; }
+  .browsers { gap: 1.75rem; }
+  .finder .finder-status { min-height: 2.45rem; }
+  .directory .tools li { grid-template-columns: 2.36rem minmax(0, 1fr); gap: .88rem; }
+  .directory .links { column-gap: 1.1rem; }
+  .directory h1 { font-size: clamp(2rem, 8.5vw, 3.15rem); }
+}
+@media (max-width: 23rem) {
+  .directory main { width: calc(100% - 2rem); }
+  .directory .tools li { gap: .72rem; grid-template-columns: 2rem minmax(0, 1fr); }
+  .directory .tools img { border-radius: .4rem; }
+  .directory .links { column-gap: .97rem; }
+}

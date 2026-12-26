@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "render": "node scripts/portfolio/render.mjs --write",
     "build": "npm run check && node scripts/deployment/prepare.mjs",
-    "check": "npm run check:inline-scripts && npm run check:imports && npm run check:locales && npm run check:guides && npm run check:hosting && npm run test && npm run audit:file-sizes && npm run audit:folder-density",
+    "check": "node scripts/portfolio/render.mjs && npm run check:inline-scripts && npm run check:imports && npm run check:locales && npm run check:guides && npm run check:hosting && npm run test && npm run audit:file-sizes && npm run audit:folder-density",
     "check:hosting": "node scripts/validation/check-hosting.mjs",
     "check:guides": "node scripts/validation/check-guides.mjs",
     "test": "node scripts/validation/test-uninstall.mjs && node scripts/validation/test-catalog.mjs",

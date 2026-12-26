@@ -5,144 +5,215 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Browser extensions and guides · Oleksandr Molodchyk</title>
   <meta name="description" content="Find Chrome and Firefox tools by Oleksandr Molodchyk for autoplay, distracting pages, browser history, research and extension publishing.">
+  <meta name="theme-color" content="#f8f7f3" id="theme-color-meta">
   <link rel="canonical" href="https://molodchyk.com/extensions/">
   <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/">
   <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/">
   <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/">
   <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/">
   <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/">
-  <link rel="icon" type="image/png" href="/assets/site-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Browser extensions and guides">
+  <meta property="og:title" content="Browser extensions and guides · Oleksandr Molodchyk">
   <meta property="og:description" content="Find Chrome and Firefox tools by Oleksandr Molodchyk for autoplay, distracting pages, browser history, research and extension publishing.">
   <meta property="og:url" content="https://molodchyk.com/extensions/">
-  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/scripts/app/start.js?v=20261226"></script>
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261203">
+  <link rel="stylesheet" href="/styles/base.css?v=20261203">
+  <link rel="stylesheet" href="/styles/article.css?v=20261226">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261226">
+  <link rel="stylesheet" href="/styles/controls.css?v=20261226">
+  <script type="module" src="/scripts/app/controls.js?v=20261226"></script>
+  <link rel="stylesheet" href="/extensions/directory.css?v=20261226">
+  <script type="module" src="/extensions/directory.js?v=20261226"></script>
 </head>
-<body>
+<body class="directory">
   <a class="skip-link" href="#guide">Skip to content</a>
-  <header class="archive-header">
-    <a href="/?lang=en">Oleksandr Molodchyk</a>
-    <nav aria-label="Site">
-      <a href="/?lang=en#projects">Projects</a>
-      <a href="/?lang=en#contact">Contact</a>
-      <a href="https://github.com/molodchyk">GitHub</a>
+  <header class="archive-header portfolio-bar">
+    <a class="brand" href="/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+    <nav class="guide-nav" aria-label="Main navigation">
+      <a href="/#projects">Projects</a>
+      <a href="/#contact">Contact</a>
+      <a class="outbound" href="https://github.com/molodchyk">GitHub</a>
     </nav>
-    <nav class="guide-languages" aria-label="Language">
-      <a href="/extensions/" lang="en" hreflang="en" aria-current="page">English</a>
-      <a href="/extensions/de/" lang="de" hreflang="de">Deutsch</a>
-      <a href="/extensions/uk/" lang="uk" hreflang="uk">Українська</a>
-      <a href="/extensions/vi/" lang="vi" hreflang="vi">Tiếng Việt</a>
-    </nav>
+    <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Appearance" title="Appearance"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Appearance">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>System</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Dark</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Language · </span><span lang="en">English</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Language">
+          <a href="/extensions/" lang="en" hreflang="en" aria-current="page">English</a>
+          <a href="/extensions/de/" lang="de" hreflang="de">Deutsch</a>
+          <a href="/extensions/uk/" lang="uk" hreflang="uk">Українська</a>
+          <a href="/extensions/vi/" lang="vi" hreflang="vi">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
   </header>
   <main id="guide">
     <h1>Browser extensions and guides</h1>
     <p class="intro">Play one song without a Mix, stop looping GIFs or keep a longer history of pages you visit. The Chrome and Firefox links take you to the official stores.</p>
+    <div class="finder" role="search" hidden>
+      <label><svg class="symbol icon-search" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" autocomplete="off" placeholder="Search extensions" aria-label="Search extensions"></label>
+      <div role="group" aria-label="Browser" class="browsers">
+        <button type="button" aria-pressed="true" data-browser="all">All</button>
+        <button type="button" aria-pressed="false" data-browser="chrome">Chrome</button>
+        <button type="button" aria-pressed="false" data-browser="firefox">Firefox</button>
+      </div>
+      <div class="finder-status">
+        <span role="status" data-many="extensions" data-one="extension" data-empty="No matching extensions. Try another word or browser."></span>
+        <button type="button" hidden data-clear>Clear filters</button>
+      </div>
+    </div>
     <h2>Playback and distractions</h2>
     <ul class="tools">
-      <li>
-        <img src="/youtube-mix-blocker/uninstall/assets/icon-128.png" width="48" height="48" alt="">
+      <li data-product="youtube-mix-blocker" data-stores="chrome firefox">
+        <img src="/youtube-mix-blocker/uninstall/assets/icon-128.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="youtube-mix/">YouTube Mix Blocker</a></h3>
+          <h3><a href="youtube-mix/" lang="en">YouTube Mix Blocker</a></h3>
           <p>Play a song on its own and keep the result visible in search.</p>
-          <div class="links"><a href="youtube-mix/" aria-label="Guide for YouTube Mix Blocker">Guide</a> <a href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-label="YouTube Mix Blocker on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="YouTube Mix Blocker on Firefox Add-ons">Firefox</a></div>
+          <div class="links"><a href="youtube-mix/" aria-label="Guide · YouTube Mix Blocker">Guide</a> <a href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-label="YouTube Mix Blocker on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="YouTube Mix Blocker on Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/motionblock/uninstall/assets/icon-128.png" width="48" height="48" alt="">
+      <li data-product="motionblock" data-stores="chrome firefox">
+        <img src="/motionblock/uninstall/assets/icon-128.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="stop-gifs/">MotionBlock</a></h3>
+          <h3><a href="stop-gifs/" lang="en">MotionBlock</a></h3>
           <p>Block looping images and video previews on the sites you choose.</p>
-          <div class="links"><a href="stop-gifs/" aria-label="Guide for MotionBlock">Guide</a> <a href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-label="MotionBlock on the Chrome Web Store">Chrome</a></div>
+          <div class="links"><a href="stop-gifs/" aria-label="Guide · MotionBlock">Guide</a> <a href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-label="MotionBlock on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/motionblock/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="MotionBlock on Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/discord-gif-blocker.png" width="48" height="48" alt="">
+      <li data-product="hide-youtube-channels" data-stores="chrome">
+        <img src="/assets/extension-icons/hide-youtube-channels.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="https://github.com/molodchyk/DiscordGIFBlocker">Discord GIF Blocker</a></h3>
-          <p>Hide GIFs that people send in Discord’s web app.</p>
-          <div class="links"><a href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb" aria-label="Discord GIF Blocker on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/DiscordGIFBlocker" aria-label="Discord GIF Blocker source code">Source</a></div>
+          <h3><a href="https://github.com/molodchyk/HideYouTubeChannels" lang="en">Hide Channels for YouTube</a></h3>
+          <p>Hide videos or just the thumbnails from channels you choose on desktop YouTube.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/hide-channels-for-youtube/gmpckmpdnnelimnhglmndapamkedldoh" aria-label="Hide Channels for YouTube on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/HideYouTubeChannels" aria-label="Source · Hide Channels for YouTube">Source</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/discord-search-blocker.png" width="48" height="48" alt="">
+      <li data-product="play-one-short" data-stores="chrome">
+        <img src="/assets/extension-icons/play-one-short.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="https://github.com/molodchyk/DiscordSearchBlocker">Discord Search Blocker</a></h3>
-          <p>Hide the in-channel search field on discord.com.</p>
-          <div class="links"><a href="https://chromewebstore.google.com/detail/discord-search-blocker/nkmoecimnipoeijdcbohpebjpofmhegb" aria-label="Discord Search Blocker on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/DiscordSearchBlocker" aria-label="Discord Search Blocker source code">Source</a></div>
+          <h3><a href="https://github.com/molodchyk/PlayOneShort" lang="en">Play One Short for YouTube</a></h3>
+          <p>Watch one Short, change the speed and decide when to replay it.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/play-one-short-for-youtub/gmdkiolnoamdmcnpnpmhlkjobafleghp" aria-label="Play One Short for YouTube on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/PlayOneShort" aria-label="Source · Play One Short for YouTube">Source</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/defense-against-distractions.png" width="48" height="48" alt="">
+      <li data-product="search-panel-controls" data-stores="chrome">
+        <img src="/assets/extension-icons/search-panel-controls.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="block-page-keywords/">Defense Against Distractions</a></h3>
+          <h3><a href="https://github.com/molodchyk/SearchPanelControls" lang="en">Hide AI Panels for Google Search</a></h3>
+          <p>Collapse AI Overviews in Google Search and reveal them when you want to read them.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/hide-ai-panels-for-google/bkkhmmjpmgbpeccenfmhjgolcccmcbjj" aria-label="Hide AI Panels for Google Search on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/SearchPanelControls" aria-label="Source · Hide AI Panels for Google Search">Source</a></div>
+        </div>
+      </li>
+      <li data-product="defense-against-distractions" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/defense-against-distractions.png" width="48" height="48" alt="" loading="lazy">
+        <div>
+          <h3><a href="block-page-keywords/" lang="en">Defense Against Distractions</a></h3>
           <p>Filter topics by page text during a schedule or a focus session.</p>
-          <div class="links"><a href="block-page-keywords/" aria-label="Guide for Defense Against Distractions">Guide</a> <a href="https://chromewebstore.google.com/detail/defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo" aria-label="Defense Against Distractions on the Chrome Web Store">Chrome</a></div>
+          <div class="links"><a href="block-page-keywords/" aria-label="Guide · Defense Against Distractions">Guide</a> <a href="https://chromewebstore.google.com/detail/defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo" aria-label="Defense Against Distractions on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/defense-against-distractions/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Defense Against Distractions on Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/lockscreen-audio-guard.png" width="48" height="48" alt="">
+      <li data-product="discord-gif-blocker" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/discord-gif-blocker.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="mute-on-lock/">Lockscreen Audio Guard</a></h3>
+          <h3><a href="https://github.com/molodchyk/DiscordGIFBlocker" lang="en">Discord GIF Blocker</a></h3>
+          <p>Hide GIFs that people send in Discord’s web app.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb" aria-label="Discord GIF Blocker on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/discord-gif-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Discord GIF Blocker on Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/DiscordGIFBlocker" aria-label="Source · Discord GIF Blocker">Source</a></div>
+        </div>
+      </li>
+      <li data-product="discord-search-blocker" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/discord-search-blocker.png" width="48" height="48" alt="" loading="lazy">
+        <div>
+          <h3><a href="https://github.com/molodchyk/DiscordSearchBlocker" lang="en">Discord Search Blocker</a></h3>
+          <p>Hide the in-channel search field on discord.com.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/discord-search-blocker/nkmoecimnipoeijdcbohpebjpofmhegb" aria-label="Discord Search Blocker on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/discord-search-blocker/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Discord Search Blocker on Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/DiscordSearchBlocker" aria-label="Source · Discord Search Blocker">Source</a></div>
+        </div>
+      </li>
+      <li data-product="lockscreen-audio-guard" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/lockscreen-audio-guard.png" width="48" height="48" alt="" loading="lazy">
+        <div>
+          <h3><a href="mute-on-lock/" lang="en">Lockscreen Audio Guard</a></h3>
           <p>Silence tabs when Windows locks. Firefox needs the Windows helper.</p>
-          <div class="links"><a href="mute-on-lock/" aria-label="Guide for Lockscreen Audio Guard">Guide</a> <a href="https://chromewebstore.google.com/detail/lockscreen-audio-guard/dfgpmhdddoegjgemiinjkicjjiaeojgk" aria-label="Lockscreen Audio Guard on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/disable-audio-on-lock/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Lockscreen Audio Guard on Firefox Add-ons">Firefox</a></div>
+          <div class="links"><a href="mute-on-lock/" aria-label="Guide · Lockscreen Audio Guard">Guide</a> <a href="https://chromewebstore.google.com/detail/lockscreen-audio-guard/dfgpmhdddoegjgemiinjkicjjiaeojgk" aria-label="Lockscreen Audio Guard on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/disable-audio-on-lock/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Lockscreen Audio Guard on Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
     </ul>
     <h2>History, tabs and research</h2>
     <ul class="tools">
-      <li>
-        <img src="/assets/extension-icons/browsevault.png" width="48" height="48" alt="">
+      <li data-product="tab-group-history" data-stores="chrome">
+        <img src="/assets/extension-icons/tab-group-history.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="chrome-history/">BrowseVault</a></h3>
+          <h3><a href="https://github.com/molodchyk/TabGroupHistory" lang="en">Tab Group History &amp; Restore</a></h3>
+          <p>Save versions of a tab group and restore just the missing tabs.</p>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/tab-group-history-restore/fdgbofinboojdaiebfpmaabcmagfgeld" aria-label="Tab Group History &amp; Restore on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/TabGroupHistory" aria-label="Source · Tab Group History &amp; Restore">Source</a></div>
+        </div>
+      </li>
+      <li data-product="browsevault" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/browsevault.png" width="48" height="48" alt="" loading="lazy">
+        <div>
+          <h3><a href="chrome-history/" lang="en">BrowseVault</a></h3>
           <p>Search old visits and export a local history backup before data expires.</p>
-          <div class="links"><a href="chrome-history/" aria-label="Guide for BrowseVault">Guide</a> <a href="https://chromewebstore.google.com/detail/browsevault-history-searc/imecemnmedkkkboidgmdnjjaelfcaajo" aria-label="BrowseVault on the Chrome Web Store">Chrome</a></div>
+          <div class="links"><a href="chrome-history/" aria-label="Guide · BrowseVault">Guide</a> <a href="https://chromewebstore.google.com/detail/browsevault-history-searc/imecemnmedkkkboidgmdnjjaelfcaajo" aria-label="BrowseVault on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/browsevault/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="BrowseVault on Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/new-tab-custom-url.png" width="48" height="48" alt="">
+      <li data-product="new-tab-custom-url" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/new-tab-custom-url.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="new-tab/">New Tab: Custom URL</a></h3>
+          <h3><a href="new-tab/" lang="en">New Tab: Custom URL</a></h3>
           <p>Open a website or a quiet blank page when you create a tab.</p>
-          <div class="links"><a href="new-tab/" aria-label="Guide for New Tab: Custom URL">Guide</a> <a href="https://chromewebstore.google.com/detail/new-tab-custom-url/agdlledcbbecekajeeapdaklfkpbpbli" aria-label="New Tab: Custom URL on the Chrome Web Store">Chrome</a></div>
+          <div class="links"><a href="new-tab/" aria-label="Guide · New Tab: Custom URL">Guide</a> <a href="https://chromewebstore.google.com/detail/new-tab-custom-url/agdlledcbbecekajeeapdaklfkpbpbli" aria-label="New Tab: Custom URL on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/new-tab-website-shortcut/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="New Tab: Custom URL on Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/research-replay.png" width="48" height="48" alt="">
+      <li data-product="research-replay" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/research-replay.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="https://github.com/molodchyk/research-replay">Research Replay</a></h3>
+          <h3><a href="https://github.com/molodchyk/research-replay" lang="en">Research Replay</a></h3>
           <p>Save the tabs, sources and decisions from a research session you start.</p>
-          <div class="links"><a href="https://chromewebstore.google.com/detail/research-replay-tab-histo/mlpocccfoionnmekbgohedmkilfidlhe" aria-label="Research Replay on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/research-replay" aria-label="Research Replay source code">Source</a></div>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/research-replay-tab-histo/mlpocccfoionnmekbgohedmkilfidlhe" aria-label="Research Replay on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/research-replay/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Research Replay on Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/research-replay" aria-label="Source · Research Replay">Source</a></div>
         </div>
       </li>
     </ul>
     <h2>Publishing, development and language</h2>
     <ul class="tools">
-      <li>
-        <img src="/assets/extension-icons/storepilot.png" width="48" height="48" alt="">
+      <li data-product="storepilot" data-stores="firefox">
+        <img src="/assets/extension-icons/storepilot.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="chrome-web-store-localization/">StorePilot</a></h3>
+          <h3><a href="chrome-web-store-localization/" lang="en">StorePilot</a></h3>
           <p>Fill Chrome Web Store descriptions and screenshots from local files in Firefox.</p>
-          <div class="links"><a href="chrome-web-store-localization/" aria-label="Guide for StorePilot">Guide</a> <a href="https://addons.mozilla.org/firefox/addon/storepilot/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="StorePilot on Firefox Add-ons">Firefox</a></div>
+          <div class="links"><a href="chrome-web-store-localization/" aria-label="Guide · StorePilot">Guide</a> <a href="https://addons.mozilla.org/firefox/addon/storepilot/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="StorePilot on Firefox Add-ons">Firefox</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/element-evidence.png" width="48" height="48" alt="">
+      <li data-product="element-evidence" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/element-evidence.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="https://github.com/molodchyk/element-evidence">Element Evidence</a></h3>
+          <h3><a href="https://github.com/molodchyk/element-evidence" lang="en">Element Evidence</a></h3>
           <p>Copy a selected DevTools element, its HTML and its locators as JSON.</p>
-          <div class="links"><a href="https://chromewebstore.google.com/detail/element-evidence-copy-dom/apfhomkgobbbiflimeeagaecempkgbmf" aria-label="Element Evidence on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/element-evidence" aria-label="Element Evidence source code">Source</a></div>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/element-evidence-copy-dom/apfhomkgobbbiflimeeagaecempkgbmf" aria-label="Element Evidence on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/element-evidence/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Element Evidence on Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/element-evidence" aria-label="Source · Element Evidence">Source</a></div>
         </div>
       </li>
-      <li>
-        <img src="/assets/extension-icons/forvo-helper.png" width="48" height="48" alt="">
+      <li data-product="forvo-helper" data-stores="chrome firefox">
+        <img src="/assets/extension-icons/forvo-helper.png" width="48" height="48" alt="" loading="lazy">
         <div>
-          <h3><a href="https://github.com/molodchyk/forvo-helper">Forvo Helper</a></h3>
+          <h3><a href="https://github.com/molodchyk/forvo-helper" lang="en">Forvo Helper</a></h3>
           <p>Start a Forvo recording by keyboard and look up Ukrainian word stress.</p>
-          <div class="links"><a href="https://chromewebstore.google.com/detail/forvo-helper/ilodmdikhcoohlpmdkkkfjjjickipobh" aria-label="Forvo Helper on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/forvo-helper" aria-label="Forvo Helper source code">Source</a></div>
+          <div class="links"><a href="https://chromewebstore.google.com/detail/forvo-helper/ilodmdikhcoohlpmdkkkfjjjickipobh" aria-label="Forvo Helper on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/forvo-helper/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=directory" aria-label="Forvo Helper on Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/forvo-helper" aria-label="Source · Forvo Helper">Source</a></div>
         </div>
       </li>
     </ul>
-    <p class="next-guide">Looking for the Windows app? <a href="/mail-archive/">Read about offline Gmail search</a>.</p>
+    <p class="next-guide">Looking for the Windows app? <a href="/mail-archive/" hreflang="en">Read about offline Gmail search</a>.</p>
   </main>
+  <footer class="guide-footer"><details class="page-feedback">
+        <summary>Page feedback</summary>
+        <div><p>Email me a suggestion or report a broken link. Leave out personal documents and passwords.</p><a dir="ltr" href="mailto:molodchykr@gmail.com?subject=molodchyk.com%20%C2%B7%20Browser%20extensions%20and%20guides%20%C2%B7%20en">molodchykr@gmail.com</a></div>
+      </details></footer>
 </body>
 </html>

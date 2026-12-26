@@ -30,7 +30,7 @@ assert.deepEqual(config.assets, {
 });
 
 const files = publicFiles();
-// Expose the six stylesheets to the HTML preload scanner. Keep the legacy entry in sync.
+// Expose the stylesheets to the HTML preload scanner. Keep the legacy entry in sync.
 const legacyStyles = [...readText('styles.css').matchAll(/@import url\("([^"]+)"\)/g)].map(m => m[1]);
 const homeStyles = [...readText('index.html').matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]);
 assert.deepEqual(homeStyles, legacyStyles, 'Keep homepage stylesheet order and versions consistent');

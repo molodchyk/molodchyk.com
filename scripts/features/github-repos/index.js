@@ -22,11 +22,11 @@ export function initializeGithubRepos(getCopy) {
     try {
       // Keep optional activity code off the initial language, contact and timer path.
       const [{ fetchGithubRepos }, view] = await Promise.all([
-        import('./githubApi.js?v=20261203'),
+        import('./githubApi.js?v=20261226'),
         import('./repoCard.js?v=20261203')
       ]);
       createRepoRow = view.createRepoRow;
-      repos = await fetchGithubRepos();
+      repos = await fetchGithubRepos(new Set(grid.dataset.publicRepos.split(' ')));
     } catch {
       return;
     }

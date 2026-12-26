@@ -1,0 +1,228 @@
+{
+  "youtube-mix-blocker": {
+    "name": "YouTube Mix Blocker",
+    "section": 0,
+    "icon": "/youtube-mix-blocker/uninstall/assets/icon-128.png",
+    "repo": "YouTubeMixBlocker",
+    "guide": "youtube-mix/",
+    "copy": {
+      "en": "Play a song on its own and keep the result visible in search.",
+      "de": "Spiel einen Song einzeln ab und behalte ihn in den Suchergebnissen.",
+      "uk": "Слухайте пісню окремо й залишайте її в результатах пошуку.",
+      "vi": "Nghe riêng một bài hát mà vẫn giữ bài đó trong kết quả tìm kiếm."
+    }
+  },
+  "motionblock": {
+    "name": "MotionBlock",
+    "section": 0,
+    "icon": "/motionblock/uninstall/assets/icon-128.png",
+    "repo": "MotionBlock",
+    "guide": "stop-gifs/",
+    "copy": {
+      "en": "Block looping images and video previews on the sites you choose.",
+      "de": "Blockiere Bildschleifen und Videovorschauen auf ausgewählten Websites.",
+      "uk": "Блокуйте зациклену анімацію та відеопрев’ю на вибраних сайтах.",
+      "vi": "Chặn ảnh động lặp lại và video xem trước trên những trang bạn chọn."
+    },
+    "firefoxNote": {
+      "en": "In Firefox, you can allow motion in just the current tab. The exception ends when you leave the site or close that tab.",
+      "de": "In Firefox kannst du Animationen nur für den aktuellen Tab erlauben. Die Ausnahme endet, sobald du die Website verlässt oder den Tab schließt.",
+      "uk": "У Firefox можна дозволити анімацію лише в поточній вкладці. Виняток діє, доки ви не залишили сайт або не закрили вкладку.",
+      "vi": "Trong Firefox, bạn có thể cho phép chuyển động riêng trong thẻ hiện tại. Ngoại lệ này hết hiệu lực khi bạn rời trang web hoặc đóng thẻ."
+    }
+  },
+  "hide-youtube-channels": {
+    "name": "Hide Channels for YouTube",
+    "repo": "HideYouTubeChannels",
+    "section": 0,
+    "icon": "/assets/extension-icons/hide-youtube-channels.png",
+    "guide": null,
+    "copy": {
+      "en": "Hide videos or just the thumbnails from channels you choose on desktop YouTube.",
+      "de": "Blende auf YouTube am Computer Videos oder nur die Vorschaubilder ausgewählter Kanäle aus.",
+      "uk": "Приховуйте відео або лише їхні обкладинки з вибраних каналів YouTube на комп’ютері.",
+      "vi": "Ẩn video hoặc chỉ ẩn hình thu nhỏ của các kênh bạn chọn trên YouTube máy tính."
+    }
+  },
+  "play-one-short": {
+    "name": "Play One Short for YouTube",
+    "repo": "PlayOneShort",
+    "section": 0,
+    "icon": "/assets/extension-icons/play-one-short.png",
+    "guide": null,
+    "copy": {
+      "en": "Watch one Short, change the speed and decide when to replay it.",
+      "de": "Sieh dir ein einzelnes Short an, ändere das Tempo und entscheide selbst, wann du es wiederholst.",
+      "uk": "Переглядайте одне коротке відео, змінюйте швидкість і самі вирішуйте, коли повторити.",
+      "vi": "Xem một video Shorts, điều chỉnh tốc độ và tự chọn lúc phát lại."
+    }
+  },
+  "search-panel-controls": {
+    "name": "Hide AI Panels for Google Search",
+    "repo": "SearchPanelControls",
+    "section": 0,
+    "icon": "/assets/extension-icons/search-panel-controls.png",
+    "guide": null,
+    "copy": {
+      "en": "Collapse AI Overviews in Google Search and reveal them when you want to read them.",
+      "de": "Klappe KI-Übersichten in der Google-Suche ein und öffne sie bei Bedarf.",
+      "uk": "Згортайте огляди ШІ в Пошуку Google та відкривайте їх за потреби.",
+      "vi": "Thu gọn phần tổng quan do AI tạo trong Google Tìm kiếm và mở lại khi cần."
+    }
+  },
+  "defense-against-distractions": {
+    "name": "Defense Against Distractions",
+    "section": 0,
+    "icon": "/assets/extension-icons/defense-against-distractions.png",
+    "repo": "Defense_against_Distractions",
+    "guide": "block-page-keywords/",
+    "copy": {
+      "en": "Filter topics by page text during a schedule or a focus session.",
+      "de": "Filtere Themen anhand des Seitentextes nach Zeitplan oder während einer Fokusphase.",
+      "uk": "Фільтруйте теми за текстом сторінки за розкладом або під час сеансу зосередженої роботи.",
+      "vi": "Lọc chủ đề theo nội dung trang trong khung giờ đã đặt hoặc trong một phiên tập trung."
+    }
+  },
+  "discord-gif-blocker": {
+    "name": "Discord GIF Blocker",
+    "section": 0,
+    "icon": "/assets/extension-icons/discord-gif-blocker.png",
+    "repo": "DiscordGIFBlocker",
+    "guide": null,
+    "copy": {
+      "en": "Hide GIFs that people send in Discord’s web app.",
+      "de": "Blende GIFs aus, die andere im Discord-Webchat senden.",
+      "uk": "Приховуйте GIF-анімації, які інші надсилають у вебверсії Discord.",
+      "vi": "Ẩn ảnh GIF người khác gửi trong Discord phiên bản web."
+    }
+  },
+  "discord-search-blocker": {
+    "name": "Discord Search Blocker",
+    "section": 0,
+    "icon": "/assets/extension-icons/discord-search-blocker.png",
+    "repo": "DiscordSearchBlocker",
+    "guide": null,
+    "copy": {
+      "en": "Hide the in-channel search field on discord.com.",
+      "de": "Blende auf discord.com das Suchfeld im Kanal aus.",
+      "uk": "Приховуйте поле пошуку в каналі на discord.com.",
+      "vi": "Ẩn ô tìm kiếm trong kênh trên discord.com."
+    }
+  },
+  "lockscreen-audio-guard": {
+    "name": "Lockscreen Audio Guard",
+    "section": 0,
+    "icon": "/assets/extension-icons/lockscreen-audio-guard.png",
+    "repo": "lockscreen-audio-guard",
+    "guide": "mute-on-lock/",
+    "copy": {
+      "en": "Silence tabs when Windows locks. Firefox needs the Windows helper.",
+      "de": "Schalte Tabs beim Sperren von Windows stumm. Firefox braucht dazu ein Windows-Hilfsprogramm.",
+      "uk": "Вимикайте звук у вкладках, коли Windows заблоковано. Для Firefox потрібна допоміжна програма для Windows.",
+      "vi": "Tắt tiếng các thẻ khi khóa Windows. Firefox cần một chương trình hỗ trợ cho Windows."
+    }
+  },
+  "tab-group-history": {
+    "name": "Tab Group History & Restore",
+    "repo": "TabGroupHistory",
+    "section": 1,
+    "icon": "/assets/extension-icons/tab-group-history.png",
+    "guide": null,
+    "copy": {
+      "en": "Save versions of a tab group and restore just the missing tabs.",
+      "de": "Speichere frühere Stände einer Tabgruppe und öffne nur die fehlenden Tabs erneut.",
+      "uk": "Зберігайте версії групи вкладок і відновлюйте лише ті вкладки, яких бракує.",
+      "vi": "Lưu các phiên bản của nhóm thẻ và chỉ mở lại những thẻ còn thiếu."
+    }
+  },
+  "browsevault": {
+    "name": "BrowseVault",
+    "section": 1,
+    "icon": "/assets/extension-icons/browsevault.png",
+    "repo": "BrowseVault",
+    "guide": "chrome-history/",
+    "copy": {
+      "en": "Search old visits and export a local history backup before data expires.",
+      "de": "Finde frühere Seitenaufrufe und sichere den Verlauf lokal, bevor Einträge verfallen.",
+      "uk": "Знаходьте давні відвідування й зберігайте локальну копію історії, доки записи ще доступні.",
+      "vi": "Tìm lại các trang đã xem và xuất bản sao lưu lịch sử về máy trước khi dữ liệu hết hạn."
+    },
+    "firefoxNote": {
+      "en": "In Firefox, choose Sync to import recent visits. Clearing Firefox history can leave copies in BrowseVault. Use BrowseVault’s own cleanup controls to remove them.",
+      "de": "Wähle in Firefox „Sync“, um die letzten Besuche zu übernehmen. Wenn du die Firefox-Chronik löschst, können Kopien in BrowseVault bleiben. Entferne sie bei Bedarf direkt in BrowseVault.",
+      "uk": "У Firefox виберіть «Sync», щоб імпортувати недавні відвідування. Після очищення історії Firefox копії можуть залишитися в BrowseVault. За потреби видаліть їх у самому розширенні.",
+      "vi": "Trong Firefox, chọn Sync để nhập các lượt truy cập gần đây. Khi bạn xóa lịch sử Firefox, bản sao có thể vẫn còn trong BrowseVault. Để xóa chúng, hãy dùng chức năng dọn dẹp của BrowseVault."
+    }
+  },
+  "new-tab-custom-url": {
+    "name": "New Tab: Custom URL",
+    "section": 1,
+    "icon": "/assets/extension-icons/new-tab-custom-url.png",
+    "repo": "new-tab-custom-url",
+    "guide": "new-tab/",
+    "copy": {
+      "en": "Open a website or a quiet blank page when you create a tab.",
+      "de": "Öffne in jedem neuen Tab eine bestimmte Website oder eine leere Seite.",
+      "uk": "Відкривайте вибраний сайт або порожню сторінку в кожній новій вкладці.",
+      "vi": "Mở một trang web hoặc trang trống mỗi khi tạo thẻ mới."
+    },
+    "firefoxNote": {
+      "en": "In Firefox, open a new tab, enter your address and save it. Open another tab to test it. Use the toolbar button to change or remove the address.",
+      "de": "Öffne in Firefox einen neuen Tab, gib deine Adresse ein und speichere sie. Teste sie in einem weiteren Tab. Über die Schaltfläche in der Symbolleiste kannst du die Adresse ändern oder entfernen.",
+      "uk": "У Firefox відкрийте нову вкладку, введіть і збережіть адресу. Відкрийте ще одну вкладку для перевірки. Щоб змінити чи видалити адресу, натисніть кнопку на панелі інструментів.",
+      "vi": "Trong Firefox, mở thẻ mới, nhập địa chỉ rồi lưu. Mở thêm một thẻ để kiểm tra. Dùng nút trên thanh công cụ để đổi hoặc xóa địa chỉ."
+    }
+  },
+  "research-replay": {
+    "name": "Research Replay",
+    "section": 1,
+    "icon": "/assets/extension-icons/research-replay.png",
+    "repo": "research-replay",
+    "guide": null,
+    "copy": {
+      "en": "Save the tabs, sources and decisions from a research session you start.",
+      "de": "Speichere Tabs, Quellen und Entscheidungen für eine Recherche, die du selbst startest.",
+      "uk": "Зберігайте вкладки, джерела й рішення під час сеансу дослідження, який ви самі розпочали.",
+      "vi": "Lưu các thẻ, nguồn tham khảo và quyết định trong phiên nghiên cứu do bạn bắt đầu."
+    }
+  },
+  "storepilot": {
+    "name": "StorePilot",
+    "section": 2,
+    "icon": "/assets/extension-icons/storepilot.png",
+    "repo": "StorePilot",
+    "guide": "chrome-web-store-localization/",
+    "copy": {
+      "en": "Fill Chrome Web Store descriptions and screenshots from local files in Firefox.",
+      "de": "Übertrage in Firefox Beschreibungen und Screenshots aus lokalen Dateien in den Chrome Web Store.",
+      "uk": "Завантажуйте описи та знімки екрана з локальних файлів у Chrome Web Store через Firefox.",
+      "vi": "Dùng Firefox để điền mô tả và tải ảnh chụp màn hình từ máy lên Chrome Web Store."
+    }
+  },
+  "element-evidence": {
+    "name": "Element Evidence",
+    "section": 2,
+    "icon": "/assets/extension-icons/element-evidence.png",
+    "repo": "element-evidence",
+    "guide": null,
+    "copy": {
+      "en": "Copy a selected DevTools element, its HTML and its locators as JSON.",
+      "de": "Kopiere ein in DevTools ausgewähltes Element samt HTML und Selektoren als JSON.",
+      "uk": "Копіюйте вибраний у DevTools елемент разом із його HTML та локаторами у форматі JSON.",
+      "vi": "Sao chép phần tử đã chọn trong DevTools cùng mã HTML và thông tin định vị dưới dạng JSON."
+    }
+  },
+  "forvo-helper": {
+    "name": "Forvo Helper",
+    "section": 2,
+    "icon": "/assets/extension-icons/forvo-helper.png",
+    "repo": "forvo-helper",
+    "guide": null,
+    "copy": {
+      "en": "Start a Forvo recording by keyboard and look up Ukrainian word stress.",
+      "de": "Starte eine Forvo-Aufnahme per Tastatur und schlag die Betonung ukrainischer Wörter nach.",
+      "uk": "Запускайте аудіозапис на Forvo з клавіатури й перевіряйте наголос в українських словах.",
+      "vi": "Dùng bàn phím để phát bản ghi âm trên Forvo và tra trọng âm của từ tiếng Ukraina."
+    }
+  }
+}

@@ -16,23 +16,42 @@
   <meta property="og:title" content="Keep Chrome history beyond 90 days">
   <meta property="og:description" content="Find a missing page, see what you can recover and make a backup before older visits disappear.">
   <meta property="og:url" content="https://molodchyk.com/extensions/chrome-history/">
-  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+  <script src="/scripts/app/start.js?v=20261226"></script>
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261203">
+  <link rel="stylesheet" href="/styles/base.css?v=20261203">
+  <link rel="stylesheet" href="/styles/article.css?v=20261226">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261226">
+  <link rel="stylesheet" href="/styles/controls.css?v=20261226">
+  <script type="module" src="/scripts/app/controls.js?v=20261226"></script>
 </head>
 <body>
   <a class="skip-link" href="#guide">Skip to content</a>
-  <header class="archive-header">
-    <a href="/?lang=en">Oleksandr Molodchyk</a>
-    <nav aria-label="Site">
+  <header class="archive-header portfolio-bar">
+    <a class="brand" href="/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+    <nav class="guide-nav" aria-label="Main navigation">
       <a href="/extensions/">All guides</a>
-      <a href="/?lang=en#contact">Contact</a>
-      <a href="https://github.com/molodchyk">GitHub</a>
+      <a href="/#contact">Contact</a>
+      <a class="outbound" href="https://github.com/molodchyk">GitHub</a>
     </nav>
-    <nav class="guide-languages" aria-label="Language">
-      <a href="/extensions/chrome-history/" lang="en" hreflang="en" aria-current="page">English</a>
-      <a href="/extensions/de/chrome-history/" lang="de" hreflang="de">Deutsch</a>
-      <a href="/extensions/uk/chrome-history/" lang="uk" hreflang="uk">Українська</a>
-      <a href="/extensions/vi/chrome-history/" lang="vi" hreflang="vi">Tiếng Việt</a>
-    </nav>
+    <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Appearance" title="Appearance"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Appearance">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>System</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Dark</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Language · </span><span lang="en">English</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Language">
+          <a href="/extensions/chrome-history/" lang="en" hreflang="en" aria-current="page">English</a>
+          <a href="/extensions/de/chrome-history/" lang="de" hreflang="de">Deutsch</a>
+          <a href="/extensions/uk/chrome-history/" lang="uk" hreflang="uk">Українська</a>
+          <a href="/extensions/vi/chrome-history/" lang="vi" hreflang="vi">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
   </header>
   <main id="guide">
     <h1>Keep Chrome history beyond 90 days</h1>
@@ -53,9 +72,14 @@
     <p><a href="https://support.google.com/chrome/answer/95589?hl=en&amp;co=GENIE.Platform%3DDesktop">What Chrome includes in History</a></p>
     <aside aria-label="Extension links">
       <h2>BrowseVault</h2>
-      <div class="links"><a href="https://chromewebstore.google.com/detail/browsevault-history-searc/imecemnmedkkkboidgmdnjjaelfcaajo" aria-label="BrowseVault on the Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/BrowseVault">Source code</a></div>
+      <p class="firefox-note">In Firefox, choose Sync to import recent visits. Clearing Firefox history can leave copies in BrowseVault. Use BrowseVault’s own cleanup controls to remove them.</p>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/browsevault-history-searc/imecemnmedkkkboidgmdnjjaelfcaajo" aria-label="BrowseVault on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/browsevault/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=chrome-history" aria-label="BrowseVault on Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/BrowseVault">Source code</a></div>
     </aside>
     <p class="next-guide"><a href="../new-tab/">Choose a custom new tab URL</a> · <a href="/extensions/">All guides</a></p>
   </main>
+  <footer class="guide-footer"><details class="page-feedback">
+        <summary>Page feedback</summary>
+        <div><p>Email me a suggestion or report a broken link. Leave out personal documents and passwords.</p><a dir="ltr" href="mailto:molodchykr@gmail.com?subject=molodchyk.com%20%C2%B7%20BrowseVault%20%C2%B7%20en">molodchykr@gmail.com</a></div>
+      </details></footer>
 </body>
 </html>

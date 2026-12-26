@@ -1,0 +1,86 @@
+{
+  "en": {
+    "headline": "Browser extensions and guides",
+    "description": "Find Chrome and Firefox tools by Oleksandr Molodchyk for autoplay, distracting pages, browser history, research and extension publishing.",
+    "lead": "Play one song without a Mix, stop looping GIFs or keep a longer history of pages you visit. The Chrome and Firefox links take you to the official stores.",
+    "sections": [
+      "Playback and distractions",
+      "History, tabs and research",
+      "Publishing, development and language"
+    ],
+    "tail": "Looking for the Windows app? ",
+    "mail": "Read about offline Gmail search",
+    "source": "Source",
+    "guide": "Guide",
+    "search": "Search extensions",
+    "browser": "Browser",
+    "all": "All",
+    "clear": "Clear filters",
+    "empty": "No matching extensions. Try another word or browser.",
+    "many": "extensions",
+    "one": "extension"
+  },
+  "de": {
+    "headline": "Browser-Erweiterungen und Anleitungen",
+    "description": "Chrome- und Firefox-Erweiterungen von Oleksandr Molodchyk für Autoplay, Ablenkungen, Browserverlauf, Recherche und die Veröffentlichung von Erweiterungen.",
+    "lead": "Hör einen Song ohne Mix, stoppe GIF-Schleifen oder bewahre deinen Browserverlauf länger auf. Die Links für Chrome und Firefox führen direkt zu den offiziellen Stores.",
+    "sections": [
+      "Wiedergabe und Ablenkungen",
+      "Verlauf, Tabs und Recherche",
+      "Veröffentlichung, Entwicklung und Sprache"
+    ],
+    "tail": "Du suchst die Windows-App? ",
+    "mail": "Gmail offline durchsuchen (auf Englisch)",
+    "source": "Quellcode",
+    "guide": "Anleitung",
+    "search": "Erweiterungen suchen",
+    "browser": "Browser",
+    "all": "Alle",
+    "clear": "Filter löschen",
+    "empty": "Keine Treffer. Versuche ein anderes Wort oder einen anderen Browser.",
+    "many": "Erweiterungen",
+    "one": "Erweiterung"
+  },
+  "uk": {
+    "headline": "Розширення для браузера та інструкції",
+    "description": "Розширення Олександра Молодчика для Chrome і Firefox допомагають керувати автовідтворенням, фільтрувати сторінки, зберігати історію перегляду, досліджувати теми й публікувати розширення.",
+    "lead": "Слухайте окрему пісню без міксу, зупиняйте зациклені GIF-анімації або довше зберігайте історію перегляду. Посилання для Chrome і Firefox ведуть до офіційних магазинів.",
+    "sections": [
+      "Відтворення та зосередженість",
+      "Історія, вкладки та дослідження",
+      "Публікація, розробка та мова"
+    ],
+    "tail": "Шукаєте програму для Windows? ",
+    "mail": "Пошук у Gmail без інтернету (англійською)",
+    "source": "Код",
+    "guide": "Інструкція",
+    "search": "Пошук розширень",
+    "browser": "Браузер",
+    "all": "Усі",
+    "clear": "Скинути фільтри",
+    "empty": "Нічого не знайдено. Спробуйте інше слово чи браузер.",
+    "many": "розширень",
+    "one": "розширення"
+  },
+  "vi": {
+    "headline": "Tiện ích trình duyệt và hướng dẫn",
+    "description": "Các tiện ích Chrome và Firefox của Oleksandr Molodchyk giúp bạn kiểm soát nội dung tự phát, lọc trang, lưu lịch sử duyệt web, nghiên cứu và phát hành tiện ích.",
+    "lead": "Nghe riêng một bài hát trên YouTube, dừng ảnh GIF lặp lại hoặc lưu lịch sử duyệt web lâu hơn. Các liên kết Chrome và Firefox đưa bạn đến cửa hàng chính thức.",
+    "sections": [
+      "Phát nội dung và hạn chế xao nhãng",
+      "Lịch sử, thẻ và nghiên cứu",
+      "Phát hành, phát triển và ngôn ngữ"
+    ],
+    "tail": "Bạn đang tìm ứng dụng cho Windows? ",
+    "mail": "Tìm kiếm Gmail ngoại tuyến",
+    "source": "Mã nguồn",
+    "guide": "Hướng dẫn",
+    "search": "Tìm tiện ích",
+    "browser": "Trình duyệt",
+    "all": "Tất cả",
+    "clear": "Xóa bộ lọc",
+    "empty": "Không tìm thấy tiện ích. Hãy thử từ khác hoặc đổi trình duyệt.",
+    "many": "tiện ích",
+    "one": "tiện ích"
+  }
+}

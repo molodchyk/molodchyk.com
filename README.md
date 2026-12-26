@@ -2,7 +2,7 @@
 
 Public personal website for Oleksandr Molodchyk.
 
-The site is a compact home base for current software work: practical browser tools, local-first systems, and public project activity. It is intentionally static, small, and privacy-conservative.
+The portfolio has four starting points for people looking for software, help with German documents, local IT and website work in Bavaria, or a developer to hire. Each has a direct address, a working example and a contact section.
 
 Live site: https://molodchyk.com
 
@@ -19,32 +19,44 @@ The website and browser extensions are separate projects with separate release s
 
 ## What This Contains
 
-- A localized homepage with a focus timer demo, selected projects, contact links, and recent public GitHub activity.
+- A software page with a one-minute countdown, selected projects and public GitHub activity. The standalone [focus timer](https://clock.molodchyk.com/) is a separate application. The demo has no access to browser blocking or device controls.
+- A [document example](documents/index.html), [IT topics](it/index.html) and [work samples](hiring/index.html) in every portfolio language.
 - [Browser extensions and guides](https://molodchyk.com/extensions/) with direct store links. The directory and seven guides work without JavaScript in English, German, Ukrainian and Vietnamese.
 - A Molodchyk Mail Archive homepage and privacy policy at `/mail-archive/`.
 - A MotionBlock uninstall feedback page at `/motionblock/uninstall/`.
 - A YouTube Mix Blocker uninstall feedback page at `/youtube-mix-blocker/uninstall/`.
 - A shared uninstall feedback page at `/extensions/uninstall/` for the other browser extensions.
-- Static assets and no-build JavaScript/CSS modules.
+- Static HTML, native JavaScript modules, local fonts and illustrations. Manrope and VT323 ship with their licenses under `assets/fonts/`.
 - Public architecture and maintenance notes in `docs/`.
 
 ## Architecture
 
-This is a static website. Browsers receive the HTML, CSS and JavaScript as written. The deployment step checks and copies files without compiling them.
+This is a static website. Edit the shared source files, run `npm run render`, and review the resulting HTML and sitemap. Commit the sources and generated pages together. The release build checks for drift and copies published files without running a compiler or rewriting the site.
+
+| Content | Edit here |
+| --- | --- |
+| Audience pages and examples | [Pages](scripts/portfolio/pages.mjs) and [routes and translations](scripts/portfolio/paths.mjs) |
+| Header, language chooser, feedback links and metadata | [Shared elements](scripts/portfolio/shared.mjs) |
+| Directory copy, filters and store links | [Products](scripts/portfolio/products.json), [labels](scripts/portfolio/directory.json), [published identifiers](scripts/portfolio/listings.json) and [renderer](scripts/portfolio/catalog.mjs) |
+| Guide prose and support instructions | Individual guide HTML between the opening `main` and the installation `aside` |
+
+For each release, verify the official published listing against the product and stable store ID. Enter just the reviewed public route in the inventory. Chrome and Firefox can have different names for the same product. The directory, featured projects and installation sections share these identifiers. Exclude draft or internal destinations. Test the actual destination and update browser fixture counts only for a reviewed addition or removal.
+
+The [renderer](scripts/portfolio/render.mjs) checks the guide body before replacing shared navigation, installation choices and footer. It checks every generated file again without writing during `npm run check`. To add a guide, use a current guide as the template in each language, link it from the product record and add the canonical URLs to the sitemap.
 
 - `index.html` is the public homepage entry.
 - `site.js` is a thin ES module entry for the homepage.
 - The homepage requests its shared and page-specific styles in parallel. The legacy `styles.css` entry retains the same order, checked at build time.
 - `pages/home/` owns homepage copy, initialization, and page-specific styles.
 - `scripts/app/` owns shared page behavior such as language and theme switching.
-- `scripts/features/github-repos/` loads and renders recent public pushes. The homepage contains static repository links for when GitHub is unavailable.
+- `scripts/features/github-repos/` shows public pushes for repositories in the product catalog and this site. The homepage contains static repository links for when GitHub is unavailable.
 - `scripts/platform/` owns small browser/platform helpers.
 - `motionblock/uninstall/` and `youtube-mix-blocker/uninstall/` own their product-specific feedback pages.
 - `extensions/uninstall/` owns the shared survey, product registry, and metadata handling.
 - `extensions/index.html` lists public tools. Keep English guides at `extensions/<topic>/` and translations in `extensions/{de,uk,vi}/<topic>/`. Include each page in its local directory and the sitemap. Keep alternate language links reciprocal. Checks compare the external links with the English originals. Keep surveys and the error page out of the sitemap.
 - `404.html` provides links to the homepage, guides and contact section, retaining the requested language when available.
-- `extensions/guides.css` extends the Mail Archive article styles and uses the existing theme and font tokens.
-- `styles/uninstall-feedback.css` styles the feedback pages using shared site foundations.
+- `extensions/guides.css` builds on `styles/article.css`, the typography shared with the Mail Archive.
+- `styles/uninstall-feedback.css` uses `styles/layout.css` for the established feedback masthead, buttons and theme controls. The portfolio loads `styles/portfolio.css` separately. Keep the two headers isolated and check both when editing the shared base styles.
 - `docs/website-modularization-playbook.md` defines the target structure, file-size budgets, folder-density budgets, and migration rules.
 
 The public URL structure is part of the contract. Keep both deployment targets in sync and verify the live routes when changing paths.
@@ -64,10 +76,11 @@ The shared page accepts the product slug, browser source, extension version, and
 
 The main site:
 
-- requests public repository activity from the GitHub API when that section nears the viewport;
-- has no backend, database, serverless function, or authenticated API call;
-- does not use analytics, ads, trackers, session replay, or remote executable scripts;
-- stores only local UI preferences such as language and theme in browser storage.
+- Requests public GitHub activity when that section nears the viewport. The bundled public links work offline.
+- Uses no database, account, analytics, ads, session replay or remote executable scripts.
+- Keeps explicit language, theme and start-page preferences in local storage. The optional start page is reversible. No location lookup or service inference is used.
+- Keeps a short-lived countdown in the current tab’s session storage when available. It expires after five minutes. Search text stays on the page. Only the chosen browser can carry over in a translated directory link.
+- Offers a page-specific email link with a subject containing the page name and language. The visitor chooses whether to send in their mail app.
 
 MotionBlock and YouTube Mix Blocker send voluntary feedback to separate Formspree destinations. The pages read only the generic `source`, `version` and `lang` query parameters. They store sanitized values in `sessionStorage` so that reloading a clean URL keeps the same metadata for that tab. The extension supplies no user or install IDs, browsing history, page URLs, settings, counters, diagnostics or page content.
 
@@ -79,7 +92,9 @@ Submitted feedback is user data and should be treated as private even though the
 
 ## Localization
 
-The homepage supports English, German, Ukrainian, and Vietnamese. Pass `?lang=vi` to open the Vietnamese homepage directly.
+The software page lives at `/`, `/de/`, `/uk/` and `/vi/`. Append `documents/`, `it/` or `hiring/` for the other three paths. The directory keeps its existing `/extensions/{locale}/` pattern. All content and language links work without JavaScript.
+
+Only a bare visit to `/` uses the chosen start page, the visitor’s manual language or the first supported browser language. An explicit link or legacy `?lang=vi` takes precedence. Selecting a translation preserves the current audience, named section or guide. To test a clean English visit regardless of preferences, use `/?lang=en`.
 
 The Mail Archive has English pages under `/mail-archive/` and Vietnamese pages under `/mail-archive/vi/`.
 
@@ -93,7 +108,7 @@ Keep machine field names, endpoint URLs, and hidden form semantics stable across
 
 ## Local Checks
 
-Run the compliance checks before publishing:
+Run the local checks before publishing.
 
 ```powershell
 npm run check
@@ -101,7 +116,7 @@ git diff --check
 rg -n -i "password|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|bearer |authorization|REPLACE_WITH|TODO|FIXME" .
 ```
 
-`npm run check` validates:
+The check covers these items.
 
 - inline script syntax and hashes for the Cloudflare content security policy;
 - local module, stylesheet, and deployed asset references;
@@ -113,7 +128,7 @@ rg -n -i "password|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|be
 - file-size budgets;
 - folder-density budgets.
 
-After `npm run build`, use `npm run test:browser` with `PW_MODULE` pointing to an installed Playwright or playwright-core package and a matching Chromium installation. Set `PW_CHANNEL=chrome` to use installed Chrome. The workflow tests a fresh browser without deployment secrets before either host can publish. It serves the release files locally and intercepts all outbound requests, including all 15 form destinations. This checks fields and routing without submitting feedback. It cannot verify delivery to the mailbox.
+After `npm run build`, use `npm run test:browser` with `PW_MODULE` pointing to an installed Playwright or playwright-core package and a matching Chromium installation. Set `PW_CHANNEL=chrome` to use installed Chrome. The workflow tests a fresh browser without deployment secrets before either host can publish. It serves the release files locally and intercepts all outbound requests, including all 19 feedback routes. This checks fields and routing without submitting feedback. It cannot verify delivery to the mailbox. For additional local runs set `PW_ENGINE` to `firefox` or `webkit` with the matching Playwright binaries.
 
 ## Deployment
 
@@ -153,6 +168,7 @@ After pushing a site change, also open these links in a browser.
 
 - `https://molodchyk.com/`
 - `https://molodchyk.com/?lang=vi`
+- The localizations of `/documents/`, `/it/` and `/hiring/`, including the example links and a return visit with a saved preference.
 - `https://molodchyk.com/extensions/`, the linked guides, `/robots.txt` and `/sitemap.xml`
 - `https://molodchyk.com/mail-archive/` and its English and Vietnamese privacy pages
 - `https://molodchyk.com/motionblock/uninstall/?source=chrome&version=1.0.1&lang=en`

@@ -16,23 +16,42 @@
   <meta property="og:title" content="Mở một trang web cụ thể trong mỗi thẻ Chrome mới">
   <meta property="og:description" content="Phân biệt lối tắt, nút Trang chủ và trang thẻ mới tùy chỉnh. Đặt con trỏ sẵn trên thanh địa chỉ để nhập ngay.">
   <meta property="og:url" content="https://molodchyk.com/extensions/vi/new-tab/">
-  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+  <script src="/scripts/app/start.js?v=20261226"></script>
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261203">
+  <link rel="stylesheet" href="/styles/base.css?v=20261203">
+  <link rel="stylesheet" href="/styles/article.css?v=20261226">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261226">
+  <link rel="stylesheet" href="/styles/controls.css?v=20261226">
+  <script type="module" src="/scripts/app/controls.js?v=20261226"></script>
 </head>
 <body>
   <a class="skip-link" href="#guide">Chuyển đến nội dung</a>
-  <header class="archive-header">
-    <a href="/?lang=vi">Oleksandr Molodchyk</a>
-    <nav aria-label="Điều hướng">
+  <header class="archive-header portfolio-bar">
+    <a class="brand" href="/vi/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+    <nav class="guide-nav" aria-label="Điều hướng chính">
       <a href="/extensions/vi/">Tất cả hướng dẫn</a>
-      <a href="/?lang=vi#contact">Liên hệ</a>
-      <a href="https://github.com/molodchyk">GitHub</a>
+      <a href="/vi/#contact">Liên hệ</a>
+      <a class="outbound" href="https://github.com/molodchyk">GitHub</a>
     </nav>
-    <nav class="guide-languages" aria-label="Ngôn ngữ">
-      <a href="/extensions/new-tab/" lang="en" hreflang="en">English</a>
-      <a href="/extensions/de/new-tab/" lang="de" hreflang="de">Deutsch</a>
-      <a href="/extensions/uk/new-tab/" lang="uk" hreflang="uk">Українська</a>
-      <a href="/extensions/vi/new-tab/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
-    </nav>
+    <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Giao diện" title="Giao diện"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Giao diện">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>Theo hệ thống</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Sáng</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Tối</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Ngôn ngữ · </span><span lang="vi">Tiếng Việt</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Ngôn ngữ">
+          <a href="/extensions/new-tab/" lang="en" hreflang="en">English</a>
+          <a href="/extensions/de/new-tab/" lang="de" hreflang="de">Deutsch</a>
+          <a href="/extensions/uk/new-tab/" lang="uk" hreflang="uk">Українська</a>
+          <a href="/extensions/vi/new-tab/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
   </header>
   <main id="guide">
     <h1>Mở một trang web cụ thể trong mỗi thẻ Chrome mới</h1>
@@ -51,9 +70,14 @@
     <p><a href="https://support.google.com/chrome/answer/95314?hl=vi">Cài đặt trang chủ và trang khởi động Chrome</a> · <a href="https://support.google.com/chrome/answer/11032183">Lối tắt trên trang Thẻ mới</a></p>
     <aside aria-label="Liên kết tiện ích">
       <h2>New Tab: Custom URL</h2>
-      <div class="links"><a href="https://chromewebstore.google.com/detail/new-tab-custom-url/agdlledcbbecekajeeapdaklfkpbpbli" aria-label="New Tab: Custom URL trên Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/new-tab-custom-url">Mã nguồn</a></div>
+      <p class="firefox-note">Trong Firefox, mở thẻ mới, nhập địa chỉ rồi lưu. Mở thêm một thẻ để kiểm tra. Dùng nút trên thanh công cụ để đổi hoặc xóa địa chỉ.</p>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/new-tab-custom-url/agdlledcbbecekajeeapdaklfkpbpbli" aria-label="New Tab: Custom URL trên Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/new-tab-website-shortcut/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=new-tab" aria-label="New Tab: Custom URL trên Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/new-tab-custom-url">Mã nguồn</a></div>
     </aside>
     <p class="next-guide"><a href="../chrome-history/">Lưu lịch sử lâu hơn 90 ngày</a> · <a href="/extensions/vi/">Tất cả hướng dẫn</a></p>
   </main>
+  <footer class="guide-footer"><details class="page-feedback">
+        <summary>Góp ý cho trang</summary>
+        <div><p>Gửi góp ý hoặc báo liên kết hỏng qua email. Đừng gửi giấy tờ cá nhân hay mật khẩu.</p><a dir="ltr" href="mailto:molodchykr@gmail.com?subject=molodchyk.com%20%C2%B7%20New%20Tab%3A%20Custom%20URL%20%C2%B7%20vi">molodchykr@gmail.com</a></div>
+      </details></footer>
 </body>
 </html>

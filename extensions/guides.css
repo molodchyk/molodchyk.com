@@ -1,5 +1,4 @@
-/* Keep the same reading width, type and colour themes as the existing articles. */
-@import "../mail-archive/archive.css?v=20261203";
+/* Shared article typography loads in parallel via the page head. */
 
 header.archive-header a {
   display: inline-flex;
@@ -16,25 +15,28 @@ header.archive-header > a:hover {
   text-decoration: underline;
 }
 
-.archive-header .guide-languages {
-  flex-basis: 100%;
-  gap: .125rem clamp(.8rem, 3vw, 1.25rem);
-  font-size: .875rem;
+.portfolio-bar {
+  align-items: center;
+  width: min(calc(100% - 2.5rem), 69rem);
+  gap: .55rem 1.25rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--ink);
 }
 
-.guide-languages a {
-  font-weight: 600;
-  color: var(--muted);
-  text-decoration: none;
+.portfolio-bar .guide-nav { font-size: clamp(.92rem, 1.45vw, 1.12rem); gap: 1.3rem; }
+.portfolio-bar .guide-nav a { text-decoration: none; font-weight: 780; min-height: 2.75rem; }
+.portfolio-bar .guide-nav a:hover { color: var(--accent); text-decoration: underline; }
+.portfolio-bar .outbound::after {
+  content: "";
+  background: currentColor;
+  mask: url("/assets/portfolio/arrow.svg") center/contain no-repeat;
+  width: .85em;
+  height: .85em;
+  margin-left: .3em;
 }
-
-.guide-languages a:hover {
-  text-decoration: underline;
-}
-
-.guide-languages [aria-current="page"] {
-  box-shadow: inset 0 -2px var(--accent);
-  font-weight: 800;
+@media (max-width: 58rem) {
+  .portfolio-bar .guide-nav { order: 2; width: 100%; justify-content: space-between; gap: .5rem; }
+  .portfolio-bar { gap: .25rem .4rem; padding-block: .65rem; }
 }
 
 h1 {
@@ -177,10 +179,17 @@ figcaption {
 
 @media (max-width: 34rem) {
   .archive-header { padding-block: .9rem; }
-  .archive-header .guide-languages { justify-content: space-between; gap: .25rem .4rem; font-size: .8125rem; }
   .tools li { grid-template-columns: 2.15rem minmax(0, 1fr); gap: .75rem; }
   .tools h3 { font-size: 1.1rem; }
   .links { column-gap: .9rem; }
   .links a { min-height: 2.75rem; }
   pre { font-size: .93rem; }
+}
+
+.firefox-note {
+  padding-inline-start: .9rem;
+  border-inline-start: .17rem solid var(--accent);
+  margin: .95rem 0 .65rem;
+  color: var(--muted);
+  font-size: 1rem;
 }

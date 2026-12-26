@@ -1,241 +1,207 @@
 <!doctype html>
-<html lang="en" data-theme-mode="system">
+<html lang="en" data-theme-mode="system" data-page="software">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" data-i18n-content="pageDescription" content="Oleksandr Molodchyk builds browser extensions and local-first software. Explore his projects, try the focus timer, and see what he’s working on.">
-  <meta name="theme-color" content="#f8f7f3" id="theme-color-meta">
-  <meta property="og:title" content="Oleksandr Molodchyk · Software developer">
-  <meta property="og:description" content="I love building things. Explore browser extensions and local-first software by Oleksandr Molodchyk.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://molodchyk.com/">
-  <meta property="og:image" content="https://molodchyk.com/assets/site-preview.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="I love building things. Oleksandr Molodchyk's homepage alongside a blue glass focus timer.">
-  <meta name="twitter:card" content="summary_large_image">
   <title>Oleksandr Molodchyk · Software developer</title>
+  <meta name="description" content="Oleksandr Molodchyk builds browser extensions and local-first software. Explore his projects, try the focus timer, and see what he’s working on.">
+  <meta name="theme-color" content="#f8f7f3" id="theme-color-meta">
   <link rel="canonical" href="https://molodchyk.com/">
-  <link rel="icon" type="image/png" href="assets/site-icon.png">
-  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-    (() => {
-      try {
-        const mode = localStorage.getItem('siteThemeMode');
-        if (['system', 'bright', 'dark'].includes(mode)) {
-          document.documentElement.dataset.themeMode = mode;
-        }
-      } catch {}
-    })();
-  </script>
-  <link rel="stylesheet" href="styles/tokens.css?v=20261203">
-  <link rel="stylesheet" href="styles/base.css?v=20261203">
-  <link rel="stylesheet" href="styles/layout.css?v=20261203">
-  <link rel="stylesheet" href="pages/home/home.css?v=20261215">
-  <link rel="stylesheet" href="pages/home/focus.css?v=20261203">
-  <link rel="stylesheet" href="pages/home/responsive.css?v=20261215">
-  <link rel="modulepreload" href="pages/home/index.js?v=20261215">
-  <link rel="modulepreload" href="pages/home/copy.js?v=20261215">
-  <script type="module" src="site.js?v=20261215"></script>
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/de/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/uk/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Oleksandr Molodchyk · Software developer">
+  <meta property="og:description" content="Oleksandr Molodchyk builds browser extensions and local-first software. Explore his projects, try the focus timer, and see what he’s working on.">
+  <meta property="og:url" content="https://molodchyk.com/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/scripts/app/start.js?v=20261226"></script>
+  <meta property="og:image" content="https://molodchyk.com/assets/portfolio/computer.webp">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261203">
+  <link rel="stylesheet" href="/styles/base.css?v=20261203">
+  <link rel="stylesheet" href="/styles/portfolio.css?v=20261226">
+  <link rel="stylesheet" href="/styles/controls.css?v=20261226">
+  <link rel="stylesheet" href="/pages/home/home.css?v=20261226">
+  <link rel="stylesheet" href="/pages/home/focus.css?v=20261226">
+  <link rel="stylesheet" href="/pages/home/paths.css?v=20261226">
+  <link rel="stylesheet" href="/pages/home/responsive.css?v=20261226">
+  <link rel="modulepreload" href="/pages/home/index.js?v=20261226">
+  <script type="module" src="/site.js?v=20261226"></script>
 </head>
 <body>
-  <a class="skip-link" href="#top" data-i18n="skipLink">Skip to content</a>
+  <a class="skip-link" href="#top">Skip to content</a>
   <header class="site-header">
     <div class="header-inner page-shell">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">OM</span>
-        <span>Oleksandr Molodchyk</span>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation" data-i18n-label="navLabel">
-        <a href="#projects" data-i18n="navProjects">Projects</a>
-        <a href="#now" data-i18n="navNow">Now</a>
-        <a href="#about" data-i18n="navAbout">About</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
+      <a class="brand" href="/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/#top" data-path="software" aria-current="page">Software</a>
+        <a href="/documents/" data-path="documents"><span class="wide-label">Document help</span><span class="short-label">Documents</span></a>
+        <a href="/it/" data-path="it"><span class="wide-label">IT &amp; websites</span><span class="short-label">IT &amp; web</span></a>
+        <a href="/hiring/" data-path="hiring">Hiring</a>
       </nav>
-      <div class="header-controls" hidden>
-        <div class="theme-switcher" role="group" aria-label="Appearance" data-i18n-label="themeLabel">
-          <button type="button" data-theme-choice="system" data-i18n-title="themeSystem" aria-pressed="true" title="System">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="12" rx="2"></rect><path d="M9 21h6m-3-4v4"></path></svg>
-            <span class="visually-hidden" data-i18n="themeSystem">System</span>
-          </button>
-          <button type="button" data-theme-choice="bright" data-i18n-title="themeBright" aria-pressed="false" title="Light">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m-14.14 0 1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
-            <span class="visually-hidden" data-i18n="themeBright">Light</span>
-          </button>
-          <button type="button" data-theme-choice="dark" data-i18n-title="themeDark" aria-pressed="false" title="Dark">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A7.6 7.6 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"></path></svg>
-            <span class="visually-hidden" data-i18n="themeDark">Dark</span>
-          </button>
+      <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Appearance" title="Appearance"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Appearance">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>System</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Dark</button>
         </div>
-        <div class="language-switcher" role="group" aria-label="Language" data-i18n-label="languageLabel">
-          <button type="button" data-language="en" aria-pressed="true" lang="en" aria-label="EN · English">EN</button>
-          <button type="button" data-language="de" aria-pressed="false" lang="de" aria-label="DE · Deutsch">DE</button>
-          <button type="button" data-language="uk" aria-pressed="false" lang="uk" aria-label="УКР · Українська">УКР</button>
-          <button type="button" data-language="vi" aria-pressed="false" lang="vi" aria-label="VI · Tiếng Việt">VI</button>
-        </div>
-      </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Language · </span><span lang="en">English</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Language">
+          <a href="/?lang=en" lang="en" hreflang="en" aria-current="page">English</a>
+          <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+          <a href="/uk/" lang="uk" hreflang="uk">Українська</a>
+          <a href="/vi/" lang="vi" hreflang="vi">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
     </div>
   </header>
-
   <main id="top" tabindex="-1">
     <section class="hero page-shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">
-          <span data-i18n="heroTitleFirst">I love</span>
-          <span data-i18n="heroTitleSecond">building things.</span>
+          <span>I love</span>
+          <span>building things.</span>
         </h1>
         <p class="intro" data-i18n="heroIntro">I build Chrome and Firefox extensions, plus Windows tools for working offline.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#projects"><span data-i18n="heroProjects">Explore projects</span><span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" href="#projects">Explore projects<svg class="symbol icon-arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           <a class="text-link" href="#contact" data-i18n="workTogether">Work with me</a>
           <a class="text-link outbound" href="https://github.com/molodchyk">GitHub</a>
         </div>
       </div>
       <figure class="focus-demo" data-focus-timer>
         <div class="focus-panel">
-          <img class="focus-art" src="assets/focus-ring.webp" width="1100" height="880" alt="" fetchpriority="high">
-          <div class="focus-heading">
-            <h2 id="focus-title" data-i18n="timerTitle">Focus timer</h2>
-            <a href="#defense-against-distractions" lang="en">Defense Against Distractions</a>
-          </div>
+          <img class="print-art" src="/assets/portfolio/computer.webp" width="1536" height="1024" alt="" fetchpriority="high">
           <div class="focus-center">
-            <span class="timer-value" role="timer" aria-labelledby="focus-title">01:00</span>
+            <span class="timer-value" role="timer" aria-label="Focus timer">01:00</span>
             <div class="timer-actions" hidden>
-              <button class="timer-toggle" type="button" data-i18n="timerStart">Start</button>
-              <button class="timer-reset" type="button" data-i18n="timerReset">Reset</button>
+              <button type="button" class="timer-toggle" data-i18n="timerStart">Start</button>
+              <button type="button" class="timer-reset" data-i18n="timerReset">Reset</button>
             </div>
           </div>
         </div>
-        <figcaption class="focus-caption" role="status" data-i18n="timerCaption">One-minute demo</figcaption>
+        <figcaption><span class="demo-description" hidden><span class="focus-caption" role="status" data-i18n="timerCaption">One-minute demo</span></span><a class="outbound" href="https://clock.molodchyk.com/">Open focus timer</a></figcaption>
       </figure>
     </section>
-
     <section class="projects page-shell" id="projects" aria-labelledby="projects-title">
       <div class="projects-heading">
-        <h2 id="projects-title" data-i18n="projectsTitle">Selected projects</h2>
-        <p data-i18n="projectsIntro">Browser extensions and tools that work locally.</p>
-        <a class="text-link forward" href="extensions/" hreflang="en" data-i18n="guidesLink">Extension guides and downloads</a>
+        <h2 id="projects-title">Selected projects</h2>
+        <a class="text-link forward" href="/extensions/" hreflang="en">Extension guides and downloads</a>
       </div>
       <div class="project-list">
-        <article class="project-row" id="defense-against-distractions">
-          <img class="project-icon" src="assets/defense-against-distractions.png" width="52" height="52" alt="" loading="lazy">
+        <article class="project-row" id="defense-against-distractions" data-product="defense-against-distractions">
+          <img class="project-icon" src="/assets/extension-icons/defense-against-distractions.png" width="56" height="56" alt="" loading="lazy">
           <div>
-            <h3 id="dad-title" lang="en">Defense Against Distractions</h3>
-            <p data-i18n="dadDescription">Block distracting sites, plan focus sessions, and see what interrupts your work.</p>
+            <h3 lang="en">Defense Against Distractions</h3>
+            <p>Block distracting sites, plan focus sessions, and see what interrupts your work.</p>
             <div class="project-actions">
-              <a class="outbound" href="https://chromewebstore.google.com/detail/defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo" aria-labelledby="dad-chrome dad-title"><span id="dad-chrome">Chrome</span></a>
-              <a class="forward" href="extensions/block-page-keywords/" hreflang="en" aria-labelledby="dad-guide dad-title"><span id="dad-guide" data-i18n="readGuide">Guide</span></a>
-              <a class="outbound" href="https://github.com/molodchyk/Defense_against_Distractions" aria-labelledby="dad-source dad-title"><span id="dad-source" data-i18n="sourceLink">Source</span></a>
+              <a href="https://chromewebstore.google.com/detail/defense-against-distracti/nhkelkpefomnpeigoifhhlmajenkohfo" aria-label="Defense Against Distractions on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/defense-against-distractions/" aria-label="Defense Against Distractions on Firefox Add-ons">Firefox</a>
+              <a class="forward" href="/extensions/block-page-keywords/" hreflang="en" aria-label="Guide · Defense Against Distractions">Guide</a>
+              <a class="outbound" href="https://github.com/molodchyk/Defense_against_Distractions" aria-label="Source · Defense Against Distractions">Source</a>
             </div>
           </div>
         </article>
-        <article class="project-row">
-          <img class="project-icon" src="youtube-mix-blocker/uninstall/assets/icon-128.png" width="52" height="52" alt="" loading="lazy">
+        <article class="project-row" id="youtube-mix-blocker" data-product="youtube-mix-blocker">
+          <img class="project-icon" src="/youtube-mix-blocker/uninstall/assets/icon-128.png" width="56" height="56" alt="" loading="lazy">
           <div>
-            <h3 id="mix-title" lang="en">YouTube Mix Blocker</h3>
-            <p data-i18n="youtubeMixDescription">Hide YouTube Mix recommendations and open videos without the Mix playlist.</p>
+            <h3 lang="en">YouTube Mix Blocker</h3>
+            <p>Hide YouTube Mix recommendations and open videos without the Mix playlist.</p>
             <div class="project-actions">
-              <a class="outbound" href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-labelledby="mix-chrome mix-title"><span id="mix-chrome">Chrome</span></a>
-              <a class="outbound" href="https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/" aria-labelledby="mix-firefox mix-title"><span id="mix-firefox">Firefox</span></a>
-              <a class="forward" href="extensions/youtube-mix/" hreflang="en" aria-labelledby="mix-guide mix-title"><span id="mix-guide" data-i18n="readGuide">Guide</span></a>
-              <a class="outbound" href="https://github.com/molodchyk/YouTubeMixBlocker" aria-labelledby="mix-source mix-title"><span id="mix-source" data-i18n="sourceLink">Source</span></a>
+              <a href="https://chromewebstore.google.com/detail/youtube-mix-blocker/hcjmmaealhemocjdjfajldoneaidkaga" aria-label="YouTube Mix Blocker on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/youtube-mix-blocker/" aria-label="YouTube Mix Blocker on Firefox Add-ons">Firefox</a>
+              <a class="forward" href="/extensions/youtube-mix/" hreflang="en" aria-label="Guide · YouTube Mix Blocker">Guide</a>
+              <a class="outbound" href="https://github.com/molodchyk/YouTubeMixBlocker" aria-label="Source · YouTube Mix Blocker">Source</a>
             </div>
           </div>
         </article>
-        <article class="project-row">
-          <img class="project-icon" src="motionblock/uninstall/assets/icon-128.png" width="52" height="52" alt="" loading="lazy">
+        <article class="project-row" id="motionblock" data-product="motionblock">
+          <img class="project-icon" src="/motionblock/uninstall/assets/icon-128.png" width="56" height="56" alt="" loading="lazy">
           <div>
-            <h3 id="motion-title" lang="en">MotionBlock</h3>
-            <p data-i18n="motionBlockDescription">Stop GIFs, autoplay, and hover previews with controls for each site.</p>
+            <h3 lang="en">MotionBlock</h3>
+            <p>Stop GIFs, autoplay, and hover previews with controls for each site.</p>
             <div class="project-actions">
-              <a class="outbound" href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-labelledby="motion-chrome motion-title"><span id="motion-chrome">Chrome</span></a>
-              <a class="forward" href="extensions/stop-gifs/" hreflang="en" aria-labelledby="motion-guide motion-title"><span id="motion-guide" data-i18n="readGuide">Guide</span></a>
-              <a class="outbound" href="https://github.com/molodchyk/MotionBlock" aria-labelledby="motion-source motion-title"><span id="motion-source" data-i18n="sourceLink">Source</span></a>
+              <a href="https://chromewebstore.google.com/detail/motionblock-gif-blocker-a/hakggpkloechnmgdkojohpahbglnhcng" aria-label="MotionBlock on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/motionblock/" aria-label="MotionBlock on Firefox Add-ons">Firefox</a>
+              <a class="forward" href="/extensions/stop-gifs/" hreflang="en" aria-label="Guide · MotionBlock">Guide</a>
+              <a class="outbound" href="https://github.com/molodchyk/MotionBlock" aria-label="Source · MotionBlock">Source</a>
             </div>
           </div>
         </article>
         <article class="project-row">
           <span class="project-icon mail-icon" aria-hidden="true"></span>
           <div>
-            <h3 id="archive-title" lang="en">Molodchyk Mail Archive</h3>
-            <p data-i18n="mailArchiveDescription">Keep a searchable offline copy of Gmail messages and attachments on Windows.</p>
-            <div class="project-actions">
-              <a class="forward" href="mail-archive/" data-archive-link aria-labelledby="archive-link archive-title"><span id="archive-link" data-i18n="archivePage">About the app</span></a>
-            </div>
+            <h3 lang="en">Molodchyk Mail Archive</h3>
+            <p>Keep a searchable offline copy of Gmail messages and attachments on Windows.</p>
+            <div class="project-actions"><a class="forward" href="/mail-archive/">About the app</a></div>
           </div>
         </article>
-        <details class="more-projects">
-          <summary><span data-i18n="moreProjects">More projects</span></summary>
+        <details class="more-projects" id="more-projects">
+          <summary>More projects</summary>
           <div class="more-list">
-            <article>
-              <h3><a class="outbound" href="https://github.com/molodchyk/DiscordGIFBlocker" lang="en">Discord GIF Blocker</a></h3>
-              <p data-i18n="discordGifDescription">Block animated GIFs in Discord.</p>
-              <div class="project-actions"><a class="outbound" href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb" aria-label="Discord GIF Blocker · Chrome">Chrome</a></div>
+            <article data-product="discord-gif-blocker">
+              <h3 lang="en"><a class="outbound" href="https://github.com/molodchyk/DiscordGIFBlocker">Discord GIF Blocker</a></h3>
+              <p>Block animated GIFs in Discord.</p>
+              <div class="project-actions"><a href="https://chromewebstore.google.com/detail/discord-gif-blocker/kpkhmnaopmefcjmnglakfkmnbpgkhobb" aria-label="Discord GIF Blocker on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/discord-gif-blocker/" aria-label="Discord GIF Blocker on Firefox Add-ons">Firefox</a></div>
             </article>
-            <article>
-              <h3><a class="outbound" href="https://github.com/molodchyk/DiscordSearchBlocker" lang="en">Discord Search Blocker</a></h3>
-              <p data-i18n="discordSearchDescription">Hide the in-channel search field in Discord.</p>
-              <div class="project-actions"><a class="outbound" href="https://chromewebstore.google.com/detail/discord-search-blocker/nkmoecimnipoeijdcbohpebjpofmhegb" aria-label="Discord Search Blocker · Chrome">Chrome</a></div>
+            <article data-product="discord-search-blocker">
+              <h3 lang="en"><a class="outbound" href="https://github.com/molodchyk/DiscordSearchBlocker">Discord Search Blocker</a></h3>
+              <p>Hide the in-channel search field in Discord.</p>
+              <div class="project-actions"><a href="https://chromewebstore.google.com/detail/discord-search-blocker/nkmoecimnipoeijdcbohpebjpofmhegb" aria-label="Discord Search Blocker on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/discord-search-blocker/" aria-label="Discord Search Blocker on Firefox Add-ons">Firefox</a></div>
             </article>
-            <article>
-              <h3><a class="outbound" href="https://github.com/molodchyk/StorePilot" lang="en">StorePilot</a></h3>
-              <p data-i18n="storePilotDescription">Fill out Chrome Web Store listings with a Firefox add-on.</p>
-              <div class="project-actions"><a class="outbound" href="https://addons.mozilla.org/firefox/addon/storepilot/" aria-label="StorePilot · Firefox">Firefox</a></div>
+            <article data-product="storepilot">
+              <h3 lang="en"><a class="outbound" href="https://github.com/molodchyk/StorePilot">StorePilot</a></h3>
+              <p>Fill out Chrome Web Store listings with a Firefox add-on.</p>
+              <div class="project-actions"><a href="https://addons.mozilla.org/firefox/addon/storepilot/" aria-label="StorePilot on Firefox Add-ons">Firefox</a></div>
             </article>
-            <article>
-              <h3><a class="outbound" href="https://github.com/molodchyk/lockscreen-audio-guard" lang="en">Lockscreen Audio Guard</a></h3>
-              <p data-i18n="lockscreenDescription">Stop browser audio when Windows locks.</p>
-            </article>
-            <article>
-              <h3><a class="outbound" href="https://github.com/molodchyk/Defense_against_Distractions_Windows" lang="en">DaD Windows</a></h3>
-              <p data-i18n="dadWindowsDescription">A Windows companion design for focus sessions and lock-screen signals.</p>
-            </article>
-            <article>
-              <h3 lang="en">ConsentBlur</h3>
-              <p data-i18n="consentBlurDescription">A prototype for blurring unwanted image previews.</p>
+            <article data-product="lockscreen-audio-guard">
+              <h3 lang="en"><a class="outbound" href="https://github.com/molodchyk/lockscreen-audio-guard">Lockscreen Audio Guard</a></h3>
+              <p>Stop browser audio when Windows locks.</p>
+              <div class="project-actions"><a href="https://chromewebstore.google.com/detail/lockscreen-audio-guard/dfgpmhdddoegjgemiinjkicjjiaeojgk" aria-label="Lockscreen Audio Guard on the Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/disable-audio-on-lock/" aria-label="Lockscreen Audio Guard on Firefox Add-ons">Firefox</a></div>
             </article>
           </div>
+          <a class="forward" href="/extensions/" hreflang="en">Extension guides and downloads</a>
         </details>
       </div>
     </section>
-
     <div class="activity-band">
       <div class="activity-inner page-shell">
         <section id="now" aria-labelledby="now-title">
-          <h2 id="now-title" data-i18n="nowTitle">What I’m working on</h2>
+          <h2 id="now-title">What I’m working on</h2>
           <div class="now-items">
-            <article>
-              <h3><a class="forward" href="#defense-against-distractions" data-i18n="nowFocusTitle">Browser tools for focused work</a></h3>
-              <p data-i18n="nowFocusText">I’m improving the rules and feedback that help you stick to a focus session.</p>
-            </article>
-            <article>
-              <h3><a class="forward" href="mail-archive/" data-archive-link data-i18n="nowArchiveTitle">Archives you can read offline</a></h3>
-              <p data-i18n="nowArchiveText">I’m working on ways to keep original messages and attachments available in a searchable local archive.</p>
-            </article>
+            <article><h3><a class="forward" href="#defense-against-distractions">Browser tools for focused work</a></h3><p>I’m improving the rules and feedback that help you stick to a focus session.</p></article>
+            <article><h3><a class="forward" href="/mail-archive/">Archives you can read offline</a></h3><p>I’m working on ways to keep original messages and attachments available in a searchable local archive.</p></article>
           </div>
         </section>
         <section class="github-section" aria-labelledby="github-title">
-          <h2 id="github-title" data-i18n="githubTitle">GitHub activity</h2>
+          <h2 id="github-title">GitHub activity</h2>
           <p class="github-caption" id="repo-caption" data-i18n="githubSelected">Selected public repositories</p>
-          <ul class="repo-list" id="repoGrid">
+          <ul class="repo-list" id="repoGrid" data-public-repos="YouTubeMixBlocker MotionBlock HideYouTubeChannels PlayOneShort SearchPanelControls Defense_against_Distractions DiscordGIFBlocker DiscordSearchBlocker lockscreen-audio-guard TabGroupHistory BrowseVault new-tab-custom-url research-replay StorePilot element-evidence forvo-helper molodchyk.com">
             <li><a class="outbound" href="https://github.com/molodchyk/Defense_against_Distractions">Defense Against Distractions</a></li>
             <li><a class="outbound" href="https://github.com/molodchyk/YouTubeMixBlocker">YouTube Mix Blocker</a></li>
             <li><a class="outbound" href="https://github.com/molodchyk/MotionBlock">MotionBlock</a></li>
             <li><a class="outbound" href="https://github.com/molodchyk/molodchyk.com">molodchyk.com</a></li>
           </ul>
-          <a class="text-link outbound github-profile" href="https://github.com/molodchyk" data-i18n="githubProfile">View GitHub profile</a>
+          <a class="text-link outbound github-profile" href="https://github.com/molodchyk">View GitHub profile</a>
         </section>
       </div>
     </div>
-
     <div class="about-contact page-shell">
       <section id="about" aria-labelledby="about-title">
-        <h2 id="about-title" data-i18n="aboutTitle">About me</h2>
-        <p data-i18n="aboutTextOne">I’m Oleksandr Molodchyk, a software developer who likes making everyday tools easier to use and easier to understand.</p>
-        <p data-i18n="aboutTextTwo">I care about the settings that shape your day, from what plays in your browser to what stays on your own computer.</p>
+        <h2 id="about-title">About me</h2>
+        <p>I’m Oleksandr Molodchyk, a software developer who likes making everyday tools easier to use and easier to understand.</p>
+        <p>I care about the settings that shape your day, from what plays in your browser to what stays on your own computer.</p>
       </section>
       <section class="contact-panel" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title" data-i18n="contactTitle">Let’s talk</h2>
+        <h2 id="contact-title">Let’s talk</h2>
         <p data-i18n="contactIntro">Hiring a developer or planning a project? Tell me about the role or the problem you want to solve. Feedback on my tools is welcome too.</p>
         <a class="contact-address" href="mailto:molodchykr@gmail.com" dir="ltr">molodchykr@gmail.com</a>
         <div class="contact-links">
@@ -246,10 +212,17 @@
       </section>
     </div>
   </main>
-
   <footer class="site-footer page-shell">
     <span>&copy; <span id="year">2023–2026</span> Oleksandr Molodchyk</span>
-    <a class="outbound" href="https://github.com/molodchyk/molodchyk.com" data-i18n="footerSource">Site source</a>
+    <div class="start-choice" hidden>
+      <label><input type="checkbox" autocomplete="off" data-start-page> Start here next time</label>
+      <span role="status" data-error="This browser could not save your choice."></span>
+    </div>
+    <details class="page-feedback">
+        <summary>Page feedback</summary>
+        <div><p>Email me a suggestion or report a broken link. Leave out personal documents and passwords.</p><a dir="ltr" href="mailto:molodchykr@gmail.com?subject=molodchyk.com%20%C2%B7%20Software%20%C2%B7%20en">molodchykr@gmail.com</a></div>
+      </details>
+    <a class="outbound" href="https://github.com/molodchyk/molodchyk.com">Site source</a>
   </footer>
 </body>
 </html>

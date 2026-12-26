@@ -102,6 +102,7 @@ jobs:
           cp .nojekyll _site/.nojekyll
           cp -R assets _site/assets
           cp -R pages _site/pages
+          cp -R documents it hiring de uk vi _site/
           cp -R scripts _site/scripts
           cp -R styles _site/styles
           cp -R mail-archive _site/mail-archive

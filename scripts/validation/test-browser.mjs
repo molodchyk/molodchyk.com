@@ -3,9 +3,12 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { root, readText } from './lib.mjs';
+import { checkPortfolio, checkPreferences, checkPlainPages } from './test-portfolio.mjs';
 import { publicFiles } from '../deployment/files.mjs';
 
-const { chromium } = createRequire(import.meta.url)(process.env.PW_MODULE || 'playwright-core');
+const engine = process.env.PW_ENGINE || 'chromium';
+assert.ok(['chromium', 'firefox', 'webkit'].includes(engine));
+const engineType = createRequire(import.meta.url)(process.env.PW_MODULE || 'playwright-core')[engine];
 const files = publicFiles();
 const origin = 'https://molodchyk.com';
 const csp = readText('dist/_headers').match(/Content-Security-Policy: (.+)/)[1];
@@ -24,7 +27,11 @@ const products = [
   ['tab-group-history', 'xkjbbekv', null, 'Tab Group History & Restore']
 ];
 assert.equal(new Set(products.map(([, inbox]) => inbox)).size, products.length);
-const browser = await chromium.launch({ headless: true, channel: process.env.PW_CHANNEL || undefined });
+const browser = await engineType.launch({
+  headless: true,
+  channel: engine === 'chromium' ? process.env.PW_CHANNEL || undefined : undefined
+});
+console.log('Testing', engine, browser.version());
 const issues = [];
 const posts = [];
 let requestedGroups = [];
@@ -43,14 +50,15 @@ async function intercept(route) {
     if (url.origin === 'https://api.github.com' && request.method() === 'GET') {
       githubRequests++;
       const sample = { name: 'YouTubeMixBlocker', private: false, fork: false, archived: false, pushed_at: '2026-01-01T10:00:00Z' };
-      return route.fulfill({ json: [sample, { ...sample, private: true, name: 'Excluded' }] });
+      return route.fulfill({ json: [sample, { ...sample, private: true, name: 'MotionBlock' },
+        { ...sample, name: 'Unlisted' }, { ...sample, archived: true, name: 'StorePilot' }] });
     }
     issues.push('Unexpected request to ' + url.origin);
     return route.abort();
   }
   const file = url.pathname.substring(1) + (url.pathname.endsWith('/') ? 'index.html' : '');
   if (!files.has(file)) {
-    if (url.pathname === '/missing/') return route.fulfill({
+    if (url.pathname.endsWith('/missing/')) return route.fulfill({
       status: 404, path: path.join(root, 'dist/404.html'), headers: { 'Content-Security-Policy': csp }
     });
     issues.push('Missing file ' + file);
@@ -94,40 +102,11 @@ try {
     requestedGroups = [];
     await page.goto(origin + url, { waitUntil: 'load' });
     await page.locator('h1').first().waitFor();
+    await page.evaluate(() => document.fonts.ready);
   }
-  await visit('/?lang=vi');
-  assert.equal(githubRequests, 0, 'Defer the optional GitHub request until activity is near the viewport');
-  await page.locator('.timer-toggle').click();
-  assert.equal(await page.locator('.timer-toggle').getAttribute('data-i18n'), 'timerPause');
-  await page.locator('.timer-reset').click();
-  for (const language of ['vi', 'de', 'uk', 'en']) {
-    await page.locator('[data-language="' + language + '"]').click();
-    assert.equal(await page.locator('html').getAttribute('lang'), language);
-    const guideBase = '/extensions/' + (language === 'en' ? '' : language + '/');
-    const guides = await page.locator('a[href^="extensions/"]').evaluateAll(links => links.map(a => [a.pathname, a.hreflang]));
-    assert.equal(guides.length, 4);
-    assert.ok(guides.every(([url, lang]) => url.startsWith(guideBase) && lang === language));
-    assert.ok(guides.some(([url]) => url === guideBase + 'youtube-mix/'));
-    const contact = page.locator('.hero-actions a[href="#contact"]');
-    await contact.press('Enter');
-    assert.equal(new URL(page.url()).hash, '#contact');
-    const address = page.locator('#contact .contact-address');
-    assert.equal(await address.getAttribute('href'), 'mailto:' + (await address.innerText()).trim());
-    await page.evaluate(() => { window.denyClipboard = false; window.copiedAddress = null; });
-    await page.locator('.copy-email').click();
-    assert.equal(await page.evaluate(() => window.copiedAddress), (await address.innerText()).trim());
-    const success = await page.locator('.copy-status').innerText();
-    await page.evaluate(() => { window.denyClipboard = true; });
-    await page.locator('.copy-email').click();
-    const fallback = await page.locator('.copy-status').innerText();
-    assert.ok(success && fallback && fallback !== success);
-    await checkLayout(language + ' contact');
-  }
-  await page.locator('#repoGrid').scrollIntoViewIfNeeded();
-  await page.locator('#repoGrid time').waitFor();
-  assert.equal(githubRequests, 1);
-  assert.equal(await page.locator('#repoGrid li').count(), 1);
-  assert.equal(await page.locator('#repoGrid a').getAttribute('href'), 'https://github.com/molodchyk/YouTubeMixBlocker');
+  await checkPortfolio({ page, visit, checkLayout, requests: () => githubRequests });
+  await checkPreferences({ browser, origin, intercept });
+  assert.equal(posts.length, 0);
   for (const [i, [slug, inbox, browserName, productName]] of products.entries()) {
     const source = browserName || (productName ? 'chrome' : i % 2 ? 'opera' : 'firefox');
     const locale = ['en', 'vi', 'de', 'ar', 'uk'][i % 5];
@@ -147,6 +126,14 @@ try {
     assert.equal(await page.locator('html').getAttribute('dir'), locale === 'ar' ? 'rtl' : 'ltr');
     if (browserName) {
       assert.equal(await page.locator('.theme-switcher').getAttribute('role'), 'group');
+      const icons = await page.locator('.theme-switcher svg').evaluateAll(nodes => nodes.map(node => {
+        const { width, height } = node.getBoundingClientRect();
+        return width >= 16 && height >= 16 && getComputedStyle(node).stroke !== 'none';
+      }));
+      assert.deepEqual(icons, [true, true, true], 'Feedback header icons must remain visible');
+      await page.locator('[data-theme-choice=dark]').click();
+      assert.equal(await page.locator('[data-theme-choice=dark]').getAttribute('aria-pressed'), 'true');
+      await page.locator('[data-theme-choice=system]').click();
     } else if (locale === 'ar') {
       assert.match(await page.locator('#feedback-privacy').innerText(), /اسم الإضافة/);
       assert.match(await page.locator('option[value="did_not_work_as_expected"]').innerText(), /كما توقعت/);
@@ -157,12 +144,20 @@ try {
     assert.equal(posts.length, i);
     assert.equal(await page.locator('#reason').evaluate(select => select.validity.valueMissing), true);
     await page.locator('#reason').selectOption('other');
+    const written = { details: 'Ü + відео & tiếng Việt = 100%', requested_feature: 'A & B + C', reply_address: 'sample+test@example.invalid' };
+    if (!browserName) {
+      await page.locator('#contact').fill('bad-address');
+      await send.click();
+      assert.equal(await page.locator('#contact').evaluate(el => el.validity.typeMismatch), true);
+      assert.equal(posts.length, i, 'An invalid reply address must not submit');
+    }
+    for (const [field, value] of Object.entries(written)) await page.locator('[name="' + field + '"]').fill(value);
     await checkLayout(slug);
     await Promise.all([page.waitForURL(endpoint), send.click()]);
     assert.equal(posts.length, i + 1);
     assert.equal(posts.at(-1).endpoint, endpoint);
     const fields = posts.at(-1).fields;
-    for (const [name, value] of Object.entries({ reason: 'other', language: locale, source, version: '1.3.3', _gotcha: '' })) {
+    for (const [name, value] of Object.entries({ ...written, reason: 'other', language: locale, source, version: '1.3.3', _gotcha: '' })) {
       assert.equal(fields[name], value, slug + ' ' + name);
     }
     if (!browserName) assert.equal(fields.product, slug);
@@ -250,12 +245,38 @@ try {
     return parseFloat(style.lineHeight) >= parseFloat(style.fontSize) * 1.4;
   }));
   await checkLayout('Malayalam feedback');
+  // A 404 can arrive at any depth. Its assets must be absolute, and the
+  // recovery links must discard the unknown URL while keeping the language.
+  for (const [missing, lang] of [
+    ['/missing/?lang=en', 'en'], ['/de/documents/missing/', 'de'],
+    ['/extensions/vi/missing/', 'vi'], ['/de/it/missing/?lang=uk&unknown=example', 'uk']
+  ]) {
+    await visit(missing);
+    await page.locator('.appearance summary').waitFor();
+    assert.equal(await page.locator('html').getAttribute('lang'), lang);
+    assert.equal(await page.locator('.language [aria-current]').getAttribute('hreflang'), lang);
+    assert.equal(await page.locator('.language summary [lang]').getAttribute('lang'), lang);
+    assert.equal(await page.locator('.main-nav [data-path]').count(), 4);
+    assert.equal(await page.locator('.main-nav [aria-current]').count(), 0);
+    assert.equal(await page.locator('.missing-code').innerText(), '404');
+    assert.match(await page.locator('main').evaluate(el => getComputedStyle(el).fontFamily), /Manrope/);
+    assert.equal(await page.locator('.hero-copy a').nth(1).getAttribute('href'),
+      lang === 'en' ? '/extensions/' : '/extensions/' + lang + '/');
+    assert.equal(await page.locator('a[href*="unknown"]').count(), 0);
+    await checkLayout('recovery screen ' + lang);
+  }
+  await page.locator('.language summary').click();
+  await page.locator('.language a[hreflang=de]').click();
+  await page.locator('html[lang=de] .missing-code').waitFor();
+  await checkLayout('recovery after language change');
+  assert.equal(new URL(page.url()).search, '?lang=de');
   await visit('/missing/?lang=uk');
   assert.equal(await page.locator('html').getAttribute('lang'), 'uk');
   await page.locator('main a[href$="#contact"]').click();
   assert.equal(new URL(page.url()).hash, '#contact');
   assert.equal(new URL(page.url()).searchParams.get('lang'), 'uk');
   await page.locator('.header-controls').waitFor();
+  await page.waitForURL(/\/uk\/\?lang=uk#contact$/);
   assert.equal(await page.locator('html').getAttribute('lang'), 'uk');
   await checkLayout('recovery');
   await context.close();
@@ -263,16 +284,12 @@ try {
   const plain = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: 'block' });
   await plain.route('**/*', intercept);
   const basic = await plain.newPage();
-  await basic.goto(origin + '/#contact');
-  assert.ok(await basic.locator('.contact-address').isVisible());
-  assert.equal(await basic.locator('.copy-email').isVisible(), false);
-  await basic.goto(origin + '/extensions/vi/');
-  await basic.locator('h3 a[href="youtube-mix/"]').press('Enter');
-  await basic.waitForURL(origin + '/extensions/vi/youtube-mix/');
-  await basic.locator('nav a[hreflang="de"]').click();
-  await basic.waitForURL(origin + '/extensions/de/youtube-mix/');
-  assert.equal(await basic.locator('html').getAttribute('lang'), 'de');
-  assert.ok(await basic.locator('a[href="/?lang=de#contact"]').isVisible());
+  await checkPlainPages(basic, origin);
+  await basic.goto(origin + '/missing/');
+  await basic.locator('.language summary').click();
+  await basic.locator('.language a[hreflang=uk]').click();
+  await basic.waitForURL(origin + '/uk/#top');
+  assert.equal(await basic.locator('html').getAttribute('lang'), 'uk');
   await basic.goto(origin + '/extensions/uninstall/#product=storepilot');
   assert.equal(await basic.locator('#feedback-form').isVisible(), false);
   assert.ok(await basic.locator('#feedback-unavailable a[href="/#contact"]').isVisible());
@@ -284,6 +301,7 @@ try {
   assert.ok(await basic.locator('#affected-page').isDisabled());
   await plain.close();
   assert.deepEqual(issues, []);
+  console.log('Checked audience switching, start preferences, keyboard, themes, timer, directory and guides.');
   console.log('Checked contact in four languages, ' + products.length + ' feedback destinations, three page and language cases, switching products, missing translations, 404 and no-JS access.');
 } finally {
   await browser.close();

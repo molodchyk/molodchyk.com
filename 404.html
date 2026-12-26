@@ -4,30 +4,214 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f7f3" id="theme-color-meta">
   <title>Page not found · Oleksandr Molodchyk</title>
   <link rel="icon" type="image/png" href="/assets/site-icon.png">
-  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
-  <script type="module" src="/pages/error/index.js"></script>
+  <script src="/scripts/app/start.js?v=20261226"></script>
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261203">
+  <link rel="stylesheet" href="/styles/base.css?v=20261203">
+  <link rel="stylesheet" href="/styles/portfolio.css?v=20261226">
+  <link rel="stylesheet" href="/styles/controls.css?v=20261226">
+  <link rel="stylesheet" href="/pages/home/home.css?v=20261226">
+  <link rel="stylesheet" href="/pages/home/focus.css?v=20261226">
+  <link rel="stylesheet" href="/pages/home/paths.css?v=20261226">
+  <link rel="stylesheet" href="/pages/home/responsive.css?v=20261226">
+  <link rel="stylesheet" href="/pages/error/recovery.css?v=20261226">
+  <script type="module" src="/pages/error/index.js?v=20261226"></script>
+  <script type="module" src="/scripts/app/controls.js?v=20261226"></script>
 </head>
-<body>
-  <header class="archive-header">
-    <a href="/" data-home>Oleksandr Molodchyk</a>
-    <nav aria-label="Language" data-i18n-label="languages">
-      <a href="?lang=en" lang="en" hreflang="en">English</a>
-      <a href="?lang=de" lang="de" hreflang="de">Deutsch</a>
-      <a href="?lang=uk" lang="uk" hreflang="uk">Українська</a>
-      <a href="?lang=vi" lang="vi" hreflang="vi">Tiếng Việt</a>
-    </nav>
+<body class="recovery">
+  <div id="recovery">
+  <a class="skip-link" href="#top">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner page-shell">
+      <a class="brand" href="/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/#top" data-path="software">Software</a>
+        <a href="/documents/" data-path="documents"><span class="wide-label">Document help</span><span class="short-label">Documents</span></a>
+        <a href="/it/" data-path="it"><span class="wide-label">IT &amp; websites</span><span class="short-label">IT &amp; web</span></a>
+        <a href="/hiring/" data-path="hiring">Hiring</a>
+      </nav>
+      <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Appearance" title="Appearance"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Appearance">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>System</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Dark</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Language · </span><span lang="en">English</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Language">
+          <a href="/#top" lang="en" hreflang="en" aria-current="page">English</a>
+          <a href="/de/#top" lang="de" hreflang="de">Deutsch</a>
+          <a href="/uk/#top" lang="uk" hreflang="uk">Українська</a>
+          <a href="/vi/#top" lang="vi" hreflang="vi">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
+    </div>
   </header>
-  <main>
-    <p class="date">404</p>
-    <h1 data-i18n="heading">Page not found</h1>
-    <p class="intro" data-i18n="intro">The link may be out of date. Try one of these pages or let me know which link you followed.</p>
-    <div class="links">
-      <a href="/" data-home data-i18n="home">Home</a>
-      <a href="/extensions/" data-i18n="guides">Extension guides</a>
-      <a href="/#contact" data-home data-i18n="contact">Contact me</a>
+  <main class="hero page-shell" id="top" tabindex="-1">
+    <div class="hero-copy">
+      <h1><span>Page</span> <span>not found</span></h1>
+      <p class="intro">This link may be out of date. Try the guides or tell me which link brought you here.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/?lang=en">Home</a>
+        <a class="text-link" href="/extensions/">Extension guides</a>
+        <a class="text-link" href="/?lang=en#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="illustration missing-screen">
+      <img class="print-art" src="/assets/portfolio/computer.webp" width="1536" height="1024" alt="">
+      <span class="missing-code">404</span>
     </div>
   </main>
+  </div>
+  <template lang="de">
+  <a class="skip-link" href="#top">Zum Inhalt springen</a>
+  <header class="site-header">
+    <div class="header-inner page-shell">
+      <a class="brand" href="/de/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a href="/de/#top" data-path="software">Software</a>
+        <a href="/de/documents/" data-path="documents">Dokumente</a>
+        <a href="/de/it/" data-path="it"><span class="wide-label">IT &amp; Websites</span><span class="short-label">IT &amp; Web</span></a>
+        <a href="/de/hiring/" data-path="hiring"><span class="wide-label">Für Arbeitgeber</span><span class="short-label">Arbeitgeber</span></a>
+      </nav>
+      <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Darstellung" title="Darstellung"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Darstellung">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>System</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Hell</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Dunkel</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Sprache · </span><span lang="de">Deutsch</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Sprache">
+          <a href="/#top" lang="en" hreflang="en">English</a>
+          <a href="/de/#top" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+          <a href="/uk/#top" lang="uk" hreflang="uk">Українська</a>
+          <a href="/vi/#top" lang="vi" hreflang="vi">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
+    </div>
+  </header>
+  <main class="hero page-shell" id="top" tabindex="-1">
+    <div class="hero-copy">
+      <h1><span>Seite</span> <span>nicht gefunden</span></h1>
+      <p class="intro">Der Link ist vielleicht veraltet. Schau in den Anleitungen nach oder schreib mir, welcher Link dich hierher geführt hat.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/de/?lang=de">Startseite</a>
+        <a class="text-link" href="/extensions/de/">Anleitungen</a>
+        <a class="text-link" href="/de/?lang=de#contact">Kontakt</a>
+      </div>
+    </div>
+    <div class="illustration missing-screen">
+      <img class="print-art" src="/assets/portfolio/computer.webp" width="1536" height="1024" alt="">
+      <span class="missing-code">404</span>
+    </div>
+  </main>
+  </template>
+  <template lang="uk">
+  <a class="skip-link" href="#top">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="header-inner page-shell">
+      <a class="brand" href="/uk/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+      <nav class="main-nav" aria-label="Головна навігація">
+        <a href="/uk/#top" data-path="software">Програми</a>
+        <a href="/uk/documents/" data-path="documents">Документи</a>
+        <a href="/uk/it/" data-path="it"><span class="wide-label">ІТ та сайти</span><span class="short-label">ІТ та веб</span></a>
+        <a href="/uk/hiring/" data-path="hiring"><span class="wide-label">Роботодавцям</span><span class="short-label">Портфоліо</span></a>
+      </nav>
+      <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Вигляд" title="Вигляд"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Вигляд">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>Системна</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Світла</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Темна</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Мова · </span><span lang="uk">Українська</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Мова">
+          <a href="/#top" lang="en" hreflang="en">English</a>
+          <a href="/de/#top" lang="de" hreflang="de">Deutsch</a>
+          <a href="/uk/#top" lang="uk" hreflang="uk" aria-current="page">Українська</a>
+          <a href="/vi/#top" lang="vi" hreflang="vi">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
+    </div>
+  </header>
+  <main class="hero page-shell" id="top" tabindex="-1">
+    <div class="hero-copy">
+      <h1><span>Сторінку</span> <span>не знайдено</span></h1>
+      <p class="intro">Можливо, посилання застаріло. Перегляньте інструкції або напишіть мені, за яким посиланням ви перейшли.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/uk/?lang=uk">Головна</a>
+        <a class="text-link" href="/extensions/uk/">Інструкції</a>
+        <a class="text-link" href="/uk/?lang=uk#contact">Написати мені</a>
+      </div>
+    </div>
+    <div class="illustration missing-screen">
+      <img class="print-art" src="/assets/portfolio/computer.webp" width="1536" height="1024" alt="">
+      <span class="missing-code">404</span>
+    </div>
+  </main>
+  </template>
+  <template lang="vi">
+  <a class="skip-link" href="#top">Chuyển đến nội dung chính</a>
+  <header class="site-header">
+    <div class="header-inner page-shell">
+      <a class="brand" href="/vi/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="/vi/#top" data-path="software">Phần mềm</a>
+        <a href="/vi/documents/" data-path="documents">Giấy tờ</a>
+        <a href="/vi/it/" data-path="it"><span class="wide-label">CNTT và web</span><span class="short-label">IT và web</span></a>
+        <a href="/vi/hiring/" data-path="hiring">Tuyển dụng</a>
+      </nav>
+      <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Giao diện" title="Giao diện"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Giao diện">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>Theo hệ thống</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Sáng</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Tối</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Ngôn ngữ · </span><span lang="vi">Tiếng Việt</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Ngôn ngữ">
+          <a href="/#top" lang="en" hreflang="en">English</a>
+          <a href="/de/#top" lang="de" hreflang="de">Deutsch</a>
+          <a href="/uk/#top" lang="uk" hreflang="uk">Українська</a>
+          <a href="/vi/#top" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
+    </div>
+  </header>
+  <main class="hero page-shell" id="top" tabindex="-1">
+    <div class="hero-copy">
+      <h1><span>Không tìm</span> <span>thấy trang</span></h1>
+      <p class="intro">Có thể liên kết đã cũ. Hãy xem hướng dẫn hoặc cho tôi biết bạn đã nhấp vào liên kết nào.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/vi/?lang=vi">Trang chủ</a>
+        <a class="text-link" href="/extensions/vi/">Hướng dẫn</a>
+        <a class="text-link" href="/vi/?lang=vi#contact">Liên hệ</a>
+      </div>
+    </div>
+    <div class="illustration missing-screen">
+      <img class="print-art" src="/assets/portfolio/computer.webp" width="1536" height="1024" alt="">
+      <span class="missing-code">404</span>
+    </div>
+  </main>
+  </template>
 </body>
 </html>

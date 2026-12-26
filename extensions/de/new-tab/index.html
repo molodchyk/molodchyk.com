@@ -16,23 +16,42 @@
   <meta property="og:title" content="In jedem neuen Chrome-Tab eine bestimmte Website öffnen">
   <meta property="og:description" content="Wähle zwischen einer Verknüpfung, der Startseiten-Schaltfläche und einer eigenen Seite für neue Tabs. Behalte die Adressleiste zum Tippen im Fokus.">
   <meta property="og:url" content="https://molodchyk.com/extensions/de/new-tab/">
-  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+  <script src="/scripts/app/start.js?v=20261226"></script>
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261203">
+  <link rel="stylesheet" href="/styles/base.css?v=20261203">
+  <link rel="stylesheet" href="/styles/article.css?v=20261226">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261226">
+  <link rel="stylesheet" href="/styles/controls.css?v=20261226">
+  <script type="module" src="/scripts/app/controls.js?v=20261226"></script>
 </head>
 <body>
   <a class="skip-link" href="#guide">Zum Inhalt</a>
-  <header class="archive-header">
-    <a href="/?lang=de">Oleksandr Molodchyk</a>
-    <nav aria-label="Navigation">
+  <header class="archive-header portfolio-bar">
+    <a class="brand" href="/de/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+    <nav class="guide-nav" aria-label="Hauptnavigation">
       <a href="/extensions/de/">Alle Anleitungen</a>
-      <a href="/?lang=de#contact">Kontakt</a>
-      <a href="https://github.com/molodchyk">GitHub</a>
+      <a href="/de/#contact">Kontakt</a>
+      <a class="outbound" href="https://github.com/molodchyk">GitHub</a>
     </nav>
-    <nav class="guide-languages" aria-label="Sprache">
-      <a href="/extensions/new-tab/" lang="en" hreflang="en">English</a>
-      <a href="/extensions/de/new-tab/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
-      <a href="/extensions/uk/new-tab/" lang="uk" hreflang="uk">Українська</a>
-      <a href="/extensions/vi/new-tab/" lang="vi" hreflang="vi">Tiếng Việt</a>
-    </nav>
+    <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Darstellung" title="Darstellung"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Darstellung">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>System</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Hell</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Dunkel</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Sprache · </span><span lang="de">Deutsch</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Sprache">
+          <a href="/extensions/new-tab/" lang="en" hreflang="en">English</a>
+          <a href="/extensions/de/new-tab/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+          <a href="/extensions/uk/new-tab/" lang="uk" hreflang="uk">Українська</a>
+          <a href="/extensions/vi/new-tab/" lang="vi" hreflang="vi">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
   </header>
   <main id="guide">
     <h1>In jedem neuen Chrome-Tab eine bestimmte Website öffnen</h1>
@@ -51,9 +70,14 @@
     <p><a href="https://support.google.com/chrome/answer/95314?hl=de">Startseite und Startverhalten in Chrome</a> · <a href="https://support.google.com/chrome/answer/11032183">Verknüpfungen in neuen Tabs</a></p>
     <aside aria-label="Links zur Erweiterung">
       <h2>New Tab: Custom URL</h2>
-      <div class="links"><a href="https://chromewebstore.google.com/detail/new-tab-custom-url/agdlledcbbecekajeeapdaklfkpbpbli" aria-label="New Tab: Custom URL im Chrome Web Store">Chrome</a> <a href="https://github.com/molodchyk/new-tab-custom-url">Quellcode</a></div>
+      <p class="firefox-note">Öffne in Firefox einen neuen Tab, gib deine Adresse ein und speichere sie. Teste sie in einem weiteren Tab. Über die Schaltfläche in der Symbolleiste kannst du die Adresse ändern oder entfernen.</p>
+      <div class="links"><a href="https://chromewebstore.google.com/detail/new-tab-custom-url/agdlledcbbecekajeeapdaklfkpbpbli" aria-label="New Tab: Custom URL im Chrome Web Store">Chrome</a> <a href="https://addons.mozilla.org/firefox/addon/new-tab-website-shortcut/?utm_source=molodchyk.com&amp;utm_medium=referral&amp;utm_campaign=guides&amp;utm_content=new-tab" aria-label="New Tab: Custom URL bei Firefox Add-ons">Firefox</a> <a href="https://github.com/molodchyk/new-tab-custom-url">Quellcode</a></div>
     </aside>
     <p class="next-guide"><a href="../chrome-history/">Verlauf länger als 90 Tage behalten</a> · <a href="/extensions/de/">Alle Anleitungen</a></p>
   </main>
+  <footer class="guide-footer"><details class="page-feedback">
+        <summary>Feedback zur Seite</summary>
+        <div><p>Schreib mir einen Vorschlag oder melde einen defekten Link. Lass persönliche Dokumente und Passwörter weg.</p><a dir="ltr" href="mailto:molodchykr@gmail.com?subject=molodchyk.com%20%C2%B7%20New%20Tab%3A%20Custom%20URL%20%C2%B7%20de">molodchykr@gmail.com</a></div>
+      </details></footer>
 </body>
 </html>

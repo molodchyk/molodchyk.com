@@ -16,23 +16,42 @@
   <meta property="og:title" content="Tắt tiếng Chrome hoặc Firefox khi khóa Windows">
   <meta property="og:description" content="Tìm thẻ đang phát âm thanh và thiết lập Lockscreen Audio Guard cho Chrome hoặc Firefox trên Windows.">
   <meta property="og:url" content="https://molodchyk.com/extensions/vi/mute-on-lock/">
-  <link rel="stylesheet" href="/extensions/guides.css?v=20261215">
+  <script src="/scripts/app/start.js?v=20261226"></script>
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261203">
+  <link rel="stylesheet" href="/styles/base.css?v=20261203">
+  <link rel="stylesheet" href="/styles/article.css?v=20261226">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261226">
+  <link rel="stylesheet" href="/styles/controls.css?v=20261226">
+  <script type="module" src="/scripts/app/controls.js?v=20261226"></script>
 </head>
 <body>
   <a class="skip-link" href="#guide">Chuyển đến nội dung</a>
-  <header class="archive-header">
-    <a href="/?lang=vi">Oleksandr Molodchyk</a>
-    <nav aria-label="Điều hướng">
+  <header class="archive-header portfolio-bar">
+    <a class="brand" href="/vi/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+    <nav class="guide-nav" aria-label="Điều hướng chính">
       <a href="/extensions/vi/">Tất cả hướng dẫn</a>
-      <a href="/?lang=vi#contact">Liên hệ</a>
-      <a href="https://github.com/molodchyk">GitHub</a>
+      <a href="/vi/#contact">Liên hệ</a>
+      <a class="outbound" href="https://github.com/molodchyk">GitHub</a>
     </nav>
-    <nav class="guide-languages" aria-label="Ngôn ngữ">
-      <a href="/extensions/mute-on-lock/" lang="en" hreflang="en">English</a>
-      <a href="/extensions/de/mute-on-lock/" lang="de" hreflang="de">Deutsch</a>
-      <a href="/extensions/uk/mute-on-lock/" lang="uk" hreflang="uk">Українська</a>
-      <a href="/extensions/vi/mute-on-lock/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
-    </nav>
+    <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Giao diện" title="Giao diện"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Giao diện">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>Theo hệ thống</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Sáng</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Tối</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Ngôn ngữ · </span><span lang="vi">Tiếng Việt</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Ngôn ngữ">
+          <a href="/extensions/mute-on-lock/" lang="en" hreflang="en">English</a>
+          <a href="/extensions/de/mute-on-lock/" lang="de" hreflang="de">Deutsch</a>
+          <a href="/extensions/uk/mute-on-lock/" lang="uk" hreflang="uk">Українська</a>
+          <a href="/extensions/vi/mute-on-lock/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
   </header>
   <main id="guide">
     <h1>Tắt tiếng Chrome hoặc Firefox khi khóa Windows</h1>
@@ -59,5 +78,9 @@
     </aside>
     <p class="next-guide"><a href="../stop-gifs/">Dừng ảnh GIF và video tự phát</a> · <a href="/extensions/vi/">Tất cả hướng dẫn</a></p>
   </main>
+  <footer class="guide-footer"><details class="page-feedback">
+        <summary>Góp ý cho trang</summary>
+        <div><p>Gửi góp ý hoặc báo liên kết hỏng qua email. Đừng gửi giấy tờ cá nhân hay mật khẩu.</p><a dir="ltr" href="mailto:molodchykr@gmail.com?subject=molodchyk.com%20%C2%B7%20Lockscreen%20Audio%20Guard%20%C2%B7%20vi">molodchykr@gmail.com</a></div>
+      </details></footer>
 </body>
 </html>

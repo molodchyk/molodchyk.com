@@ -1,0 +1,11 @@
+.missing-screen { position: relative; container-type: inline-size; }
+.missing-code {
+  position: absolute;
+  left: 50.6%;
+  top: 30.7%;
+  transform: translate(-50%, -50%);
+  color: var(--accent);
+  font: 400 19.2cqi/1 VT323, ui-monospace, monospace;
+}
+html[lang=de] .recovery h1 { font-size: min(13.6cqi, 6.6rem); }
+html[lang=uk] .recovery h1 { font-size: min(14.25cqi, 6.45rem); }

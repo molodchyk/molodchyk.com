@@ -1,0 +1,233 @@
+.symbol {
+  display: inline-block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+.brand, .header-controls, .picker > summary {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand, header.archive-header .brand {
+  gap: .72rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: clamp(1.1rem, 1.7vw, 1.67rem);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.35em;
+  height: 2.1em;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: .43em;
+  background: var(--cobalt);
+  color: white;
+  font-size: clamp(.96rem, 1.18vw, 1.16rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+
+.header-controls {
+  position: relative;
+  gap: .5rem;
+  flex: none;
+  line-height: 1.25;
+  font-size: clamp(.97rem, 1.25vw, 1.19rem);
+  color: var(--ink);
+  font-weight: 750;
+}
+
+.picker {
+  position: relative;
+  font-size: inherit;
+}
+
+.picker > summary, .page-feedback summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.picker > summary::-webkit-details-marker,
+.page-feedback summary::-webkit-details-marker { display: none; }
+
+.picker > summary {
+  gap: .46rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  justify-content: center;
+  letter-spacing: -.025em;
+}
+
+.appearance > summary { padding-inline: .5rem; }
+.language > summary { padding-inline: .65rem .12rem; }
+.appearance:not([hidden]) + .language > summary::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -.2rem;
+  height: 1.22em;
+  width: 1px;
+  background: var(--line);
+}
+
+.picker > summary:hover, .picker[open] > summary { color: var(--accent); }
+.picker > summary > svg { width: 1.28em; height: 1.28em; }
+.picker > summary > .icon-down { width: .96em; height: .96em; stroke-width: 2.5; }
+.picker[open] .icon-down { transform: rotate(180deg); }
+
+.picker .picker-list, .archive-header .picker .picker-list {
+  display: grid;
+  position: absolute;
+  z-index: 10;
+  inset: calc(100% + .35rem) 0 auto auto;
+  width: max-content;
+  min-width: 11.6rem;
+  max-width: calc(100vw - 2.5rem);
+  max-height: min(18rem, 72dvh);
+  overflow: auto;
+  margin: 0;
+  padding: .35rem;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 42%, Canvas);
+  border-radius: .75rem;
+  font-size: clamp(1rem, 1.22vw, 1.15rem);
+  box-shadow: 0 5px 12px #1114290d, 0 12px 35px #11142915;
+}
+
+.picker .picker-list > :is(button,a),
+header.archive-header .picker .picker-list a {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: .65rem;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: .45rem 2.55rem .45rem .82rem;
+  border: none;
+  border-radius: .4rem;
+  text-decoration: none;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.picker .picker-list > :is(button, a):is(:hover, :focus-visible),
+header.archive-header .picker .picker-list a:is(:hover, :focus-visible) {
+  background: var(--active);
+  color: var(--accent);
+  outline-offset: -3px;
+}
+
+.picker .picker-list :is([aria-current], [aria-pressed=true])::after {
+  position: absolute;
+  right: 1rem;
+  top: 36%;
+  width: .78rem;
+  height: .4rem;
+  content: "";
+  transform: rotate(-45deg);
+  border: solid var(--accent);
+  border-width: 0 0 .15rem .15rem;
+}
+
+.header-controls .picker .picker-list > :is([aria-current], [aria-pressed=true]) {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.guide-footer {
+  width: min(calc(100% - 2.5rem), 43rem);
+  margin-inline: auto;
+  padding: .8rem 0 1.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.page-feedback summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.page-feedback > div { max-width: 45ch; padding: 0 0 1rem; }
+.page-feedback p { margin: 0 0 .45rem; }
+.page-feedback a { color: var(--accent); overflow-wrap: anywhere; }
+
+@media (max-width: 43rem) {
+  .header-controls { gap: .25rem; }
+  .brand, header.archive-header .brand { white-space: normal; gap: .5rem; }
+  .language > summary { padding-left: .4rem; gap: .3rem; }
+  .picker.appearance { position: static; }
+  .appearance > .picker-list { inset-inline-end: 0; }
+}
+@media (max-width: 35rem) {
+  .header-inner, header.archive-header.portfolio-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .main-nav, .guide-nav { grid-column: 1 / -1; }
+  .brand { justify-self: start; }
+  .header-controls { justify-self: end; }
+  .brand, header.archive-header .brand { gap: .45rem; font-size: 1rem; }
+  .brand .wordmark { max-width: 5.55em; }
+  .picker > summary { font-size: 1rem; }
+}
+@media (max-width: 24rem) {
+  .brand, header.archive-header .brand { font-size: .92rem; gap: .35rem; }
+  .brand-mark { font-size: .88rem; }
+  .language > summary { font-size: .94rem; gap: .18rem; padding-inline: .33rem 0; }
+}
+@media (max-width: 22rem) {
+  .language > summary .icon-down { display: none; }
+  header.archive-header.portfolio-bar { width: calc(100% - 2rem); }
+  .brand .wordmark { max-width: 5.45em; }
+  .appearance > summary { min-width: 2.45rem; padding-inline: .3rem; }
+  .header-controls { gap: .12rem; }
+}
+
+/* At two-row header sizes anchor the menu to the whole header. The
+   audience links stay visible and remain usable while it is open. */
+@media (max-width: 70rem) {
+  .header-inner { position: relative; }
+  .header-inner :is(.header-controls, .picker) { position: static; }
+  .header-inner .picker > summary { position: relative; }
+}
+@media (max-width: 58rem) {
+  .archive-header.portfolio-bar { position: relative; }
+  .portfolio-bar :is(.header-controls, .picker) { position: static; }
+  .portfolio-bar .picker > summary { position: relative; }
+}
+@media (max-width: 35rem) {
+  .picker.language .picker-list, .archive-header .picker.language .picker-list {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .14rem;
+    padding: .38rem;
+  }
+  .picker.language .picker-list > a, header.archive-header .picker.language .picker-list a {
+    padding-inline: .62rem 1.64rem;
+    min-height: 3rem;
+    font-size: clamp(.9rem, 4vw, 1.05rem);
+  }
+  .picker.language .picker-list [aria-current] { background: var(--active); }
+  .picker.language .picker-list [aria-current]::after { right: .6rem; }
+}

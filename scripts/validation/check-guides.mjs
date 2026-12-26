@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readText, root, walkFiles } from './lib.mjs';
+import { paths, route as audienceRoute } from '../portfolio/paths.mjs';
+import { listings, products } from '../portfolio/catalog.mjs';
 
 const origin = 'https://molodchyk.com';
 const urlList = [...readText('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -19,7 +21,7 @@ const externalLinks = html => Array.from(html.matchAll(/<a\b[^>]*\bhref="(https:
 
 assert.equal(sitemap.size, urlList.length, 'Duplicate URL in sitemap');
 assert.ok(readText('robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
-for (const item of ['sitemap.xml', 'robots.txt', 'extensions', '404.html']) {
+for (const item of ['sitemap.xml', 'robots.txt', 'extensions', '404.html', 'documents', 'it', 'hiring', 'de', 'uk', 'vi']) {
   assert.ok(workflow.split('\n').some(line => line.includes('cp ') && line.split(/\s+/).includes(item)),
     'Deployment is missing ' + item);
 }
@@ -34,6 +36,49 @@ for (const address of sitemap) {
   assert.ok(html.includes('rel="canonical" href="' + address + '"'), 'Canonical mismatch on ' + address);
   documents.set(page.pathname, html);
 }
+// A translation is a destination in its own right. Check its active tab,
+// alternate URLs, fragments and contact details even if JavaScript never runs.
+for (const language of languages) {
+  for (const audience of Object.keys(paths)) {
+    const route = audienceRoute(audience, language);
+    const html = documents.get(route);
+    assert.ok(html?.includes('<html lang="' + language + '"'), 'Missing localized page ' + route);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, route);
+    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(ids).size, ids.length, 'Duplicate ID ' + route);
+    assert.ok(html.includes('data-path="' + audience + '" aria-current="page"'));
+    assert.equal((html.match(/aria-current="page"/g) || []).length, 2, 'Active page and language');
+    assert.doesNotMatch(html, /(?:\bfile:\/\/|localhost|127\.0\.0\.1|<form\b|<iframe\b)/i);
+    for (const name of Object.keys(paths)) {
+      const expected = audienceRoute(name, language) + (name === 'software' ? '#top' : '');
+      assert.ok(html.includes('href="' + expected + '" data-path="' + name + '"'), route + ' → ' + name);
+    }
+    for (const alternate of languages) {
+      const target = audienceRoute(audience, alternate);
+      assert.ok(html.includes('rel="alternate" hreflang="' + alternate + '" href="' + origin + target + '"'));
+      const href = target + (alternate === 'en' ? '?lang=en' : '');
+      assert.ok(html.includes('href="' + href + '" lang="' + alternate + '" hreflang="' + alternate + '"'));
+    }
+    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const link = new URL(href.replaceAll('&amp;', '&'), origin + route);
+      if (link.protocol === 'mailto:') {
+        assert.equal(link.pathname, 'molodchykr@gmail.com');
+        assert.ok(!link.search || [...link.searchParams.keys()].join() === 'subject');
+        continue;
+      }
+      assert.equal(link.protocol, 'https:', route + ' invalid link');
+      if (link.origin !== origin) continue;
+      assert.ok(documents.has(link.pathname), 'Missing public destination ' + href);
+      if (link.hash) assert.ok(documents.get(link.pathname).includes('id="' + link.hash.slice(1) + '"'), href);
+    }
+    if (audience === 'hiring') {
+      const guide = documents.get(directoryFor(language) + products['youtube-mix-blocker'].guide);
+      const urls = [...html.matchAll(/<code dir="ltr">([^\n]+?)<\/code>/g)].map(m => m[1].replace(/<\/?del>/g, ''));
+      assert.equal(urls.length, 2);
+      assert.ok(urls.every(url => guide.includes(url)), 'Hiring example and guide diverged');
+    }
+  }
+}
 for (const file of walkFiles(path.join(root, 'extensions'))) {
   const relative = path.relative(root, file).split(path.sep).join('/');
   if (!relative.endsWith('/index.html') || relative.includes('/uninstall/')) continue;
@@ -43,6 +88,13 @@ for (const file of walkFiles(path.join(root, 'extensions'))) {
   assert.equal((html.match(/<h1\b/g) || []).length, 1, 'Expected one title on ' + route);
   for (const [, reference] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const link = new URL(reference.replaceAll('&amp;', '&'), origin + route);
+    if (link.protocol === 'mailto:') {
+      assert.equal(link.pathname, 'molodchykr@gmail.com');
+      assert.deepEqual([...link.searchParams.keys()], ['subject']);
+      assert.match(link.searchParams.get('subject'), /^molodchyk\.com · [^\r\n]+ · (?:en|de|uk|vi)$/);
+      assert.equal(link.hash, '');
+      continue;
+    }
     if (link.origin !== origin) {
       assert.equal(link.protocol, 'https:', route + ' has an insecure external link');
       continue;
@@ -74,7 +126,8 @@ for (const file of walkFiles(path.join(root, 'extensions'))) {
       'Check language switch from ' + route + ' to ' + target);
   }
 }
-assert.ok(documents.get('/').includes('href="extensions/"'), 'Link to the directory from the homepage');
+assert.ok(documents.get('/').includes('href="/extensions/"'), 'Link to the directory from the homepage');
 const stores = [...directory.matchAll(/href="https:\/\/(?:chromewebstore\.google\.com\/detail\/|addons\.mozilla\.org\/firefox\/addon\/)([^"]+)"/g)];
-assert.ok(stores.length > 0);
+const allListings = Object.values(listings).flatMap(row => Object.values(row));
+assert.deepEqual(stores.map(m => m[1].split('/?')[0]).sort(), allListings.sort(), 'Directory must match the reviewed inventory');
 console.log('Verified ' + sitemap.size + ' canonical pages, guide language links and ' + stores.length + ' store links per directory.');
