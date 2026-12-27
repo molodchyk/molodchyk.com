@@ -128,7 +128,7 @@ The check covers these items.
 - file-size budgets;
 - folder-density budgets.
 
-After `npm run build`, use `npm run test:browser` with `PW_MODULE` pointing to an installed Playwright or playwright-core package and a matching Chromium installation. Set `PW_CHANNEL=chrome` to use installed Chrome. The workflow tests a fresh browser without deployment secrets before either host can publish. It serves the release files locally and intercepts all outbound requests, including all 19 feedback routes. This checks fields and routing without submitting feedback. It cannot verify delivery to the mailbox. For additional local runs set `PW_ENGINE` to `firefox` or `webkit` with the matching Playwright binaries.
+After `npm run build`, use `npm run test:browser` with `PW_MODULE` pointing to an installed Playwright or playwright-core package and a matching Chromium installation. Set `PW_CHANNEL=chrome` to use installed Chrome. The workflow tests a fresh browser without deployment secrets before either host can publish. It serves the release files locally and intercepts all outbound requests, including all 20 feedback routes. This checks fields and routing without submitting feedback. It cannot verify delivery to the mailbox. For additional local runs set `PW_ENGINE` to `firefox` or `webkit` with the matching Playwright binaries.
 
 ## Deployment
 

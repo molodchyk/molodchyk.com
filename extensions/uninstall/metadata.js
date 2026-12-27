@@ -14,6 +14,7 @@ const PRODUCTS = new Map([
   ['new-tab-custom-url', ['New Tab: Custom URL', 'mdeznbeq']],
   ['play-one-short', ['Play One Short for YouTube', 'moewwbyd']],
   ['research-replay', ['Research Replay', 'maejwvow']],
+  ['save-image-to-fit', ['Save Image to Fit — WebP to JPG & PNG', 'xoewyodb']],
   ['saythis', ['SayThis', 'xqpbznqk']],
   ['search-panel-controls', ['Hide AI Panels for Google Search', 'xgayyqry']],
   ['storepilot', ['StorePilot', 'xyejgowk']],

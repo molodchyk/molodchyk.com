@@ -22,6 +22,7 @@ const products = [
   ['lockscreen-audio-guard', 'xjyrblyq'], ['new-tab-custom-url', 'mdeznbeq'],
   ['research-replay', 'maejwvow'], ['saythis', 'xqpbznqk'], ['storepilot', 'xyejgowk'],
   ['play-one-short', 'moewwbyd', null, 'Play One Short for YouTube'],
+  ['save-image-to-fit', 'xoewyodb', null, 'Save Image to Fit — WebP to JPG & PNG'],
   ['search-panel-controls', 'xgayyqry', null, 'Hide AI Panels for Google Search'],
   ['hide-youtube-channels', 'xpprrnkl', null, 'Hide Channels for YouTube'],
   ['tab-group-history', 'xkjbbekv', null, 'Tab Group History & Restore']
