@@ -29,7 +29,8 @@ const products = [
   ['second-listen', 'xeaknqyr', null, 'Video Speed Controller — Second Listen'],
   ['hide-youtube-channels', 'xpprrnkl', null, 'Hide Channels for YouTube'],
   ['tab-group-history', 'xkjbbekv', null, 'Tab Group History & Restore'],
-  ['volume-latch', 'mjyrlvqk', null, 'Volume Latch — Volume Booster & Auto Level']
+  ['volume-latch', 'mjyrlvqk', null, 'Volume Latch — Volume Booster & Auto Level'],
+  ['wordcrop', 'xzegozdg', null, 'Copy Text from Images & Videos – Wordcrop OCR']
 ];
 assert.equal(new Set(products.map(([, inbox]) => inbox)).size, products.length);
 const browser = await engineType.launch({

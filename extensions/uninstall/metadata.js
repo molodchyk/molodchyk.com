@@ -21,7 +21,8 @@ const PRODUCTS = new Map([
   ['soundcheck-recorder', ['Soundcheck Recorder', 'xwlbadwg']],
   ['storepilot', ['StorePilot', 'xyejgowk']],
   ['tab-group-history', ['Tab Group History & Restore', 'xkjbbekv']],
-  ['volume-latch', ['Volume Latch — Volume Booster & Auto Level', 'mjyrlvqk']]
+  ['volume-latch', ['Volume Latch — Volume Booster & Auto Level', 'mjyrlvqk']],
+  ['wordcrop', ['Copy Text from Images & Videos – Wordcrop OCR', 'xzegozdg']]
 ]);
 
 const SOURCES = new Set(['chrome', 'firefox', 'opera']);
