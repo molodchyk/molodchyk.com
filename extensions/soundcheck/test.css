@@ -171,6 +171,7 @@
   .sc-panel { padding: .85rem; }
 }
 @media (forced-colors: active) {
-  .sc-input input { appearance: auto; }
+  .sc-input input { appearance: auto; width: 1.75rem; padding: 0; border-radius: 0; }
+  .sc-input input::after { content: none; }
   .sc-actions button.sc-primary { border-color: ButtonText; }
 }
