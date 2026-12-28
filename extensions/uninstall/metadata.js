@@ -18,7 +18,8 @@ const PRODUCTS = new Map([
   ['saythis', ['SayThis', 'xqpbznqk']],
   ['search-panel-controls', ['Hide AI Panels for Google Search', 'xgayyqry']],
   ['storepilot', ['StorePilot', 'xyejgowk']],
-  ['tab-group-history', ['Tab Group History & Restore', 'xkjbbekv']]
+  ['tab-group-history', ['Tab Group History & Restore', 'xkjbbekv']],
+  ['volume-latch', ['Volume Latch — Volume Booster & Auto Level', 'mjyrlvqk']]
 ]);
 
 const SOURCES = new Set(['chrome', 'firefox', 'opera']);

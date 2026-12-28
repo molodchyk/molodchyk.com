@@ -25,7 +25,8 @@ const products = [
   ['save-image-to-fit', 'xoewyodb', null, 'Save Image to Fit — WebP to JPG & PNG'],
   ['search-panel-controls', 'xgayyqry', null, 'Hide AI Panels for Google Search'],
   ['hide-youtube-channels', 'xpprrnkl', null, 'Hide Channels for YouTube'],
-  ['tab-group-history', 'xkjbbekv', null, 'Tab Group History & Restore']
+  ['tab-group-history', 'xkjbbekv', null, 'Tab Group History & Restore'],
+  ['volume-latch', 'mjyrlvqk', null, 'Volume Latch — Volume Booster & Auto Level']
 ];
 assert.equal(new Set(products.map(([, inbox]) => inbox)).size, products.length);
 const browser = await engineType.launch({
