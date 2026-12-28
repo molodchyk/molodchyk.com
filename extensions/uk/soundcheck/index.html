@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uk" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Безкоштовна перевірка мікрофона й звуку вкладки Chrome · Soundcheck Recorder</title>
+  <meta name="description" content="Запишіть п’ять секунд звуку в Chrome і прослухайте результат. Перевірте вкладку, мікрофон або обидва джерела перед записом екрана.">
+  <meta name="theme-color" content="#f8f7f3" id="theme-color-meta">
+  <link rel="canonical" href="https://molodchyk.com/extensions/uk/soundcheck/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/soundcheck/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/soundcheck/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/soundcheck/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/soundcheck/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/soundcheck/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Безкоштовна перевірка мікрофона й звуку вкладки Chrome · Soundcheck Recorder">
+  <meta property="og:description" content="Запишіть п’ять секунд звуку в Chrome і прослухайте результат. Перевірте вкладку, мікрофон або обидва джерела перед записом екрана.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/uk/soundcheck/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/scripts/app/start.js?v=20261226"></script>
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261203">
+  <link rel="stylesheet" href="/styles/base.css?v=20261203">
+  <link rel="stylesheet" href="/styles/article.css?v=20261226">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261226">
+  <link rel="stylesheet" href="/styles/controls.css?v=20261226">
+  <script type="module" src="/scripts/app/controls.js?v=20261226"></script>
+  <link rel="stylesheet" href="/extensions/soundcheck/test.css">
+  <script type="module" src="/extensions/soundcheck/test.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#check">Перейти до вмісту</a>
+  <header class="archive-header portfolio-bar">
+    <a class="brand" href="/uk/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+    <nav class="guide-nav" aria-label="Головна навігація">
+      <a href="/extensions/uk/">Усі інструкції</a>
+      <a href="/uk/#contact">Контакт</a>
+      <a class="outbound" href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Вигляд" title="Вигляд"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Вигляд">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>Системна</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Світла</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Темна</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Мова · </span><span lang="uk">Українська</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Мова">
+          <a href="/extensions/soundcheck/" lang="en" hreflang="en">English</a>
+          <a href="/extensions/de/soundcheck/" lang="de" hreflang="de">Deutsch</a>
+          <a href="/extensions/uk/soundcheck/" lang="uk" hreflang="uk" aria-current="page">Українська</a>
+          <a href="/extensions/vi/soundcheck/" lang="vi" hreflang="vi">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main class="soundcheck" id="check">
+    <div class="sc-brand"><img src="/assets/extension-icons/soundcheck-recorder.png" width="32" height="32" alt=""> Soundcheck Recorder <span>Безкоштовна перевірка звуку</span></div>
+    <h1>Чи чути вкладку й мікрофон?</h1>
+    <p class="sc-lead">Запишіть п’ять секунд звуку та прослухайте результат перед уроком, демонстрацією або дзвінком. Установлювати нічого не потрібно.</p>
+    <noscript>Увімкніть JavaScript для перевірки.</noscript>
+    <section class="sc-studio" aria-labelledby="sources">
+      <div class="sc-panel" id="panel">
+        <strong role="status" id="state">Готово до перевірки</strong>
+        <canvas aria-hidden="true" width="1060" height="288" id="wave"></canvas>
+        <span id="time" aria-hidden="true">0:00 / 0:05</span>
+        <audio id="player" aria-label="П’ятисекундний запис" controls controlslist="nodownload" hidden></audio>
+      </div>
+      <div class="sc-setup">
+        <h2 id="sources">Що хочете почути?</h2>
+        <label class="sc-input">
+          <span>Звук вкладки або системи</span>
+          <input type="checkbox" role="switch" id="tab" checked>
+          <meter id="tab-level" value="0" min="0" max="23" aria-hidden="true"></meter>
+          <span class="sc-level" id="tab-status"></span>
+        </label>
+        <label class="sc-input">
+          <span>Мікрофон</span>
+          <input type="checkbox" role="switch" id="mic">
+          <meter id="mic-level" value="0" min="0" max="23" aria-hidden="true"></meter>
+          <span class="sc-level" id="mic-status"></span>
+        </label>
+        <p id="hint" aria-live="polite">Виберіть вкладку Chrome, де відтворюється звук, і дозвольте передавати її аудіо.</p>
+        <div class="sc-actions">
+          <button type="button" class="sc-primary" id="primary" disabled>Вибрати вкладку</button>
+          <button type="button" id="mic-quick" hidden>Лише мікрофон</button>
+          <button type="button" id="secondary" hidden>Скасувати</button>
+        </div>
+      </div>
+    </section>
+    <p class="sc-private">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>
+      Звук залишається на цьому пристрої. Видаліть запис або закрийте вкладку, щоб його стерти.
+    </p>
+    <div class="sc-info">
+      <section>
+        <h2>Навіщо перевіряти сам запис?</h2><p>Індикатор може реагувати, навіть коли у файлі немає звуку. Ми перевіряємо сигнал кожного джерела й декодуємо записану суміш. Прослухайте її, щоб з’ясувати, чи чути саме потрібні голос і вкладку.</p>
+        <h2>Чому не чути вкладку?</h2><p>Виберіть вкладку замість вікна й дозвольте передавати звук у діалоговому вікні Chrome. Передавання звуку вікна або всього екрана залежить від операційної системи. Для запису лише голосу вимкніть звук вкладки.</p>
+      </section>
+      <section>
+        <h2>До чого надається доступ?</h2><p>Для звуку вкладки Chrome запитує доступ до екрана. Сторінка записує лише звук, завершує спільний доступ після перевірки й тримає запис у цій вкладці. На сервер надходять звичайні запити сторінки. Запис на нього не надсилається.</p>
+        <h2>Потрібно записати довше відео?</h2><p>Soundcheck Recorder для Chrome дає змогу записувати екран, попереджає про тишу та відновлює локальні записи. Перед видаленням розширення завантажте важливі відео у форматі WebM.</p>
+        <p class="sc-links"><a href="https://github.com/molodchyk/SoundcheckRecorder">Розширення на GitHub</a><a href="https://github.com/molodchyk/SoundcheckRecorder/blob/main/PRIVACY.md">Політика конфіденційності</a></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

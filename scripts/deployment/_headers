@@ -6,3 +6,27 @@
 
 https://:site.:account.workers.dev/*
   X-Robots-Tag: noindex
+
+/extensions/soundcheck/
+  ! Permissions-Policy
+  ! Content-Security-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), display-capture=(self)
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; worker-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; connect-src 'none'; form-action 'none'
+
+/extensions/de/soundcheck/
+  ! Permissions-Policy
+  ! Content-Security-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), display-capture=(self)
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; worker-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; connect-src 'none'; form-action 'none'
+
+/extensions/uk/soundcheck/
+  ! Permissions-Policy
+  ! Content-Security-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), display-capture=(self)
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; worker-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; connect-src 'none'; form-action 'none'
+
+/extensions/vi/soundcheck/
+  ! Permissions-Policy
+  ! Content-Security-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), display-capture=(self)
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; worker-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:; connect-src 'none'; form-action 'none'

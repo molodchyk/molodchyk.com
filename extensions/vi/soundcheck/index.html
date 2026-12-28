@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi" data-theme-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiểm tra miễn phí micrô và âm thanh thẻ Chrome · Soundcheck Recorder</title>
+  <meta name="description" content="Ghi âm năm giây trong Chrome và nghe lại kết quả. Kiểm tra âm thanh từ thẻ, micrô hoặc cả hai trước khi quay màn hình.">
+  <meta name="theme-color" content="#f8f7f3" id="theme-color-meta">
+  <link rel="canonical" href="https://molodchyk.com/extensions/vi/soundcheck/">
+  <link rel="alternate" hreflang="en" href="https://molodchyk.com/extensions/soundcheck/">
+  <link rel="alternate" hreflang="de" href="https://molodchyk.com/extensions/de/soundcheck/">
+  <link rel="alternate" hreflang="uk" href="https://molodchyk.com/extensions/uk/soundcheck/">
+  <link rel="alternate" hreflang="vi" href="https://molodchyk.com/extensions/vi/soundcheck/">
+  <link rel="alternate" hreflang="x-default" href="https://molodchyk.com/extensions/soundcheck/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kiểm tra miễn phí micrô và âm thanh thẻ Chrome · Soundcheck Recorder">
+  <meta property="og:description" content="Ghi âm năm giây trong Chrome và nghe lại kết quả. Kiểm tra âm thanh từ thẻ, micrô hoặc cả hai trước khi quay màn hình.">
+  <meta property="og:url" content="https://molodchyk.com/extensions/vi/soundcheck/">
+  <link rel="icon" type="image/png" href="/assets/site-icon.png">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/scripts/app/start.js?v=20261226"></script>
+  <link rel="stylesheet" href="/styles/tokens.css?v=20261203">
+  <link rel="stylesheet" href="/styles/base.css?v=20261203">
+  <link rel="stylesheet" href="/styles/article.css?v=20261226">
+  <link rel="stylesheet" href="/extensions/guides.css?v=20261226">
+  <link rel="stylesheet" href="/styles/controls.css?v=20261226">
+  <script type="module" src="/scripts/app/controls.js?v=20261226"></script>
+  <link rel="stylesheet" href="/extensions/soundcheck/test.css">
+  <script type="module" src="/extensions/soundcheck/test.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#check">Chuyển đến nội dung chính</a>
+  <header class="archive-header portfolio-bar">
+    <a class="brand" href="/vi/#top" aria-label="Oleksandr Molodchyk"><span class="brand-mark" aria-hidden="true">OM</span><span class="wordmark">Oleksandr Molodchyk</span></a>
+    <nav class="guide-nav" aria-label="Điều hướng chính">
+      <a href="/extensions/vi/">Tất cả hướng dẫn</a>
+      <a href="/vi/#contact">Liên hệ</a>
+      <a class="outbound" href="https://github.com/molodchyk">GitHub</a>
+    </nav>
+    <div class="header-controls">
+      <details class="picker appearance" hidden>
+        <summary aria-label="Giao diện" title="Giao diện"><svg class="symbol icon-contrast" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></summary>
+        <div class="picker-list theme-switcher" role="group" aria-label="Giao diện">
+          <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="symbol icon-system" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>Theo hệ thống</button>
+          <button type="button" data-theme-choice="bright" aria-pressed="false"><svg class="symbol icon-bright" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>Sáng</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="symbol icon-dark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.3A8.6 8.6 0 0 1 9.7 4 8.4 8.4 0 1 0 20 14.3Z"/></svg>Tối</button>
+        </div>
+      </details>
+      <details class="picker language">
+        <summary><svg class="symbol icon-globe" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="visually-hidden">Ngôn ngữ · </span><span lang="vi">Tiếng Việt</span><svg class="symbol icon-down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav class="picker-list" aria-label="Ngôn ngữ">
+          <a href="/extensions/soundcheck/" lang="en" hreflang="en">English</a>
+          <a href="/extensions/de/soundcheck/" lang="de" hreflang="de">Deutsch</a>
+          <a href="/extensions/uk/soundcheck/" lang="uk" hreflang="uk">Українська</a>
+          <a href="/extensions/vi/soundcheck/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main class="soundcheck" id="check">
+    <div class="sc-brand"><img src="/assets/extension-icons/soundcheck-recorder.png" width="32" height="32" alt=""> Soundcheck Recorder <span>Kiểm tra âm thanh miễn phí</span></div>
+    <h1>Bạn có nghe được cả thẻ và micrô?</h1>
+    <p class="sc-lead">Ghi âm năm giây rồi nghe lại trước buổi học, buổi trình bày hoặc cuộc gọi. Không cần cài đặt.</p>
+    <noscript>Hãy bật JavaScript để kiểm tra.</noscript>
+    <section class="sc-studio" aria-labelledby="sources">
+      <div class="sc-panel" id="panel">
+        <strong role="status" id="state">Sẵn sàng kiểm tra</strong>
+        <canvas aria-hidden="true" width="1060" height="288" id="wave"></canvas>
+        <span id="time" aria-hidden="true">0:00 / 0:05</span>
+        <audio id="player" aria-label="Bản ghi âm năm giây" controls controlslist="nodownload" hidden></audio>
+      </div>
+      <div class="sc-setup">
+        <h2 id="sources">Bạn muốn nghe nguồn nào?</h2>
+        <label class="sc-input">
+          <span>Âm thanh thẻ hoặc hệ thống</span>
+          <input type="checkbox" role="switch" id="tab" checked>
+          <meter id="tab-level" value="0" min="0" max="23" aria-hidden="true"></meter>
+          <span class="sc-level" id="tab-status"></span>
+        </label>
+        <label class="sc-input">
+          <span>Micrô</span>
+          <input type="checkbox" role="switch" id="mic">
+          <meter id="mic-level" value="0" min="0" max="23" aria-hidden="true"></meter>
+          <span class="sc-level" id="mic-status"></span>
+        </label>
+        <p id="hint" aria-live="polite">Chọn một thẻ Chrome đang phát âm thanh. Bật tùy chọn chia sẻ âm thanh của thẻ.</p>
+        <div class="sc-actions">
+          <button type="button" class="sc-primary" id="primary" disabled>Chọn thẻ</button>
+          <button type="button" id="mic-quick" hidden>Chỉ thử micrô</button>
+          <button type="button" id="secondary" hidden>Hủy</button>
+        </div>
+      </div>
+    </section>
+    <p class="sc-private">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/></svg>
+      Âm thanh chỉ nằm trên thiết bị này. Xóa bản ghi hoặc đóng thẻ để bỏ bản ghi.
+    </p>
+    <div class="sc-info">
+      <section>
+        <h2>Vì sao cần nghe bản ghi?</h2><p>Đồng hồ đo có thể nhảy dù tệp không có tiếng. Công cụ kiểm tra từng đầu vào và giải mã bản ghi đã trộn. Hãy nghe lại để biết có đúng giọng nói và âm thanh của thẻ bạn cần hay không.</p>
+        <h2>Vì sao không nghe thấy tiếng từ thẻ?</h2><p>Chọn một thẻ thay vì cửa sổ rồi bật chia sẻ âm thanh trong hộp thoại Chrome. Khả năng chia sẻ tiếng của cửa sổ hoặc toàn màn hình tùy thuộc vào hệ điều hành. Tắt âm thanh thẻ nếu chỉ cần thu giọng nói.</p>
+      </section>
+      <section>
+        <h2>Dữ liệu nào được chia sẻ?</h2><p>Chrome yêu cầu quyền chia sẻ màn hình để lấy âm thanh của thẻ. Trang chỉ ghi âm, dừng chia sẻ sau khi thử và giữ bản ghi trong thẻ này. Máy chủ nhận các yêu cầu tải trang thông thường và không nhận bản ghi.</p>
+        <h2>Muốn quay video dài hơn?</h2><p>Soundcheck Recorder cho Chrome hỗ trợ quay màn hình, cảnh báo khi đầu vào im lặng và khôi phục bản ghi trên máy. Hãy tải video quan trọng xuống dưới dạng WebM trước khi gỡ tiện ích.</p>
+        <p class="sc-links"><a href="https://github.com/molodchyk/SoundcheckRecorder">Tải tiện ích từ GitHub</a><a href="https://github.com/molodchyk/SoundcheckRecorder/blob/main/PRIVACY.md">Quyền riêng tư</a></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

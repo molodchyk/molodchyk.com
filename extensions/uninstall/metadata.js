@@ -18,6 +18,7 @@ const PRODUCTS = new Map([
   ['saythis', ['SayThis', 'xqpbznqk']],
   ['search-panel-controls', ['Hide AI Panels for Google Search', 'xgayyqry']],
   ['second-listen', ['Video Speed Controller — Second Listen', 'xeaknqyr']],
+  ['soundcheck-recorder', ['Soundcheck Recorder', 'xwlbadwg']],
   ['storepilot', ['StorePilot', 'xyejgowk']],
   ['tab-group-history', ['Tab Group History & Restore', 'xkjbbekv']],
   ['volume-latch', ['Volume Latch — Volume Booster & Auto Level', 'mjyrlvqk']]

@@ -61,6 +61,10 @@ The [renderer](scripts/portfolio/render.mjs) checks the guide body before replac
 
 The public URL structure is part of the contract. Keep both deployment targets in sync and verify the live routes when changing paths.
 
+## Soundcheck Recorder
+
+The [free audio check](https://molodchyk.com/extensions/soundcheck/) has four localized versions. Edit the copy in `extensions/soundcheck/text.js` and markup in `scripts/portfolio/soundcheck.mjs`, then run `npm run render`. The mixer, level processor and signal checks in `extensions/soundcheck/engine/` match [Soundcheck Recorder](https://github.com/molodchyk/SoundcheckRecorder/tree/main/src). Keep these modules aligned when making changes. No capture starts on page load. Test microphone-only mode without a screen prompt, tab audio with Chrome’s picker, silence and cancellation. The site stores no audio. Only the four exact test pages allow microphone access and blob playback. Their content policy blocks outgoing connections and form submissions.
+
 ## Feedback Form Provider
 
 The uninstall feedback forms are sent to Formspree:
@@ -128,7 +132,7 @@ The check covers these items.
 - file-size budgets;
 - folder-density budgets.
 
-After `npm run build`, use `npm run test:browser` with `PW_MODULE` pointing to an installed Playwright or playwright-core package and a matching Chromium installation. Set `PW_CHANNEL=chrome` to use installed Chrome. The workflow tests a fresh browser without deployment secrets before either host can publish. It serves the release files locally and intercepts all outbound requests, including all 21 feedback routes. This checks fields and routing without submitting feedback. It cannot verify delivery to the mailbox. For additional local runs set `PW_ENGINE` to `firefox` or `webkit` with the matching Playwright binaries.
+After `npm run build`, use `npm run test:browser` with `PW_MODULE` pointing to an installed Playwright or playwright-core package and a matching Chromium installation. Set `PW_CHANNEL=chrome` to use installed Chrome. The workflow tests a fresh browser without deployment secrets before either host can publish. It serves the release files locally and intercepts all outbound requests, including every registered feedback route. This checks fields and routing without submitting feedback. It cannot verify delivery to the mailbox. For additional local runs set `PW_ENGINE` to `firefox` or `webkit` with the matching Playwright binaries.
 
 ## Deployment
 

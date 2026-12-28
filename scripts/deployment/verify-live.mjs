@@ -1,3 +1,4 @@
+import { routeHeaders } from './route-headers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,7 +9,7 @@ import { readText, root } from '../validation/lib.mjs';
 const origin = 'https://molodchyk.com';
 const revision = process.env.GITHUB_SHA?.slice(0, 12);
 const files = [...publicFiles().keys()].filter(file => !['index.html', '404.html', '_headers'].includes(file));
-const policy = readText('scripts/deployment/_headers').match(/Content-Security-Policy: (.+)/)[1];
+const rules = readText('scripts/deployment/_headers');
 const types = {
   '.html': 'html', '.css': 'css', '.js': 'javascript', '.txt': 'plain', '.xml': 'xml',
   '.woff2': 'woff2', '.png': 'png', '.svg': 'svg', '.jpg': 'jpeg', '.jpeg': 'jpeg', '.webp': 'webp'
@@ -32,7 +33,11 @@ async function checkFile(file) {
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff', route + ' headers');
   const extension = path.extname(file);
   assert.ok(response.headers.get('content-type')?.includes(types[extension]), route + ' MIME type');
-  if (extension === '.html') assert.equal(response.headers.get('content-security-policy'), policy, route + ' policy');
+  if (extension === '.html') {
+    for (const [field, value] of Object.entries(routeHeaders(rules, route))) {
+      assert.equal(response.headers.get(field), value, route + ' ' + field);
+    }
+  }
   if (route === '/') {
     if (revision) assert.equal(response.headers.get('x-site-revision'), revision, 'Waiting for the deployed commit');
     assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex/i);

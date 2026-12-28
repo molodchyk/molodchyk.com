@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { root, readText } from '../validation/lib.mjs';
-import { directoryPage, products, updateGuide } from './catalog.mjs';
+import { soundcheckPage } from './soundcheck.mjs';
+import { directoryPage, guideAssets, products, updateGuide } from './catalog.mjs';
 import { directory, paths, route } from './paths.mjs';
 import { portfolio, styles } from './pages.mjs';
 import { langKeys, origin } from './shared.mjs';
@@ -26,6 +27,8 @@ for (const lang of langKeys) {
   }
   const base = directory(lang).slice(1);
   add(base + 'index.html', directoryPage(lang));
+  primary.push(directory(lang) + 'soundcheck/');
+  add(base + 'soundcheck/index.html', soundcheckPage(lang, guideAssets));
   for (const [key, {guide}] of Object.entries(products)) {
     if (!guide) continue;
     const file = base + guide + 'index.html';

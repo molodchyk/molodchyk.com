@@ -4,6 +4,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { root, readText } from './lib.mjs';
 import { checkPortfolio, checkPreferences, checkPlainPages } from './test-portfolio.mjs';
+import { routeHeaders } from '../deployment/route-headers.mjs';
 import { publicFiles } from '../deployment/files.mjs';
 
 const engine = process.env.PW_ENGINE || 'chromium';
@@ -11,7 +12,7 @@ assert.ok(['chromium', 'firefox', 'webkit'].includes(engine));
 const engineType = createRequire(import.meta.url)(process.env.PW_MODULE || 'playwright-core')[engine];
 const files = publicFiles();
 const origin = 'https://molodchyk.com';
-const csp = readText('dist/_headers').match(/Content-Security-Policy: (.+)/)[1];
+const rules = readText('dist/_headers');
 const products = [
   ['motionblock', 'mdaryvjp', 'chrome'],
   ['youtube-mix-blocker', 'xykqwgqe', 'firefox'],
@@ -23,6 +24,7 @@ const products = [
   ['research-replay', 'maejwvow'], ['saythis', 'xqpbznqk'], ['storepilot', 'xyejgowk'],
   ['play-one-short', 'moewwbyd', null, 'Play One Short for YouTube'],
   ['save-image-to-fit', 'xoewyodb', null, 'Save Image to Fit — WebP to JPG & PNG'],
+  ['soundcheck-recorder', 'xwlbadwg', null, 'Soundcheck Recorder'],
   ['search-panel-controls', 'xgayyqry', null, 'Hide AI Panels for Google Search'],
   ['second-listen', 'xeaknqyr', null, 'Video Speed Controller — Second Listen'],
   ['hide-youtube-channels', 'xpprrnkl', null, 'Hide Channels for YouTube'],
@@ -62,7 +64,7 @@ async function intercept(route) {
   const file = url.pathname.substring(1) + (url.pathname.endsWith('/') ? 'index.html' : '');
   if (!files.has(file)) {
     if (url.pathname.endsWith('/missing/')) return route.fulfill({
-      status: 404, path: path.join(root, 'dist/404.html'), headers: { 'Content-Security-Policy': csp }
+      status: 404, path: path.join(root, 'dist/404.html'), headers: routeHeaders(rules,'/404.html')
     });
     issues.push('Missing file ' + file);
     return route.abort();
@@ -72,7 +74,7 @@ async function intercept(route) {
     if (simulateMissingTranslation) return route.abort();
     if (holdGroup) await holdGroup;
   }
-  return route.fulfill({ path: path.join(root, 'dist', file), headers: { 'Content-Security-Policy': csp } });
+  return route.fulfill({ path: path.join(root, 'dist', file), headers: routeHeaders(rules,'/'+file.replace(/index\.html$/, '')) });
 }
 
 try {
@@ -282,6 +284,18 @@ try {
   await page.waitForURL(/\/uk\/\?lang=uk#contact$/);
   assert.equal(await page.locator('html').getAttribute('lang'), 'uk');
   await checkLayout('recovery');
+
+  for (const prefix of ['', 'de/', 'uk/', 'vi/']) {
+    await visit('/extensions/' + prefix + 'soundcheck/');
+    await page.locator('#panel[data-view="idle"]').waitFor();
+    assert.ok(await page.locator('#tab').isChecked());
+    assert.ok(!await page.locator('#mic').isChecked());
+    await page.locator('#tab').uncheck();
+    assert.ok(await page.locator('#primary').isDisabled());
+    await page.locator('#mic').check();
+    assert.equal(await page.locator('#player').getAttribute('src'), null);
+    await checkLayout('sound check ' + prefix);
+  }
   await context.close();
 
   const plain = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: 'block' });
