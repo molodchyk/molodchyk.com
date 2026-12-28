@@ -24,6 +24,7 @@ const products = [
   ['play-one-short', 'moewwbyd', null, 'Play One Short for YouTube'],
   ['save-image-to-fit', 'xoewyodb', null, 'Save Image to Fit — WebP to JPG & PNG'],
   ['search-panel-controls', 'xgayyqry', null, 'Hide AI Panels for Google Search'],
+  ['second-listen', 'xeaknqyr', null, 'Video Speed Controller — Second Listen'],
   ['hide-youtube-channels', 'xpprrnkl', null, 'Hide Channels for YouTube'],
   ['tab-group-history', 'xkjbbekv', null, 'Tab Group History & Restore'],
   ['volume-latch', 'mjyrlvqk', null, 'Volume Latch — Volume Booster & Auto Level']

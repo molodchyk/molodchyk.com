@@ -17,6 +17,7 @@ const PRODUCTS = new Map([
   ['save-image-to-fit', ['Save Image to Fit — WebP to JPG & PNG', 'xoewyodb']],
   ['saythis', ['SayThis', 'xqpbznqk']],
   ['search-panel-controls', ['Hide AI Panels for Google Search', 'xgayyqry']],
+  ['second-listen', ['Video Speed Controller — Second Listen', 'xeaknqyr']],
   ['storepilot', ['StorePilot', 'xyejgowk']],
   ['tab-group-history', ['Tab Group History & Restore', 'xkjbbekv']],
   ['volume-latch', ['Volume Latch — Volume Booster & Auto Level', 'mjyrlvqk']]
