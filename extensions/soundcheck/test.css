@@ -95,7 +95,11 @@
 }
 .sc-input input:checked { background: #e53a2c; }
 .sc-input input:checked::after { transform: translateX(1.4rem); }
-.sc-input input:disabled { opacity: 1; }
+.sc-input input:disabled { display: none; }
+.sc-input:has(:disabled) .sc-level { grid-column: 2; grid-row: 1; }
+.sc-input:has(:disabled) meter { grid-column: 1 / -1; }
+.sc-panel[data-view=live] #time { letter-spacing: 0; font-size: .99rem; }
+.sc-input input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .sc-input meter {
   appearance: none;
   width: 100%;
