@@ -17,6 +17,7 @@ const products = [
   ['motionblock', 'mdaryvjp', 'chrome'],
   ['youtube-mix-blocker', 'xykqwgqe', 'firefox'],
   ['browsevault', 'meakjnaz'], ['defense-against-distractions', 'xoewaren'],
+  ['accentshelf', 'mgaydrdy', null, 'AccentShelf – Special Characters & Accents'],
   ['celldusk', 'xpprbkdy', null, 'CellDusk – Dark Mode for Excel Online'],
   ['disable-audio-on-lock', 'mgaywdan'], ['discord-gif-blocker', 'mvkrplkv'],
   ['discord-image-blocker', 'mwlbeyla'], ['discord-search-blocker', 'mrpkzjpj'],

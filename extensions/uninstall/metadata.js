@@ -2,6 +2,7 @@ import { getSafeExtensionVersion, getSafeLanguageTag } from '../../motionblock/u
 
 const PRODUCTS = new Map([
   ['browsevault', ['BrowseVault', 'meakjnaz']],
+  ['accentshelf', ['AccentShelf – Special Characters & Accents', 'mgaydrdy']],
   ['celldusk', ['CellDusk – Dark Mode for Excel Online', 'xpprbkdy']],
   ['defense-against-distractions', ['Defense Against Distractions', 'xoewaren']],
   ['disable-audio-on-lock', ['Lockscreen Audio Guard', 'mgaywdan']],
