@@ -9,6 +9,7 @@ const PRODUCTS = new Map([
   ['discord-search-blocker', ['Discord Search Blocker', 'mrpkzjpj']],
   ['element-evidence', ['Element Evidence', 'xbgyrwgb']],
   ['forvo-helper', ['Forvo Helper', 'mnpvawpy']],
+  ['freshgrid', ['FreshGrid – Ad Blocker for Pinterest', 'myejobqj']],
   ['hide-youtube-channels', ['Hide Channels for YouTube', 'xpprrnkl']],
   ['lockscreen-audio-guard', ['Lockscreen Audio Guard', 'xjyrblyq']],
   ['new-tab-custom-url', ['New Tab: Custom URL', 'mdeznbeq']],

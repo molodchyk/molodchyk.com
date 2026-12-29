@@ -20,6 +20,7 @@ const products = [
   ['disable-audio-on-lock', 'mgaywdan'], ['discord-gif-blocker', 'mvkrplkv'],
   ['discord-image-blocker', 'mwlbeyla'], ['discord-search-blocker', 'mrpkzjpj'],
   ['element-evidence', 'xbgyrwgb'], ['forvo-helper', 'mnpvawpy'],
+  ['freshgrid', 'myejobqj', null, 'FreshGrid – Ad Blocker for Pinterest'],
   ['lockscreen-audio-guard', 'xjyrblyq'], ['new-tab-custom-url', 'mdeznbeq'],
   ['research-replay', 'maejwvow'], ['saythis', 'xqpbznqk'], ['storepilot', 'xyejgowk'],
   ['play-one-short', 'moewwbyd', null, 'Play One Short for YouTube'],
