@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { soundcheckLink } from './soundcheck.mjs';
+import { freshgridLink } from './freshgrid.mjs';
 import { readText } from '../validation/lib.mjs';
 import { translations } from '../../pages/home/copy.js';
 import { archive, directory } from './paths.mjs';
@@ -106,7 +107,7 @@ ${guideAssets}
   <main id="guide">
     <h1>${escape(c.headline)}</h1>
     <p class="intro">${escape(c.lead)}</p>
-    <p class="soundcheck-link">${soundcheckLink(lang)}</p>
+    <p class="soundcheck-link">${soundcheckLink(lang)} &nbsp;·&nbsp; ${freshgridLink(lang)}</p>
     <div class="finder" role="search" hidden>
       <label>${icon('search')}<input type="search" maxlength="160" autocomplete="off" placeholder="${c.search}" aria-label="${c.search}"></label>
       <div role="group" aria-label="${c.browser}" class="browsers">

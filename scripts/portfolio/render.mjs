@@ -5,6 +5,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { root, readText } from '../validation/lib.mjs';
 import { soundcheckPage } from './soundcheck.mjs';
+import { freshgridPage } from './freshgrid.mjs';
 import { directoryPage, guideAssets, products, updateGuide } from './catalog.mjs';
 import { directory, paths, route } from './paths.mjs';
 import { portfolio, styles } from './pages.mjs';
@@ -29,6 +30,8 @@ for (const lang of langKeys) {
   add(base + 'index.html', directoryPage(lang));
   primary.push(directory(lang) + 'soundcheck/');
   add(base + 'soundcheck/index.html', soundcheckPage(lang, guideAssets));
+  primary.push(directory(lang) + 'freshgrid/');
+  add(base + 'freshgrid/index.html', freshgridPage(lang));
   for (const [key, {guide}] of Object.entries(products)) {
     if (!guide) continue;
     const file = base + guide + 'index.html';

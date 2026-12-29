@@ -65,6 +65,16 @@ The public URL structure is part of the contract. Keep both deployment targets i
 
 The [free audio check](https://molodchyk.com/extensions/soundcheck/) has four localized versions. Edit the copy in `extensions/soundcheck/text.js` and markup in `scripts/portfolio/soundcheck.mjs`, then run `npm run render`. The mixer, level processor and signal checks in `extensions/soundcheck/engine/` match [Soundcheck Recorder](https://github.com/molodchyk/SoundcheckRecorder/tree/main/src). Keep these modules aligned when making changes. No capture starts on page load. Test microphone-only mode without a screen prompt, tab audio with Chrome’s picker, silence and cancellation. The site stores no audio. Only the four exact test pages allow microphone access and blob playback. Their content policy blocks outgoing connections and form submissions.
 
+## FreshGrid
+
+The [Pinterest sample](https://molodchyk.com/extensions/freshgrid/) uses fictional Pins. It needs no account, capture permission or server. The filters run inside the page. Local sample settings and unfinished rules use `freshgrid.trial.v1.preferences` on this origin when browser storage is available. The extension stores its own settings separately. The sample falls back to temporary choices when local storage is unavailable.
+
+The four directory pages link to localized previews. Spanish, French and Brazilian Portuguese are also available from the language picker. Edit the site copy and product destination in `extensions/freshgrid/text.js` and the page in `scripts/portfolio/freshgrid.mjs`, then run `npm run render`. Keep the public release link until a live store listing is verified.
+
+The engine, strings, styles and artwork come from [FreshGrid v1.0.0](https://github.com/molodchyk/FreshGrid/tree/v1.0.0) under [GPL-3.0-only](https://github.com/molodchyk/FreshGrid/blob/v1.0.0/LICENSE). Inter and Lucide credits and license terms are in `extensions/freshgrid/fonts.css`. To regenerate assets, use a clean checkout of that tag. Run `npm ci --ignore-scripts` and `npm run package` there. From this site run `node scripts/portfolio/bundle-freshgrid.mjs <path-to-checkout>`. The helper checks the source revision and ZIP hash before bundling the sample. Normal builds use the checked-in assets.
+
+Test a new browser session. The initial counter should go from two to five when Repeat Pins is enabled. Show reveals the reasons. Reloading should restore the saved choice. Check the focus grid, narrow screens and temporary storage. The page restricts network connections and form submission with its own content policy.
+
 ## Feedback Form Provider
 
 The uninstall feedback forms are sent to Formspree:

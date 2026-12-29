@@ -6,6 +6,7 @@ import { root, readText } from './lib.mjs';
 import { checkPortfolio, checkPreferences, checkPlainPages } from './test-portfolio.mjs';
 import { routeHeaders } from '../deployment/route-headers.mjs';
 import { publicFiles } from '../deployment/files.mjs';
+import { checkFreshGrid } from './test-freshgrid.mjs';
 
 const engine = process.env.PW_ENGINE || 'chromium';
 assert.ok(['chromium', 'firefox', 'webkit'].includes(engine));
@@ -300,12 +301,16 @@ try {
     assert.equal(await page.locator('#player').getAttribute('src'), null);
     await checkLayout('sound check ' + prefix);
   }
+  await checkFreshGrid(page, origin, visit);
+  await checkLayout('FreshGrid demo');
   await context.close();
 
   const plain = await browser.newContext({ javaScriptEnabled: false, serviceWorkers: 'block' });
   await plain.route('**/*', intercept);
   const basic = await plain.newPage();
   await checkPlainPages(basic, origin);
+  await basic.goto(origin + '/extensions/freshgrid/');
+  assert.ok(await basic.locator('.fallback a.primary').isVisible());
   await basic.goto(origin + '/missing/');
   await basic.locator('.language summary').click();
   await basic.locator('.language a[hreflang=uk]').click();
