@@ -8,13 +8,23 @@ export async function checkFreshGrid(page, origin, visit) {
   const fit = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
   const repeat = page.locator('#switch-repeats');
   const picker = page.locator('.demo-picker');
+  // A hash change updates the visible tab asynchronously. An element in
+  // the outgoing hidden section can accept focus() without gaining focus.
+  const toggleRepeats = async (before, after) => {
+    await page.locator('#tab-filters[aria-current=page]').waitFor();
+    await repeat.waitFor({ state: 'visible' });
+    assert.equal(await repeat.isChecked(), before);
+    await repeat.focus();
+    assert.ok(await repeat.evaluate(el => el === document.activeElement));
+    await repeat.press('Space');
+    await match(after);
+    assert.equal(await repeat.isChecked(), !before);
+  };
   await visit(routes.en);
   await match(2);
   assert.equal(await repeat.isChecked(), false);
   assert.equal(await page.locator('.mast .primary').getAttribute('href'), product);
-  await repeat.focus();
-  await page.keyboard.press('Space');
-  await match(5);
+  await toggleRepeats(false, 5);
   await page.locator('button.review').click();
   await page.locator('[data-fg-revealed]').first().waitFor();
   assert.equal(await page.locator('[data-fg-revealed]').count(), 5);
@@ -50,10 +60,9 @@ export async function checkFreshGrid(page, origin, visit) {
   await page.locator('#panel-rules .chip').first().waitFor();
   assert.ok((await page.locator('#panel-rules .chip').first().innerText()).includes('sample phrase'));
   await page.locator('#panel-rules .chip button').first().click();
+  await page.locator('#panel-rules .chip').waitFor({ state: 'detached' });
   await page.locator('#tab-filters').click();
-  await repeat.focus();
-  await page.keyboard.press('Space');
-  await match(2);
+  await toggleRepeats(true, 2);
   assert.ok(await fit());
   console.log('Checked FreshGrid filters, reveal, focus grid, local choices and seven languages.');
 }
